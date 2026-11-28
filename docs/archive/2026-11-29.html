@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 11월 29일 (일) · 약 15분 읽기</div>
+    <h1>코스피 4%대 급반등, 비트코인은 6만달러 아래로</h1>
+    <p class="lede">기술주 급락 여진 속에 주식은 크게 반등했어요. 그런데 비트코인은 따라 오르지 못했어요. 주식과 코인이 늘 같이 움직이지는 않는다는 걸 보여 주는 하루예요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">4,915.68</div><div class="d up">▲ 4.34%</div><div class="when">11/27 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,130</div><div class="d up">▲ 2.31%</div><div class="when">11/28 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$59,285</div><div class="d dn">▼ 0.87%</div><div class="when">11/29 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>기술주 반등:</b> 젠슨 황 엔비디아 CEO의 스캔들로 급락했던 기술주가 급등락 끝에 반등했어요(코스피 +4.34%, 11/27 기준). 뚜렷한 계기 없이 싸진 기술주를 사들인 &#x27;할인 쇼핑&#x27;이었다는 의견도 있어요.</li><li><b>얕은 수급:</b> 코스피는 이달 이틀에 한 번꼴로 장 초반엔 강하다가 뒤로 갈수록 약해지는 &#x27;전강후약&#x27; 흐름이었어요. 사고파는 돈이 얕은 게 원인으로 꼽혀요.</li><li><b>증안펀드 주목:</b> 증시를 받치는 증권시장안정펀드가 실제로 투입될지, 코스피가 5000선을 넘을지가 다음 주 변수로 꼽혀요.</li><li><b>코인은 따로:</b> 나스닥이 2.3% 올랐는데도 비트코인은 6만달러 아래로 밀렸어요. 미국 비트코인 현물 ETF에서 돈이 계속 빠지고 파생상품 변동성이 커진 탓이라고 보도됐어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 보호예수 (Lock-up)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">🚀</div><div class="lb">회사 상장</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔒</div><div class="lb">매도 금지</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📅</div><div class="lb">기간 종료</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📦</div><div class="lb">매물 가능</div></div></div><p class="cap">새 가게 동업자들이 개업 후 몇 달은 지분을 못 팔기로 약속하는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">앤트로픽 기사에 &#x27;보호예수 해제&#x27;가 변수래요. 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🎁🔒</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">정해진 날까지 못 여는 선물 상자 같은 거야.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">📅📊</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">내부자 주식을 일정 기간 묶어둬. 다만 풀려도 다 팔진 않아.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😮</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 잠긴 주식이 풀리는 날이라 주목받는구나!</span></div></div></div>
+    <p>보호예수(Lock-up)는 회사가 상장한 뒤 창업자·직원 같은 내부자가 일정 기간 주식을 팔지 못하게 묶어 두는 약속이에요. 기간이 끝나면 팔 수 있게 되어 시장에 나올 주식이 늘 수 있어요. 다만 풀린다고 모두 파는 건 아니에요. 오늘 앤트로픽이 공모가를 회복했지만, 12월 보호예수 해제가 변수로 꼽힌 이유예요.</p>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217901" target="_blank" rel="noopener">정부 첫 기가와트급 AI 데이터센터, 강원 동해에서 첫 삽</a></h3><p>과기정통부는 28일 강원도 동해시에서 &#x27;동해 GS AI 데이터센터&#x27; 착공식이 열렸다고 밝혔어요. 정부 3대 메가프로젝트 중 AI 데이터센터 분야의 첫 기가와트(GW)급 시설이에요. <span class="so">AI를 돌릴 &#x27;전기와 컴퓨터 공장&#x27;을 국내에 크게 짓기 시작했다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217889" target="_blank" rel="noopener">오픈AI, 애플에 맞소송…&quot;협력업체 압박해 AI 기기 생산 방해&quot;</a></h3><p>오픈AI가 27일 미국 산호세 연방법원에 애플을 상대로 맞소송을 냈어요. 애플이 제조 협력업체에 압력을 넣어 자사 AI 기기 개발을 방해했고, 불공정한 고용 계약과 영업비밀 침해 의혹도 있다고 주장했어요. <span class="so">AI 경쟁이 소프트웨어를 넘어 기기를 만드는 공급망 싸움으로 번지고 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217898" target="_blank" rel="noopener">앤트로픽 주가 11% 급등, 공모가 회복</a></h3><p>앤트로픽 주가가 27일 나스닥에서 10.98% 올라 91.88달러로 마감하며 공모가 83달러를 다시 넘었어요. 이틀 연속 공모가를 밑돈 뒤의 반등이에요. <span class="so">다음 달 내부자 주식 보호예수 해제가 예정돼 있어 주가 변수로 남아 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217891" target="_blank" rel="noopener">수출 금지된 엔비디아 &#x27;블랙웰&#x27; 칩, 중국 데이터센터서 확인</a></h3><p>블룸버그는 중국 규제 당국에 낸 금융 서류를 분석해, 앨리스 황과 관련된 상하이 데이터센터에 미국 수출 규제 대상인 블랙웰 칩이 설치된 사실을 확인했어요. 서버 랙의 일련번호와 제조사까지 드러났어요. <span class="so">미국의 AI 칩 수출 규제가 제대로 지켜지는지에 의문이 커질 수 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217897" target="_blank" rel="noopener">스페이스X &#x27;우주 데이터센터&#x27; 위성 100만 기 승인에 과학계 반발</a></h3><p>미국 연방통신위원회(FCC)가 스페이스X의 우주 데이터센터용 위성을 최대 100만 기까지 배치하도록 승인했어요. 과학계는 천체 관측 방해, 대기 오염, 위성 충돌 문제와 비용·냉각 같은 실현 가능성에 의문을 제기했어요. <span class="so">AI 데이터센터 경쟁이 우주까지 넘어가면서 환경·안전 논란도 함께 커지고 있어요.</span></p></li></ol>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">Dermatology Times · 학회·전문가 의견</div><h3><a href="https://www.dermatologytimes.com/view/social-media-mythbusters-can-liquid-facelifts-replace-surgery-" target="_blank" rel="noopener">&#x27;주사로 하는 리프팅&#x27;이 수술을 대신할 수 있을까?</a></h3><p>미국 피부과 전문지 Dermatology Times가 SNS에서 퍼진 &#x27;리퀴드 페이스리프트(Liquid Facelift, 필러 등 주사 시술로 얼굴을 끌어올리는 것)&#x27; 주장을 점검했어요. 주사 시술로 수술 같은 결과를 낼 수 있는지 과학적 근거와 한계, 흔한 오해를 다뤘어요. 기사 요약에는 구체적인 연구 대상 수는 없어요. <span class="so">주사 시술의 효과에는 한계가 있다는 점을 상담할 때 참고할 수 있는 전문가 시각이에요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71135" target="_blank" rel="noopener">DOI</a> <span class="lv lv2">근거 높음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047123/" target="_blank" rel="noopener">중등도~중증 목주름에 대한 히알루론산나트륨 주사의 효과와 안전성: 다기관 단일눈가림 무작위 평행 대조시험</a></h3><p class="ds">다기관 무작위 대조시험(단일눈가림) · 156명(각 군 78명) · 주평가 4주</p><p>새 히알루론산(HA) 주사제 ANN0032를 기존 HA 필러 Hearty와 비교했어요. 4주째 목주름 척도(ATNLS)가 1점 이상 좋아진 비율은 83.3% 대 71.8%였어요(차이 11.54%, 95% 신뢰구간 -3.29~26.37%). 비열등성이 확인됐고, 두 군 모두 심각한 이상반응은 없었어요.</p><p class="so">목주름에 쓰는 새 HA 주사제가 기존 제품보다 못하지 않다는 근거가 생겼다는 뜻이에요.</p><p class="lim">한계: 주평가 시점이 4주로 짧고, 신뢰구간이 0을 포함해 &#x27;더 낫다&#x27;고 말할 수는 없어요. 이해관계 항목은 자료에서 내용이 잘려 있어 확인하기 어려워요.</p></li><li><div class="jr">Aesthetic Plast Surg 2026 · <a href="https://doi.org/10.1007/s00266-026-06333-w" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42875609/" target="_blank" rel="noopener">얼굴 회춘을 위한 가정용 LED 광생체조절 기기의 효과와 안전성: 체계적 문헌고찰</a></h3><p class="ds">체계적 문헌고찰 · 8개 연구 · 365명</p><p>가정용 LED 기기는 440~1072nm 파장을 썼고, 빨간빛과 근적외선이 가장 많았어요. 여러 연구에서 주름, 피부결, 탄력, 눈가 주름이 통계적으로 의미 있게 좋아졌고 만족도도 높았어요. 이상반응은 드물고 가벼우며 일시적이었어요.</p><p class="so">집에서 쓰는 LED 기기, 특히 적색·근적외선 기기가 비교적 안전하게 일부 노화 지표를 개선할 수 있다는 정리예요.</p><p class="lim">한계: 치료 방법이 연구마다 다르고 비교 연구가 적으며, 다양한 피부 유형이 충분히 포함되지 않았어요. 저자들은 이해관계가 없다고 밝혔어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 &#x27;깨우기&#x27;</b><figure class="flow"><div class="steps"><div class="st"><div class="em">💡</div><div class="lb">약한 붉은빛</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔋</div><div class="lb">세포 에너지</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧬</div><div class="lb">회복 신호</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">✨</div><div class="lb">피부 개선</div></div></div><p class="cap">식물이 햇빛을 받아 힘을 내듯, 세포에 약한 빛을 줘서 일을 더 잘하게 돕는 것과 비슷해요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">집에서 쓰는 LED 마스크, 진짜 효과 있어요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🌱☀️</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">식물이 햇빛으로 힘내듯 세포도 빛으로 힘낸대.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔬⚖️</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">세포 발전소가 빛을 흡수한대. 다만 근거는 아직 엇갈려.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😮</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 태우는 빛이 아니라 깨우는 빛이구나!</span></div></div></div><p>광생체조절(PBM)은 약한 빨간빛·근적외선을 쬐어 피부를 태우지 않고 세포 반응을 바꾸려는 방법이에요. 가장 많이 거론되는 설명은 미토콘드리아(세포의 발전소)가 빛을 흡수해 에너지(ATP)를 더 만들고 회복 신호가 늘어난다는 거예요. 근적외선이 빨간빛보다 더 깊이 들어가는 것으로 알려져 있지만, 기전과 실제 효과 크기에 대한 근거는 아직 엇갈려요. 그래서 오늘 논문처럼 파장·조사 시간 같은 치료 방법을 표준화하고, 눈 보호 같은 안전 수칙을 지키는 게 중요해요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/38307144/" target="_blank" rel="noopener">Photobiomodulation CME part II: Clinical applications in dermatology.</a> J Am Acad Dermatol 2024</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.yna.co.kr/view/AKR20261128037200008" target="_blank" rel="noopener">연합뉴스 경제 · 코스피 이달 이틀에 한번꼴로 &#x27;전강후약&#x27;…얕은 수급환경이 원인</a></li><li><a href="https://www.yna.co.kr/view/AKR20261128025800008" target="_blank" rel="noopener">연합뉴스 경제 · 증안펀드 실탄 투입되나…급등락 끝 반등한 코스피 향해 주목</a></li><li><a href="https://www.hankyung.com/article/202611275312i" target="_blank" rel="noopener">한국경제 증권 · 코스피 5000선 뚫을까…증안펀드·젠슨 황에 쏠린 눈[다음주 주요변수 미</a></li><li><a href="https://www.hankyung.com/article/202611285802i" target="_blank" rel="noopener">한국경제 증권 · 촉매 없었던 반등, 기술주 할인 쇼핑?…진짜 승부는 다음 주 [김현석의 </a></li><li><a href="https://www.blockmedia.co.kr/archives/1171818" target="_blank" rel="noopener">블록미디어 · 나스닥 2.3% 상승에도 비트코인 하락⋯30일 6만달러 회복 분수령</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217901" target="_blank" rel="noopener">AI타임스 · 정부 메가프로젝트 첫 GW급 AI 데이터센터, &#x27;동해&#x27;에서 첫 삽</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217898" target="_blank" rel="noopener">AI타임스 · 앤트로픽, 주가 11% 급등해 공모가 회복…12월 보호예수 해제가 변수</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217897" target="_blank" rel="noopener">AI타임스 · 스페이스X 우주 데이터센터 100만기 승인에 과학계 반발</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217891" target="_blank" rel="noopener">AI타임스 · 앨리스 황 관련 중국 데이터센터서 블랙웰 확인…일련번호까지 추적</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217889" target="_blank" rel="noopener">AI타임스 · 오픈AI, 애플에 맞소송…&quot;협력업체 압박해 AI 기기 생산 방해&quot;</a></li><li><a href="https://www.dermatologytimes.com/view/social-media-mythbusters-can-liquid-facelifts-replace-surgery-" target="_blank" rel="noopener">Dermatology Times · Social Media Mythbusters: Can Liquid Fac</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/42875609/" target="_blank" rel="noopener">Aesthetic Plast Surg · Efficacy and Safety of At-Home Light-Emi</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047123/" target="_blank" rel="noopener">J Cosmet Dermatol · Efficacy and Safety of Sodium Hyaluronat</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-11-29.html">11/29</a><a href="2026-11-28.html">11/28</a><a href="2026-11-27.html">11/27</a><a href="2026-11-26.html">11/26</a><a href="2026-11-25.html">11/25</a><a href="2026-11-24.html">11/24</a><a href="2026-11-23.html">11/23</a><a href="2026-11-22.html">11/22</a><a href="2026-11-21.html">11/21</a><a href="2026-11-20.html">11/20</a><a href="2026-11-19.html">11/19</a><a href="2026-11-18.html">11/18</a><a href="2026-11-17.html">11/17</a><a href="2026-11-16.html">11/16</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-11-29 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>

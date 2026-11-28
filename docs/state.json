@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "빅스텝 (Big Step)",
     "매파 (Hawkish)",
     "강제 청산 (Liquidation)",
     "PPI (생산자물가지수, Producer Price Index)",
@@ -19,11 +18,11 @@
     "근원 PCE (Core Personal Consumption Expenditures, 근원 개인소비지출 물가)",
     "숏스퀴즈 (Short Squeeze)",
     "채굴원가 (Mining Cost)",
-    "유동성 (Liquidity)"
+    "유동성 (Liquidity)",
+    "보호예수 (Lock-up)"
   ],
-  "last_run": "2026-11-28T06:18:34.323904+09:00",
+  "last_run": "2026-11-29T06:18:11.193625+09:00",
   "recent_skin": [
-    "콜라겐 재생 유도 (Neocollagenesis)와 스킨부스터·바이오스티뮬레이터",
     "혈관 레이저의 파장 선택: 왜 585~595nm 근처일까",
     "피코초 레이저(Picosecond Laser)의 원리: 열 대신 '충격'으로 깨기",
     "주사 후 멍(Bruise)이 생기고 사라지는 원리",
@@ -42,7 +41,8 @@
     "보툴리눔 톡신 (Botulinum Toxin)의 작용 원리: 신경 신호를 '잠시' 끊기",
     "피부 광유형 (Fitzpatrick Skin Type)과 레이저 안전",
     "IPL (Intense Pulsed Light, 강력 펄스광)의 원리: 여러 파장을 한꺼번에",
-    "고강도 집속 초음파 (HIFU, High-Intensity Focused Ultrasound)의 원리: 열을 '한 점'에 모으기"
+    "고강도 집속 초음파 (HIFU, High-Intensity Focused Ultrasound)의 원리: 열을 '한 점'에 모으기",
+    "광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 '깨우기'"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -136,10 +136,12 @@
     "https://www.hitnews.co.kr/news/articleView.html?idxno=81139",
     "https://news.google.com/rss/articles/CBMid0FVX3lxTFBnWXpvVEc3TkVWaUJlaFM4ZDB5Um5FcnV4S0ZHTkpfY0F4Y20xUmNGdE85UEdTR2hVNDJEcC02SnM0Y2dDWnFEbzFaRGVhTklBZ0JiRVRhMnlKTV9WYTd4WGhieDZyUXVERUw5c3VCY0Z2QUpwTjhF?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/42979324/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047373/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047373/",
+    "https://www.dermatologytimes.com/view/social-media-mythbusters-can-liquid-facelifts-replace-surgery-",
+    "https://pubmed.ncbi.nlm.nih.gov/43047123/",
+    "https://pubmed.ncbi.nlm.nih.gov/42875609/"
   ],
   "recent_skin_titles": [
-    "미국 미용 에너지 기기 회수, 가장 흔한 이유는 '허가 외 마케팅'",
     "무허가 시설에서 엑소좀 주사 후 얼굴 육아종 생긴 사례",
     "보툴리눔 톡신 A형의 환자 보고 미용 효과: 위약 대조 무작위시험의 체계적 문헌고찰 및 메타분석",
     "관자놀이 꺼짐 교정을 위한 폴리-L-젖산 미세구: 다기관 무작위 무치료 대조 평가자 눈가림 시험",
@@ -160,6 +162,9 @@
     "다크서클부터 매부리코까지, 필러는 어디까지 쓰일까",
     "동방메디컬, ECM 스킨부스터 '벨루셀' 출시",
     "눈가 회춘을 위한 폴리뉴클레오티드(PN) 주사의 효과: 체계적 문헌고찰",
-    "미용 윤곽·피부 탄력 개선에서 고강도 집속 초음파(HIFU)의 효과와 안전성: 체계적 문헌고찰"
+    "미용 윤곽·피부 탄력 개선에서 고강도 집속 초음파(HIFU)의 효과와 안전성: 체계적 문헌고찰",
+    "'주사로 하는 리프팅'이 수술을 대신할 수 있을까?",
+    "중등도~중증 목주름에 대한 히알루론산나트륨 주사의 효과와 안전성: 다기관 단일눈가림 무작위 평행 대조시험",
+    "얼굴 회춘을 위한 가정용 LED 광생체조절 기기의 효과와 안전성: 체계적 문헌고찰"
   ]
 }
