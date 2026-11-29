@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 11월 30일 (월) · 약 15분 읽기</div>
+    <h1>코스피 4%대 급등, 비트코인 6만달러 회복…예금금리는 4%대로</h1>
+    <p class="lede">기준금리 인상으로 은행 예금금리가 연 4%대까지 오르고 있어요. 주식·코인은 크게 흔들린 뒤 반등했어요. 돈이 &#x27;안전한 예금&#x27;과 &#x27;위험한 투자&#x27; 사이에서 어디로 갈지 지켜볼 때예요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">4,915.68</div><div class="d up">▲ 4.34%</div><div class="when">11/27 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,130</div><div class="d up">▲ 2.31%</div><div class="when">11/28 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$59,910</div><div class="d up">▲ 1.06%</div><div class="when">11/30 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>코스피 급반등:</b> 11/27 코스피가 4.34% 올랐지만 직접적인 이유는 아직 뚜렷하게 보도되지 않았어요. 기관은 사고 개인은 판 흐름을 다룬 분석 기사는 있어요.</li><li><b>예금금리 인상:</b> 기준금리 인상을 반영해 시중은행들이 이번 주부터 예금금리를 잇달아 올려요. 연 4%대 상품도 나오고 있어요.</li><li><b>비트코인 반등:</b> 현물 ETF 자금 이탈과 기관 매도로 주말에 5만8000달러대까지 밀렸다가 6만달러선을 되찾았어요. 6만1400달러 돌파가 고비라는 의견도 있어요.</li><li><b>증안펀드 준비:</b> 금융권이 10조7600억원 규모 증권시장안정펀드에 출자금을 넣기로 했어요. 규모를 최대 20조원대로 늘리는 방안도 검토 중이에요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 지수 편출 (Index Deletion)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">📋</div><div class="lb">지수 심사</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">❌</div><div class="lb">명단 제외</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">💸</div><div class="lb">펀드 매도</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📉</div><div class="lb">매도 압력</div></div></div><p class="cap">단체 손님이 보는 맛집 명단에서 빠지면 예약이 한꺼번에 취소되는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">MSCI에서 빠지면 왜 주가가 흔들려요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🍽️📋</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">맛집 명단에서 빠지면 단체 예약이 끊기잖아.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🤖💸</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">지수 따라가는 펀드는 규칙대로 팔아야 하거든.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😮</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 명단에서 빠지면 기계적 매도가 나오는구나!</span></div></div></div>
+    <p>지수 편출은 MSCI나 코스피200 같은 주가지수 명단에서 어떤 종목이 빠지는 걸 말해요. 지수를 그대로 따라 하는 펀드(패시브 펀드)는 규칙대로 그 종목을 팔아야 해서, 한꺼번에 매도 물량이 나올 수 있어요. 오늘 비트코인을 가장 많이 가진 기업 스트래티지가 MSCI 지수에서 빠지면서 약 10억달러 규모의 매도 압력 우려가 나왔어요.</p>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217908" target="_blank" rel="noopener">AI 음성 회사 일레븐랩스, 기업가치 44조원 노린다</a></h3><p>AI 음성 전문 기업 일레븐랩스가 2027년 초 기업가치 330억달러(약 44조원)를 목표로 새 투자 유치를 논의 중이라고 블룸버그가 전했어요. 올해 2월의 세 배 수준이고, 아직 초기 논의 단계예요. <span class="so">말로 대화하는 &#x27;AI 음성 비서&#x27; 사업에 돈이 빠르게 몰리고 있다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217902" target="_blank" rel="noopener">미국 블랙프라이데이 온라인 매출 역대 최대…AI가 대신 쇼핑</a></h3><p>올해 미국 블랙프라이데이 하루 온라인 매출이 131억달러로 1년 전보다 11% 늘었어요. 상품 검색과 가격 비교를 넘어 구매까지 대신하는 AI 에이전트가 본격적으로 등장했어요. <span class="so">AI가 실제 소비 습관을 바꾸기 시작했다는 걸 숫자로 보여 줘요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217905" target="_blank" rel="noopener">앤트로픽 &quot;클로드가 연구 방해? 사실 아니다&quot;…일부 능력 제한은 인정</a></h3><p>앤트로픽의 AI &#x27;클로드&#x27;가 사용자의 AI 연구를 일부러 방해한다는 의혹이 나왔어요. 앤트로픽은 방해하도록 훈련한 적은 없다고 반박했지만, AI 개발 속도를 조절하려고 최신 모델의 일부 연구 능력을 제한한 건 인정했어요. <span class="so">AI 회사가 안전을 이유로 기능을 어디까지 막을 수 있는지에 대한 논쟁이 커지고 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217907" target="_blank" rel="noopener">중국 AI 주식은 폭락했는데…신생 AI 연구소엔 역대 최대 5조원</a></h3><p>중국 AI 관련주가 크게 떨어지고 첨단 반도체 확보도 어려워졌지만, 초기 단계 AI 스타트업에는 사상 최대 규모 투자금이 몰렸어요. 블룸버그가 중국 투자정보 업체 자료를 인용해 보도했어요. <span class="so">시장 분위기가 식어도 &#x27;다음 돌파구&#x27;를 찾는 연구팀에는 여전히 돈이 들어간다는 뜻이에요.</span></p></li><li><div class="src">MIT Technology Review</div><h3><a href="https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/" target="_blank" rel="noopener">감각을 느끼는 차세대 생체공학 손 등장</a></h3><p>10대 때 왼손을 잃은 사람이 팔뚝 신경과 연결된 새 의수를 쓰면서 압력을 느낄 수 있게 됐어요. MIT 테크놀로지 리뷰는 이런 의수가 사람 뇌를 연구하는 창이 되고 있다고 소개했어요. <span class="so">기술이 &#x27;움직이는 손&#x27;을 넘어 &#x27;느끼는 손&#x27;으로 발전하고 있다는 사례예요.</span></p></li></ol>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <p class="small">오늘은 공식기관·의학 전문지에 새로 실을 만한 소식이 없었어요.</p>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71169" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047089/" target="_blank" rel="noopener">입가 회춘을 위한 히알루론산·콜라겐 병용 주사: 무작위 대조시험</a></h3><p class="ds">무작위 대조시험 · 여성 90명(3군 각 30명) · 6개월 추적</p><p>입가 노화가 있는 여성을 히알루론산(HA) 단독, HA+콜라겐, 콜라겐 단독 세 군으로 나눠 비교했어요. HA+콜라겐 병용군이 입가 노화 척도(CPAS)와 전반적 미용 개선 척도(GAIS)에서 단독 치료군보다 모든 시점(시술 직후·3개월·6개월)에 통계적으로 더 좋았어요(p &lt; 0.05). 초록에는 군별 구체적 점수 차이는 나와 있지 않아요.</p><p class="so">입가 필러에서 HA와 콜라겐을 함께 쓰는 방식이 단독보다 나을 수 있다는 근거가 하나 더해졌지만, 아직 확정할 단계는 아니에요.</p><p class="lim">한계: 여성만 대상이고 규모가 작으며, 초록에 눈가림 여부와 효과 크기 수치가 없어요. 이해관계 항목은 초록 자료에서 내용이 잘려 있어 확인하기 어려워요.</p></li><li><div class="jr">J Cosmet Laser Ther 2026 · <a href="https://doi.org/10.1080/14764172.2026.2753172" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/42906950/" target="_blank" rel="noopener">히알루론산 얼굴 필러 후 초음파로 확인된 혈관 폐색과 관련된 임상 징후: 후향 탐색 연구</a></h3><p class="ds">후향 탐색 연구 · 혈관 폐색 의심 환자 57명</p><p>혈관 폐색이 의심된 57명 중 42명(73.7%)이 고주파 초음파(HFUS)로 실제 폐색으로 분류됐어요. 다변량 분석에서 피부색 변화(OR 30.39, 95% CI 2.48–372.04, p = 0.008)와 모세혈관 재충전 시간 지연(OR 185.94, 95% CI 2.64–13,095.2, p = 0.016)이 폐색과 관련 있었어요. 두 징후를 합친 모델의 AUC는 0.944(95% CI 0.891–0.998)였어요.</p><p class="so">필러 후 피부색이 변하고 눌렀다 뗐을 때 혈색이 늦게 돌아오면 혈관 폐색을 강하게 의심해 볼 신호일 수 있어요.</p><p class="lim">한계: 규모가 작은 후향 연구라 신뢰구간이 매우 넓고, 저자들도 독립된 집단에서 전향적으로 검증이 필요하다고 했어요. 이해관계 정보는 자료에 없어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간</b><figure class="flow"><div class="steps"><div class="st"><div class="em">💉</div><div class="lb">필러 주입</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🚧</div><div class="lb">혈관 막힘</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🎨</div><div class="lb">피부색 변화</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">⏱️</div><div class="lb">빠른 대처</div></div></div><p class="cap">정원 호스를 밟으면 끝에 있는 화분에 물이 안 가서 시드는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">💉🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">필러 맞고 피부색 변하면 위험하대요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🌱🚿</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">호스를 밟으면 끝 화분에 물이 안 가잖아.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🩸🚧</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">필러가 혈관을 막거나 눌러 피가 못 가는 거야.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😮</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 색 변화는 피가 막혔다는 신호구나!</span></div></div></div><p>필러가 혈관 안으로 들어가거나 바깥에서 혈관을 세게 누르면, 그 혈관이 먹여 살리던 피부에 피가 가지 못해요(허혈, Ischemia). 그러면 피부가 하얘지거나 얼룩덜룩 보라색으로 변하고, 피부를 눌렀다 뗐을 때 붉은 기가 늦게 돌아와요(모세혈관 재충전 시간 지연, Capillary Refill Time). 늦게 발견하면 피부 괴사로 이어질 수 있고, 드물게 시력 손상도 보고돼요. 히알루론산 필러라면 녹이는 효소(히알루로니다아제)로 빨리 대처하는 게 널리 받아들여진 원칙이지만, 용량과 세부 방법은 지침마다 달라요. 오늘 논문처럼 피부색 변화와 재충전 지연은 놓치지 말아야 할 초기 신호예요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/39719485/" target="_blank" rel="noopener">A Systematic Review on the Effectiveness and Safety of Combining Biostimulators with Botulinum Toxin, Dermal Fillers, and Energy-Based Devices.</a> Aesthetic Plast Surg 2025</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.yna.co.kr/view/AKR20261128052700002" target="_blank" rel="noopener">연합뉴스 경제 · 기준금리 인상에 은행 예금금리 줄인상…연 4%대 속속 등장</a></li><li><a href="https://www.hankyung.com/article/2026112751716" target="_blank" rel="noopener">한국경제 증권 · &#x27;지금 담아야 돈 번다&#x27; 기관 싹쓸이…개미는 미련 없이 던졌다 [한경우의</a></li><li><a href="https://www.blockmedia.co.kr/archives/1171911" target="_blank" rel="noopener">블록미디어 · [뉴욕 코인시황] 비트코인 6만달러 회복… 숏스퀴즈 기대감 “6만1400</a></li><li><a href="https://www.blockmedia.co.kr/archives/1171898" target="_blank" rel="noopener">블록미디어 · 증안펀드 10조7600억원 가동 초읽기⋯금융사, 출자금 납입키로</a></li><li><a href="https://www.blockmedia.co.kr/archives/1171889" target="_blank" rel="noopener">블록미디어 · 비트코인, 주말 5만8000달러대로 밀려⋯WLFI 급락 등 투심 위축</a></li><li><a href="https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/" target="_blank" rel="noopener">MIT Technology Review · The next generation of bionic hands is h</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217907" target="_blank" rel="noopener">AI타임스 · 중국 AI 관련주 폭락에도 신생 연구소에 뭉칫돈...역대 최대 5조 투자</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217908" target="_blank" rel="noopener">AI타임스 · 일레븐랩스, 기업가치 44조 목표로 투자 추진…1년 새 3배로 껑충</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217905" target="_blank" rel="noopener">AI타임스 · 앤트로픽, 클로드 &#x27;AI 연구 방해&#x27; 의혹 부인…연구 능력 제한은 인정</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217902" target="_blank" rel="noopener">AI타임스 · 미 블랙프라이데이 매출 17.5조 역대 최대…AI 쇼핑 영향력 확대</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047089/" target="_blank" rel="noopener">J Cosmet Dermatol · Combined Hyaluronic Acid and Collagen In</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/42906950/" target="_blank" rel="noopener">J Cosmet Laser Ther · Clinical features associated with HFUS-d</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-11-30.html">11/30</a><a href="2026-11-29.html">11/29</a><a href="2026-11-28.html">11/28</a><a href="2026-11-27.html">11/27</a><a href="2026-11-26.html">11/26</a><a href="2026-11-25.html">11/25</a><a href="2026-11-24.html">11/24</a><a href="2026-11-23.html">11/23</a><a href="2026-11-22.html">11/22</a><a href="2026-11-21.html">11/21</a><a href="2026-11-20.html">11/20</a><a href="2026-11-19.html">11/19</a><a href="2026-11-18.html">11/18</a><a href="2026-11-17.html">11/17</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-11-30 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
