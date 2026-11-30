@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "강제 청산 (Liquidation)",
     "PPI (생산자물가지수, Producer Price Index)",
     "신용융자 (Margin Loan, 빚투)",
     "이동평균선 (Moving Average)",
@@ -19,11 +18,11 @@
     "채굴원가 (Mining Cost)",
     "유동성 (Liquidity)",
     "보호예수 (Lock-up)",
-    "지수 편출 (Index Deletion)"
+    "지수 편출 (Index Deletion)",
+    "MSCI 지수 (MSCI Index)"
   ],
-  "last_run": "2026-11-30T06:18:10.392731+09:00",
+  "last_run": "2026-12-01T06:18:19.882298+09:00",
   "recent_skin": [
-    "피코초 레이저(Picosecond Laser)의 원리: 열 대신 '충격'으로 깨기",
     "주사 후 멍(Bruise)이 생기고 사라지는 원리",
     "염증 후 과색소침착 (PIH, Post-Inflammatory Hyperpigmentation)",
     "히알루로니다아제 (Hyaluronidase): 히알루론산 필러를 녹이는 효소",
@@ -42,7 +41,8 @@
     "IPL (Intense Pulsed Light, 강력 펄스광)의 원리: 여러 파장을 한꺼번에",
     "고강도 집속 초음파 (HIFU, High-Intensity Focused Ultrasound)의 원리: 열을 '한 점'에 모으기",
     "광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 '깨우기'",
-    "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간"
+    "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간",
+    "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -141,12 +141,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047123/",
     "https://pubmed.ncbi.nlm.nih.gov/42875609/",
     "https://pubmed.ncbi.nlm.nih.gov/43047089/",
-    "https://pubmed.ncbi.nlm.nih.gov/42906950/"
+    "https://pubmed.ncbi.nlm.nih.gov/42906950/",
+    "https://www.healio.com/news/optometry/20261130/vitamin-a-products-could-increase-eye-pain-dryness",
+    "https://pubmed.ncbi.nlm.nih.gov/43008216/",
+    "https://pubmed.ncbi.nlm.nih.gov/43020919/"
   ],
   "recent_skin_titles": [
-    "관자놀이 꺼짐 교정을 위한 폴리-L-젖산 미세구: 다기관 무작위 무치료 대조 평가자 눈가림 시험",
-    "보툴리눔 톡신 3상 임상 기준 개편…반복 투여·1년 추적 권고",
-    "\"이름은 하나, 제품은 여덟 개\"…보툴리눔 톡신은 서로 바꿔 쓸 수 없다",
     "라메디텍, 스킨부스터용 레이저 '레인젯' 식약처 허가",
     "성인의 경도~중등도 무턱(턱 후퇴) 교정을 위한 폴리카프로락톤(PCL) 주사 필러의 효과와 안전성: 무치료 대조 다기관 무작위 연구",
     "비후성 반흔·켈로이드에서 레이저 보조 국소 스테로이드 전달 대 병변 내 스테로이드 주사: 메타분석",
@@ -167,6 +167,9 @@
     "중등도~중증 목주름에 대한 히알루론산나트륨 주사의 효과와 안전성: 다기관 단일눈가림 무작위 평행 대조시험",
     "얼굴 회춘을 위한 가정용 LED 광생체조절 기기의 효과와 안전성: 체계적 문헌고찰",
     "입가 회춘을 위한 히알루론산·콜라겐 병용 주사: 무작위 대조시험",
-    "히알루론산 얼굴 필러 후 초음파로 확인된 혈관 폐색과 관련된 임상 징후: 후향 탐색 연구"
+    "히알루론산 얼굴 필러 후 초음파로 확인된 혈관 폐색과 관련된 임상 징후: 후향 탐색 연구",
+    "비타민A(레티노이드) 바르는 제품, 눈 통증·건조감과 관련",
+    "CO2 레이저 눈꺼풀 성형술은 기존 수술보다 수술 직후 경과가 좋다: 체계적 문헌고찰과 메타분석",
+    "중등도~중증 팔자주름 교정용 가교 히알루론산 필러의 효과와 안전성: 다기관 무작위 임상시험"
   ]
 }
