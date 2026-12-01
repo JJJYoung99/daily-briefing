@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "PPI (생산자물가지수, Producer Price Index)",
     "신용융자 (Margin Loan, 빚투)",
     "이동평균선 (Moving Average)",
     "스테이블코인 (Stablecoin)",
@@ -19,11 +18,11 @@
     "유동성 (Liquidity)",
     "보호예수 (Lock-up)",
     "지수 편출 (Index Deletion)",
-    "MSCI 지수 (MSCI Index)"
+    "MSCI 지수 (MSCI Index)",
+    "PMI (구매관리자지수, Purchasing Managers' Index)"
   ],
-  "last_run": "2026-12-01T06:18:19.882298+09:00",
+  "last_run": "2026-12-02T01:18:35.690732+09:00",
   "recent_skin": [
-    "주사 후 멍(Bruise)이 생기고 사라지는 원리",
     "염증 후 과색소침착 (PIH, Post-Inflammatory Hyperpigmentation)",
     "히알루로니다아제 (Hyaluronidase): 히알루론산 필러를 녹이는 효소",
     "눈 주변 에너지 기기 시술과 수정체 손상 위험",
@@ -42,7 +41,8 @@
     "고강도 집속 초음파 (HIFU, High-Intensity Focused Ultrasound)의 원리: 열을 '한 점'에 모으기",
     "광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 '깨우기'",
     "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간",
-    "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기"
+    "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기",
+    "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -144,13 +144,13 @@
     "https://pubmed.ncbi.nlm.nih.gov/42906950/",
     "https://www.healio.com/news/optometry/20261130/vitamin-a-products-could-increase-eye-pain-dryness",
     "https://pubmed.ncbi.nlm.nih.gov/43008216/",
-    "https://pubmed.ncbi.nlm.nih.gov/43020919/"
+    "https://pubmed.ncbi.nlm.nih.gov/43020919/",
+    "http://www.docdocdoc.co.kr/news/articleView.html?idxno=3045042",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15cG1JT2R6c3k5TFFjWklvNl9sYW1DTjkxNFY5bG91cjRmdmhINTB5dDNOSlg1Q082bkRMLXhFSG1jVkItREZYQUJ5dlh5R0VtSnZXTTlvSC1nYjTSAWBBVV95cUxNMGEtRmt6OXpQX2F2b0dSVVFob0NrNVlOTUE5c0FwbnhxZGpUM2tMc2t0eWNYb3VMRVAzRFZpR1NrQWotSURnaktrRWJIVENRdlJ2SmV3Q3JLWEliTmN1WE4?oc=5",
+    "https://pubmed.ncbi.nlm.nih.gov/43047266/",
+    "https://pubmed.ncbi.nlm.nih.gov/43113903/"
   ],
   "recent_skin_titles": [
-    "라메디텍, 스킨부스터용 레이저 '레인젯' 식약처 허가",
-    "성인의 경도~중등도 무턱(턱 후퇴) 교정을 위한 폴리카프로락톤(PCL) 주사 필러의 효과와 안전성: 무치료 대조 다기관 무작위 연구",
-    "비후성 반흔·켈로이드에서 레이저 보조 국소 스테로이드 전달 대 병변 내 스테로이드 주사: 메타분석",
-    "'바디 시술 받다 화상'…피부미용 소비자 피해 두 배로 늘어",
     "피부과 전문의가 짚은 보톡스·필러에 대한 오해 8가지",
     "클래시스 '슈퍼벨로체4800', 유럽 MDR 인증 획득",
     "위축성 여드름 흉터에서 프랙셔널 CO2 레이저 단독 대 PRP 병용: 체계적 문헌고찰과 메타분석",
@@ -170,6 +170,10 @@
     "히알루론산 얼굴 필러 후 초음파로 확인된 혈관 폐색과 관련된 임상 징후: 후향 탐색 연구",
     "비타민A(레티노이드) 바르는 제품, 눈 통증·건조감과 관련",
     "CO2 레이저 눈꺼풀 성형술은 기존 수술보다 수술 직후 경과가 좋다: 체계적 문헌고찰과 메타분석",
-    "중등도~중증 팔자주름 교정용 가교 히알루론산 필러의 효과와 안전성: 다기관 무작위 임상시험"
+    "중등도~중증 팔자주름 교정용 가교 히알루론산 필러의 효과와 안전성: 다기관 무작위 임상시험",
+    "식약처, 집속형 초음파 리프팅 기기 심사 가이드라인 제정",
+    "에이피알, 리프팅 미용 의료기기 '메디큐브 맥스트리' 출시",
+    "얼굴 개선용 히알루론산 필러 VYC-17.5L의 효과·지속성·안전성: 체계적 문헌고찰과 단일군 메타분석",
+    "난치성 주사(로사세아)에서 리도카인·프릴로카인 크림과 고주파 병용: 전향적 단일기관 평가자 눈가림 무작위 반쪽 얼굴 대조시험"
   ]
 }

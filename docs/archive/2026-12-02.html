@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 2일 (수) · 약 15분 읽기</div>
+    <h1>코스피 7.5% 급등, 비트코인은 숏 청산에 6만달러대 회복</h1>
+    <p class="lede">코스피가 하루에 7.5%나 오르는 아주 드문 하루였어요. 다만 왜 이렇게 크게 올랐는지는 오늘 자료에 뚜렷하게 나오지 않았어요. 미국에서는 좋은 경기 지표와 엔비디아 소식이, 코인에서는 숏 청산이 분위기를 끌어올렸어요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,284.58</div><div class="d up">▲ 7.50%</div><div class="when">12/1 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,732</div><div class="d up">▲ 1.03%</div><div class="when">12/2 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$60,873</div><div class="d up">▲ 2.98%</div><div class="when">12/2 1시 (24시간)</div></div></div>
+    <ul class="why"><li><b>코스피 급등:</b> 12/1 기준 7.5% 올랐지만 아직 뚜렷한 이유가 보도되지 않았어요. &#x27;외국인이 들어오는데도 예전 공식대로 움직이지 않는다&#x27;는 분석 기사가 나온 정도예요.</li><li><b>미국 경기 지표:</b> 11월 미국 제조업 PMI가 55.4%로 4년 만의 최고치에 가까웠어요. AI 투자 확대가 제조업을 받쳤다는 보도예요. 다만 물가 압력은 여전히 높다고 해요.</li><li><b>엔비디아 기대:</b> 엔비디아가 새 AI 모델을 공개한 뒤 시간외 거래에서 4% 올랐어요. 미국 정부의 지분 투자설도 함께 나왔어요.</li><li><b>숏 청산 반등:</b> 비트코인은 약 3억달러 규모의 숏(하락 베팅) 포지션이 강제로 정리되며 6만1000달러선을 회복했어요. 다만 현물 ETF 자금 유출 때문에 반등이 오래갈지는 의문이라는 의견도 있어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · PMI (구매관리자지수, Purchasing Managers&#x27; Index)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">🏭</div><div class="lb">구매담당자</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📝</div><div class="lb">주문·고용 설문</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📊</div><div class="lb">50이 기준선</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📈</div><div class="lb">넘으면 확장</div></div></div><p class="cap">반 친구들에게 &#x27;지난달보다 나아졌니?&#x27; 하고 손 들기 투표를 하는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">미국 제조업 PMI가 55.4래요. 이게 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🏭🗣️</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">공장 구매 담당자한테 &#x27;지난달보다 나아요?&#x27; 묻는 설문이야.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">📊☝️</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">50 넘으면 &#x27;좋아졌다&#x27;가 더 많단 뜻. 성장 폭은 아니야.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😊</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 55.4면 확장 쪽이 우세하단 신호군요!</span></div></div></div>
+    <p>PMI는 기업의 구매 담당자들에게 주문·생산·고용이 지난달보다 나아졌는지 묻는 설문으로 만든 경기 지표예요. 50을 넘으면 &#x27;좋아졌다&#x27;는 답이 더 많다는 뜻이라 경기 확장, 50 아래면 위축 신호로 봐요. 오늘 미국 11월 제조업 PMI가 55.4%로 4년 만의 최고치에 가까웠다는 소식이 나왔어요.</p>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218001" target="_blank" rel="noopener">오픈AI, 몸값 낮췄는데도 투자 받기 어려워</a></h3><p>파이낸셜타임스가 소식통 6명을 인용해, 오픈AI가 기업가치와 목표액을 낮추고도 200억달러(약 26조5280억원) 조달에 어려움을 겪고 있다고 보도했어요. 경쟁사 앤트로픽의 상장(IPO)으로 두 회사의 수익성 차이가 드러난 영향이라고 해요. <span class="so">AI 투자 열기가 &#x27;얼마나 돈을 버느냐&#x27;를 따지는 단계로 넘어가고 있다는 신호예요.</span></p></li><li><div class="src">Google AI · 공식 발표</div><h3><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" target="_blank" rel="noopener">구글, 검색 기록은 남기고 AI 학습만 거부할 수 있게</a></h3><p>구글이 검색·지도·쇼핑 기록은 그대로 저장하면서, 그 데이터를 AI 학습에 쓰지 않도록 따로 끌 수 있는 설정을 내놨어요. 기존에는 두 설정이 묶여 있었어요. <span class="so">내 데이터가 AI 학습에 쓰일지 내가 직접 고를 수 있게 됐다는 점에서 의미가 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217997" target="_blank" rel="noopener">EU, 아마존·MS 클라우드도 빅테크 규제 대상에</a></h3><p>로이터에 따르면 EU가 아마존웹서비스(AWS)와 MS 애저(Azure)를 디지털시장법(DMA, 빅테크의 시장 지배력 남용을 막는 법) 규제 대상에 넣을 것으로 알려졌어요. 검색·앱스토어 등에 쓰던 규제를 클라우드로 넓히는 거예요. <span class="so">AI를 돌리는 핵심 인프라인 클라우드까지 규제가 닿으면 AI 산업 판도에도 영향을 줄 수 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217998" target="_blank" rel="noopener">크래프톤, AI 인프라에 5270억원 투자</a></h3><p>게임사 크래프톤이 빌려 쓰던 AI 연산 자원을 직접 갖추기로 했어요. GPU 확보에 2770억원, AI 데이터센터 전담 자회사 설립에 2500억원을 쓴다고 해요. <span class="so">게임 회사까지 AI 연산 능력을 &#x27;직접 소유&#x27;하려 할 만큼 GPU가 핵심 자산이 됐다는 뜻이에요.</span></p></li><li><div class="src">MIT Technology Review</div><h3><a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank" rel="noopener">앤트로픽의 &#x27;암호 기술 돌파&#x27;, 생각만큼 위험하진 않다</a></h3><p>앤트로픽이 양자컴퓨터 공격에 대비한 암호 알고리즘과 관련된 새 연구 성과를 발표했어요. 며칠간 추측이 돌았지만, MIT 테크놀로지리뷰는 &#x27;생각보다 괜찮은 수준&#x27;이라고 평가했어요. <span class="so">양자컴 해킹 공포에 국내 보안칩 주가가 급등했다는 보도도 있어, &#x27;암호가 뚫린다&#x27;는 이야기를 차분히 볼 필요가 있어요.</span></p></li></ol>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">청년의사 · 규제기관 발표</div><h3><a href="http://www.docdocdoc.co.kr/news/articleView.html?idxno=3045042" target="_blank" rel="noopener">식약처, 집속형 초음파 리프팅 기기 심사 가이드라인 제정</a></h3><p>식품의약품안전평가원이 비수술 주름·탄력 개선에 쓰이는 집속형초음파자극시스템(초음파를 한 점에 모아 열을 내는 기기)의 성능시험, 동물·임상시험 방법을 담은 심사 가이드라인을 만들었다고 11월 30일 밝혔어요. 국내 허가 품목이 많아지면서 안전성·유효성 심사 기준을 구체화한 거예요. <span class="so">앞으로 이런 기기들이 허가받을 때 같은 잣대로 성능과 안전성을 확인받게 된다는 뜻이에요.</span></p></li><li><div class="src">연합뉴스 · 업체 발표</div><h3><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE15cG1JT2R6c3k5TFFjWklvNl9sYW1DTjkxNFY5bG91cjRmdmhINTB5dDNOSlg1Q082bkRMLXhFSG1jVkItREZYQUJ5dlh5R0VtSnZXTTlvSC1nYjTSAWBBVV95cUxNMGEtRmt6OXpQX2F2b0dSVVFob0NrNVlOTUE5c0FwbnhxZGpUM2tMc2t0eWNYb3VMRVAzRFZpR1NrQWotSURnaktrRWJIVENRdlJ2SmV3Q3JLWEliTmN1WE4?oc=5" target="_blank" rel="noopener">에이피알, 리프팅 미용 의료기기 &#x27;메디큐브 맥스트리&#x27; 출시</a></h3><p>뷰티기업 에이피알이 &#x27;메디큐브 맥스트리&#x27;를 내놓으며 미용 의료기기 시장에 진출했다고 해요. 자료에는 기기의 작동 방식이나 임상 결과가 나와 있지 않아요. 업체 발표이며 독립적으로 검증된 자료는 아니에요. <span class="so">화장품 회사가 의료기기 영역으로 들어오는 만큼, 허가 내용과 근거 자료를 따로 확인해 볼 필요가 있어요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71233" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047266/" target="_blank" rel="noopener">얼굴 개선용 히알루론산 필러 VYC-17.5L의 효과·지속성·안전성: 체계적 문헌고찰과 단일군 메타분석</a></h3><p class="ds">체계적 문헌고찰·단일군 메타분석 · 11개 연구 · 967명 · 최대 12개월 추적</p><p>의사가 평가한 미적 개선(GAIS) 반응률은 3개월에 87~90%로 가장 높았다가 12개월에는 24~33%로 떨어졌어요. 환자 스스로 평가한 반응률은 6개월까지 85~95%였고 9개월 62%, 12개월 53%로 줄었어요. 팔자주름 반응률은 6개월까지 89% 이상이었고, 부작용은 대부분 가볍고 일시적이었어요.</p><p class="so">이 필러의 효과는 3~6개월에 가장 뚜렷하고 1년쯤엔 상당히 줄어드는 경향이 있어, 상담 때 지속 기간을 현실적으로 안내하는 근거가 돼요.</p><p class="lim">한계: 비교군 없이 결과를 모은 단일군 분석이고, 무작위시험부터 사례 연구까지 섞여 있어요. 이해관계 정보는 자료에 구체적으로 나와 있지 않아요.</p></li><li><div class="jr">Lasers Med Sci 2026 · <a href="https://doi.org/10.1007/s10103-026-05109-7" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43113903/" target="_blank" rel="noopener">난치성 주사(로사세아)에서 리도카인·프릴로카인 크림과 고주파 병용: 전향적 단일기관 평가자 눈가림 무작위 반쪽 얼굴 대조시험</a></h3><p class="ds">무작위 반쪽 얼굴 대조시험(평가자 눈가림) · 40명 · 8주 치료, 12주 평가</p><p>한쪽 얼굴엔 마취 크림+고주파, 반대쪽엔 생리식염수+고주파를 주 1회 8주 했어요. 8주째 홍반 점수(CEA)가 2점 이상 좋아진 비율은 크림 쪽 70.0%, 식염수 쪽 27.5%였어요(P&lt;0.05). 홍반·환자 전반 평가 점수(PHolm&lt;0.01)와 VISIA 붉은 영역(PHolm&lt;0.05)도 크림 쪽이 더 줄었고, 첫 치료 때 2명에게 일시적 홍반이 생겼어요.</p><p class="so">잘 낫지 않는 주사 환자에서 고주파에 바르는 마취 크림을 더하면 단기적으로 붉은기가 더 줄 수 있다는 초기 근거예요.</p><p class="lim">한계: 단일기관 40명 규모의 단기 연구라 저자들도 더 큰 연구가 필요하다고 했어요. 저자 중 한 명(MRH)이 광치료 기기 업체 등 여러 회사의 자문위원이라고 밝혔어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>고주파 (RF, Radiofrequency)의 원리: 피부의 &#x27;저항&#x27;으로 열 만들기</b><figure class="flow"><div class="steps"><div class="st"><div class="em">⚡</div><div class="lb">전류 흐름</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔥</div><div class="lb">저항으로 열</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧱</div><div class="lb">콜라겐 수축</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">✨</div><div class="lb">재생 자극</div></div></div><p class="cap">전기장판 속 전선이 전기 저항 때문에 따뜻해지는 것과 비슷해요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📄🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">주사 논문에 고주파가 나오던데, 레이저랑 달라요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🛏️⚡</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">전기장판 알지? 전기가 저항을 만나면 따뜻해지잖아.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔥🧱</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">피부가 저항이 돼 진피가 데워져. 빛처럼 색소를 노리진 않아.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😊</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 피부 자체가 열을 내는 전선이 되는 거군요!</span></div></div></div><p>고주파는 피부에 전류를 흘려, 조직이 전기를 방해하는 저항(임피던스) 때문에 열이 나게 하는 방식이에요. 레이저처럼 멜라닌 같은 색소를 겨냥하지 않아서, 색소와 관련된 위험은 상대적으로 적은 편으로 알려져 있어요. 진피가 데워지면 콜라겐이 수축하고 재생이 자극돼 탄력 개선에 쓰이지만, 전극 접촉이 고르지 않으면 화상 위험이 있어요. 오늘 논문처럼 주사(로사세아)의 붉은기 치료에도 쓰이는데, 이 경우 어떻게 작용하는지는 아직 근거가 충분히 정리되지 않았어요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/34923652/" target="_blank" rel="noopener">Evaluating the effectiveness and safety of radiofrequency for face and neck rejuvenation: A systematic review.</a> Lasers Surg Med 2022</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.hankyung.com/article/202612012994i" target="_blank" rel="noopener">한국경제 증권 · 엔비디아 새 AI 모델 공개에 시간외 4%↑…美 정부 지분투자설도[월가 </a></li><li><a href="https://www.hankyung.com/article/2026120126691" target="_blank" rel="noopener">한국경제 증권 · &quot;외국인 들어오는데 왜 이래&quot;…코스피 &#x27;불변의 공식&#x27; 깨졌다</a></li><li><a href="https://www.blockmedia.co.kr/archives/1172846" target="_blank" rel="noopener">블록미디어 · 미 11월 제조업 PMI 55.4%…4년래 최고치 근접</a></li><li><a href="https://www.blockmedia.co.kr/archives/1172760" target="_blank" rel="noopener">블록미디어 · 비트코인 6.1만달러 회복… 3억달러 숏 청산이 이끈 반등</a></li><li><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" target="_blank" rel="noopener">Google AI · We&#x27;re rolling out a new model training c</a></li><li><a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/" target="_blank" rel="noopener">MIT Technology Review · Anthropic’s bombshell cryptography break</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218001" target="_blank" rel="noopener">AI타임스 · 오픈AI, 기업가치 낮춰도 투자 유치 난항...앤트로픽 상장 여파</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217997" target="_blank" rel="noopener">AI타임스 · EU, 아마존·MS 클라우드에 빅테크 규제 적용 추진</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=217998" target="_blank" rel="noopener">AI타임스 · 크래프톤, 자체 AI 인프라에 5000억 쏜다...데이터센터 자회사 설립</a></li><li><a href="http://www.docdocdoc.co.kr/news/articleView.html?idxno=3045042" target="_blank" rel="noopener">청년의사 · 식약처, &#x27;집속형초음파자극시스템 심사 가이드라인&#x27; 제정</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE15cG1JT2R6c3k5TFFjWklvNl9sYW1DTjkxNFY5bG91cjRmdmhINTB5dDNOSlg1Q082bkRMLXhFSG1jVkItREZYQUJ5dlh5R0VtSnZXTTlvSC1nYjTSAWBBVV95cUxNMGEtRmt6OXpQX2F2b0dSVVFob0NrNVlOTUE5c0FwbnhxZGpUM2tMc2t0eWNYb3VMRVAzRFZpR1NrQWotSURnaktrRWJIVENRdlJ2SmV3Q3JLWEliTmN1WE4?oc=5" target="_blank" rel="noopener">연합뉴스 · 에이피알, 미용 의료기기 시장 진출…&#x27;메디큐브 맥스트리&#x27; 출시</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047266/" target="_blank" rel="noopener">J Cosmet Dermatol · Efficacy, Durability, and Safety of VYC-</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43113903/" target="_blank" rel="noopener">Lasers Med Sci · Topical lidocaine/prilocaine cream combi</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-02.html">12/02</a><a href="2026-12-01.html">12/01</a><a href="2026-11-30.html">11/30</a><a href="2026-11-29.html">11/29</a><a href="2026-11-28.html">11/28</a><a href="2026-11-27.html">11/27</a><a href="2026-11-26.html">11/26</a><a href="2026-11-25.html">11/25</a><a href="2026-11-24.html">11/24</a><a href="2026-11-23.html">11/23</a><a href="2026-11-22.html">11/22</a><a href="2026-11-21.html">11/21</a><a href="2026-11-20.html">11/20</a><a href="2026-11-19.html">11/19</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-02 01:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
