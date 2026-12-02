@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "신용융자 (Margin Loan, 빚투)",
     "이동평균선 (Moving Average)",
     "스테이블코인 (Stablecoin)",
     "실질금리 (Real Interest Rate)",
@@ -19,11 +18,11 @@
     "보호예수 (Lock-up)",
     "지수 편출 (Index Deletion)",
     "MSCI 지수 (MSCI Index)",
-    "PMI (구매관리자지수, Purchasing Managers' Index)"
+    "PMI (구매관리자지수, Purchasing Managers' Index)",
+    "PBR (주가순자산비율, Price-to-Book Ratio)"
   ],
-  "last_run": "2026-12-02T01:18:35.690732+09:00",
+  "last_run": "2026-12-03T01:52:58.849580+09:00",
   "recent_skin": [
-    "염증 후 과색소침착 (PIH, Post-Inflammatory Hyperpigmentation)",
     "히알루로니다아제 (Hyaluronidase): 히알루론산 필러를 녹이는 효소",
     "눈 주변 에너지 기기 시술과 수정체 손상 위험",
     "켈로이드 (Keloid)와 비후성 반흔 (Hypertrophic Scar)의 차이",
@@ -42,7 +41,8 @@
     "광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 '깨우기'",
     "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간",
     "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기",
-    "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기"
+    "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기",
+    "콜라겐 생성 자극제 (Biostimulator) PLLA의 원리: 채우지 않고 '만들게' 하기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -148,13 +148,13 @@
     "http://www.docdocdoc.co.kr/news/articleView.html?idxno=3045042",
     "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15cG1JT2R6c3k5TFFjWklvNl9sYW1DTjkxNFY5bG91cjRmdmhINTB5dDNOSlg1Q082bkRMLXhFSG1jVkItREZYQUJ5dlh5R0VtSnZXTTlvSC1nYjTSAWBBVV95cUxNMGEtRmt6OXpQX2F2b0dSVVFob0NrNVlOTUE5c0FwbnhxZGpUM2tMc2t0eWNYb3VMRVAzRFZpR1NrQWotSURnaktrRWJIVENRdlJ2SmV3Q3JLWEliTmN1WE4?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43047266/",
-    "https://pubmed.ncbi.nlm.nih.gov/43113903/"
+    "https://pubmed.ncbi.nlm.nih.gov/43113903/",
+    "https://www.healio.com/news/dermatology/20261202/fda-implements-ipledge-changes-simplifying-pregnancy-test-requirements-for-isotretinoin",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE5WUTZEVWt4dk1aOVFWbnZkWF9oV25FNVhPSnFTb3NNLVc4Zm4tVzBkZnNrc3JISjVpVXVUeEFGOF9oZHI5RDFYUFhROUdQdmQyYXQ3c1JOb091QXNCaFVVQ3NBS2hpMnVKNEl6cGxmeW5Ec3RLdHBn?oc=5",
+    "https://pubmed.ncbi.nlm.nih.gov/43111903/",
+    "https://pubmed.ncbi.nlm.nih.gov/42891685/"
   ],
   "recent_skin_titles": [
-    "피부과 전문의가 짚은 보톡스·필러에 대한 오해 8가지",
-    "클래시스 '슈퍼벨로체4800', 유럽 MDR 인증 획득",
-    "위축성 여드름 흉터에서 프랙셔널 CO2 레이저 단독 대 PRP 병용: 체계적 문헌고찰과 메타분석",
-    "중등도~중증 미간 주름에서 트레니보툴리눔톡신E의 효과와 안전성: 톡신 경험자·미경험자 대상 3상 핵심 시험",
     "폐경기 얼굴 노화, 미용 시술 전략도 달라져야",
     "보툴리눔 톡신 '뉴럭스', 콜롬비아 품목허가",
     "입술 전체 색소침착에서 755nm 피코초 레이저 대 IPL: 전향적 무작위 대조 평가자 눈가림 시험",
@@ -174,6 +174,10 @@
     "식약처, 집속형 초음파 리프팅 기기 심사 가이드라인 제정",
     "에이피알, 리프팅 미용 의료기기 '메디큐브 맥스트리' 출시",
     "얼굴 개선용 히알루론산 필러 VYC-17.5L의 효과·지속성·안전성: 체계적 문헌고찰과 단일군 메타분석",
-    "난치성 주사(로사세아)에서 리도카인·프릴로카인 크림과 고주파 병용: 전향적 단일기관 평가자 눈가림 무작위 반쪽 얼굴 대조시험"
+    "난치성 주사(로사세아)에서 리도카인·프릴로카인 크림과 고주파 병용: 전향적 단일기관 평가자 눈가림 무작위 반쪽 얼굴 대조시험",
+    "미 FDA, 여드름약 이소트레티노인 임신 검사 요건 간소화",
+    "한국비티비, 국산 레이저 'LEXER1726·LEXER2910' 의료기기 허가",
+    "인간 양막 중간엽줄기세포 유래 엑소좀 드레싱, 주근깨·지루각화증 Q스위치 532nm 레이저 후 회복을 앞당긴다: 단일눈가림 반쪽 얼굴 예비연구",
+    "폴리-L-락트산(PLLA) 주사 후 생기는 비염증성·염증성 결절의 진단과 관리: 국제 전문가 합의 권고"
   ]
 }
