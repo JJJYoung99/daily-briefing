@@ -845,7 +845,7 @@ def render(today, brief, market, sources, archive_dates, is_index):
         deep_html += (f'<li>{src_tag(n)}<h3>{title}</h3><p class="so">{esc(n["hook"])}</p>'
                       f'<p><b>무슨 글:</b> {esc(n["gist"])}</p><p><b>배경:</b> {esc(n["background"])}</p>'
                       + (f'<p class="easy">{esc(n["easy"])}</p>' if n.get("easy") else "")
-                      + glossary(n.get("terms"), opened=True)
+                      + glossary(n.get("terms"), opened=False)
                       + f'<p><b>생각해 볼 점:</b> {esc(n["think"])}</p></li>')
     themes_block = (f'<ol class="news">{themes_html}</ol>' if themes_html
                     else '<p class="small">오늘은 잡지·신문 소식을 가져오지 못했어요.</p>')
