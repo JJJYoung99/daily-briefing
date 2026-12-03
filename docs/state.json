@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "공모가 (Offering Price)",
     "조정장 (Correction)",
     "공매도 (Short Selling)",
     "증안펀드 (증권시장안정펀드)",
@@ -19,11 +18,11 @@
     "외국인 순매도",
     "데이터센터",
     "달러지수 (DXY, US Dollar Index)",
-    "통화 긴축 (Monetary Tightening)"
+    "통화 긴축 (Monetary Tightening)",
+    "양자내성암호 (PQC, Post-Quantum Cryptography)"
   ],
-  "last_run": "2026-12-03T18:40:00.100905+09:00",
+  "last_run": "2026-12-04T06:03:26.832011+09:00",
   "recent_skin": [
-    "어븀야그(Er:YAG) 레이저와 물 흡수: 왜 2940nm일까",
     "PRP (혈소판 풍부 혈장, Platelet-Rich Plasma)의 원리",
     "플라즈마(Plasma) 에너지 기기의 원리",
     "기미 (Melasma)와 트라넥삼산 (Tranexamic Acid)의 원리",
@@ -42,7 +41,8 @@
     "HIFU(고강도 집속 초음파)",
     "피부 장벽",
     "피코초 레이저 (Picosecond Laser)의 원리: 열 대신 '충격'으로 색소 깨기",
-    "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기"
+    "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기",
+    "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -170,13 +170,13 @@
     "https://www.bosa.co.kr/news/articleView.html?idxno=3018039",
     "https://www.dermatologytimes.com/view/recognizing-and-managing-testosterone-associated-acne",
     "https://pubmed.ncbi.nlm.nih.gov/43086410/",
-    "https://pubmed.ncbi.nlm.nih.gov/42975541/"
+    "https://pubmed.ncbi.nlm.nih.gov/42975541/",
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbTVGWkI4VkFsS3pJU3c5OTl3TlBHdkxPR1dSVkRKSmNJckwtTU96ckdVMzJHbW44V1NSVFl2cHc5d0FaS3NGX3I5MFhva0FrYk84MkJCVE9qVGxERDNjaGpuWUptSDdydXc?oc=5",
+    "https://www.dermatologytimes.com/view/individualizing-postprocedural-skin-care-and-scar-management",
+    "https://pubmed.ncbi.nlm.nih.gov/43099240/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047268/"
   ],
   "recent_skin_titles": [
-    "얼굴 개선용 히알루론산 필러 VYC-17.5L의 효과·지속성·안전성: 체계적 문헌고찰과 단일군 메타분석",
-    "난치성 주사(로사세아)에서 리도카인·프릴로카인 크림과 고주파 병용: 전향적 단일기관 평가자 눈가림 무작위 반쪽 얼굴 대조시험",
-    "미 FDA, 여드름약 이소트레티노인 임신 검사 요건 간소화",
-    "한국비티비, 국산 레이저 'LEXER1726·LEXER2910' 의료기기 허가",
     "인간 양막 중간엽줄기세포 유래 엑소좀 드레싱, 주근깨·지루각화증 Q스위치 532nm 레이저 후 회복을 앞당긴다: 단일눈가림 반쪽 얼굴 예비연구",
     "폴리-L-락트산(PLLA) 주사 후 생기는 비염증성·염증성 결절의 진단과 관리: 국제 전문가 합의 권고",
     "LAUB’S FEEDING & CUBING, INC. EXPANDS RECALL OF A Grade MINI HAY CUBES AND MINI 3-WAY MIX HAY CUBES BECAUSE OF POTENTIAL CLOSTRIDIUM BOTULINUM CONTAMINATION",
@@ -196,6 +196,10 @@
     "의료계, 한의계의 레이저·마취·모발이식 교육 확대에 공동 대응",
     "테스토스테론 관련 여드름, 어떻게 알아보고 관리할까",
     "안면 모세혈관확장증 치료에 쓴 520±10nm 다이오드 레이저",
-    "위축성 여드름 흉터에 대한 프랙셔널 마이크로니들 고주파(MNRF)의 임상 결과와 환자 중심 이점: 후향 연구"
+    "위축성 여드름 흉터에 대한 프랙셔널 마이크로니들 고주파(MNRF)의 임상 결과와 환자 중심 이점: 후향 연구",
+    "중국 NMPA, 의료미용 초음파 기기 분류 기준 명문화…리프팅·탄력 개선은 '3등급'",
+    "시술 후 피부 관리와 흉터 관리, 환자마다 맞춤으로",
+    "눈꺼풀·눈가 주름과 처짐에 쓴 프랙셔널 CO₂ 레이저: 표준화된 프로토콜의 단기·장기 결과",
+    "여드름 후 홍반에 색깔에 따라 고른 롱펄스 532/1064nm KTP/Nd:YAG 레이저: 실제 진료 연구"
   ]
 }

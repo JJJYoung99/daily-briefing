@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 4일 (금) · 약 15분 읽기</div>
+    <h1>AI발 암호 보안 공포에 비트코인 12% 급락, 코스피는 5500 회복</h1>
+    <p class="lede">AI와 양자컴퓨터가 지금의 암호를 위협할 수 있다는 경고가 나오면서 코인 시장이 크게 흔들렸어요. 반면 코스피는 연기금·외국인 매수로 한 달 만에 5500선을 되찾았어요. 같은 날 자산마다 전혀 다르게 움직였어요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,518.27</div><div class="d up">▲ 4.42%</div><div class="when">12/3 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,773</div><div class="d up">▲ 0.34%</div><div class="when">12/4 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$52,422</div><div class="d dn">▼ 12.03%</div><div class="when">12/4 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>암호 보안 공포:</b> 미국 국가안보국(NSA)이 양자내성 암호로의 전환을 경고했어요. 오픈AI·앤트로픽·구글 등 8개사도 &#x27;신속 전환&#x27; 공동성명을 냈어요. 그러자 비트코인이 11~13%대 급락해 5만2천달러대로 내려왔어요.</li><li><b>결함은 아직:</b> 전문가들은 비트코인 자체의 보안 결함이 발견된 건 아니라고 봐요. 다만 암호체계를 바꾸는 과정의 비용과 불확실성이 부담이라는 지적이에요.</li><li><b>레버리지 청산:</b> 빚을 내 투자한 대규모 포지션이 강제로 정리됐어요. 이게 겹치면서 시장 전반에 투매가 번졌어요.</li><li><b>코스피 쌍끌이:</b> 연기금과 외국인이 함께 사들이면서 코스피가 4% 넘게 올랐어요. 한 달 만에 5500선을 회복했어요. 나스닥은 0.3% 올랐는데, 뚜렷한 상승 이유는 아직 보도되지 않았어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 양자내성암호 (PQC, Post-Quantum Cryptography)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">💻</div><div class="lb">강력한 계산</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔓</div><div class="lb">옛 자물쇠 위험</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔐</div><div class="lb">새 자물쇠로</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🛡️</div><div class="lb">데이터 보호</div></div></div><p class="cap">도둑이 만능열쇠를 만들 수 있다는 소문이 돌자, 구조가 전혀 다른 새 자물쇠로 미리 바꾸는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📉😳</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">비트코인이 암호 때문에 12%나 떨어졌대요, 왜요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🔑🏠</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">만능열쇠 소문 돌면 자물쇠부터 바꾸잖아. 그거야.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔐🧮</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">다만 아직 뚫린 건 아냐. 바꾸는 비용·혼란이 걱정인 거지.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡🙂</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 깨지기 전에 미리 바꾸는 새 암호구나!</span></div></div></div>
+    <p>양자내성암호는 양자컴퓨터처럼 아주 강력한 계산으로도 풀기 어렵게 새로 설계한 암호 방식이에요. 인터넷·금융·코인에 쓰는 지금의 암호가 뚫리기 전에 미리 바꿔 두자는 개념이에요. 오늘 NSA 경고와 빅테크 8곳의 &#x27;신속 전환&#x27; 성명으로 비트코인이 급락했어요. 다만 전문가들은 당장 뚫린 게 아니라 전환 비용과 불확실성이 문제라고 봐요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">The Block · 토큰화·크립토</div><h3><a href="https://www.theblock.co/news/regulation/2026-12-03-sec-chair-atkins-signals-broader-tokenized-securities-rulemaking-in-coming-months-449709" target="_blank" rel="noopener">미국 SEC, &#x27;토큰 증권&#x27; 규칙 본격 손질 예고</a></h3><p>미국 증권거래위원회(SEC) 폴 앳킨스 위원장이 몇 달 안에 토큰화 증권(tokenized securities) 규칙을 더 넓게 만들겠다는 신호를 보냈어요. 주식이나 채권 같은 전통 자산을 블록체인 위의 토큰으로 발행·거래하는 길을 제도로 정리하겠다는 뜻이에요. 규칙이 생기면 그동안 회색지대였던 영역에 증권사·자산운용사가 들어올 명분이 생겨요. <span class="so">앞으로 내가 쓰는 증권 계좌나 ETF가 블록체인 기술 위에서 돌아갈 수 있어서, 투자 상품의 모양이 바뀌는 출발점이 될 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>토큰화 증권(tokenized securities)</dt><dd>주식·채권 같은 권리를 블록체인 위 디지털 토큰으로 만든 거예요. 종이 차트를 전자의무기록(EMR)으로 옮긴 것처럼, 내용은 같고 기록·이전 방식이 바뀌는 거라고 보면 돼요.</dd><dt>규칙 제정(rulemaking)</dt><dd>규제 기관이 법 테두리 안에서 구체적인 운영 규칙을 새로 만드는 절차예요. 보통 초안 공개와 의견 수렴을 거쳐요.</dd></dl></details></li><li><div class="src">STAT · 바이오·신약</div><h3><a href="https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-market-growth/" target="_blank" rel="noopener">FDA 경고에도 &#x27;안티에이징 엑소좀&#x27; 시술 붐</a></h3><p>미용 클리닉과 메드스파(med spa)에서 효과가 입증되지 않은 엑소좀 시술 마케팅이 늘고 있대요. 미국 FDA는 잠재적 위해를 경고했지만, 과학적 근거가 부족한 상태로 시장이 커지고 있다는 내용이에요. 수요가 규제와 근거보다 앞서 달리는 구조예요. <span class="so">피부미용 진료 현장과 바로 닿는 이슈라, 환자 설명과 시술 선택에서 근거·규제 상태를 다시 점검해 볼 계기가 돼요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>엑소좀(exosome)</dt><dd>세포가 내보내는 아주 작은 주머니 모양의 입자로, 단백질·RNA 같은 물질을 담아 세포끼리 신호를 주고받는 데 쓰여요.</dd><dt>메드스파(med spa)</dt><dd>미국에서 스파 분위기에 레이저·주사 같은 의료 미용 시술을 결합한 업소를 말해요. 의사 관리 수준이 곳마다 달라 규제 논란이 자주 생겨요.</dd></dl></details></li><li><div class="src">STAT · 의료와 AI</div><h3><a href="https://www.statnews.com/2026/12/03/hospital-use-of-generative-ai-explosive-growth-health-tech/" target="_blank" rel="noopener">병원들의 생성형 AI 사용, 폭발적으로 늘었다</a></h3><p>미국 병원에서 생성형 AI 사용이 빠르게 늘고 있다는 데이터가 나왔어요. 같은 소식지에서 FDA의 영상의학 AI 규제와 ChatGPT 건강 개인정보 관련 업데이트도 함께 다뤘어요. 도입 속도가 빨라질수록 규제와 개인정보 보호가 따라잡아야 하는 숙제가 커져요. <span class="so">진료 기록 요약이나 환자 응대에 AI를 쓰는 게 흔해지면, 우리 병원도 도입 여부와 개인정보 관리 기준을 고민하게 될 거예요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>생성형 AI(generative AI)</dt><dd>글·이미지·요약 같은 새 결과물을 만들어 내는 AI예요. 진료 기록 초안을 써 주는 AI가 대표적인 예예요.</dd></dl></details></li><li><div class="src">Financial Times · 연금·제도</div><h3><a href="https://www.ft.com/content/4d20786d-bfb1-44fc-9b18-14f26e454ad6?syn-25a6b1a6=1" target="_blank" rel="noopener">사모자본이 보험사로… 보험 감독관이 &#x27;월가 경찰&#x27;이 됐다</a></h3><p>사모자본(private capital)이 보험사들을 사들이거나 손잡으면서, 보험 규제 당국이 이 흐름을 따라잡으려 애쓰고 있대요. 보험사는 고객 보험료를 오래 굴리는 큰 돈주머니라, 운용사 입장에선 안정적인 자금줄이 돼요. 그래서 원래 소비자 보호가 일이던 보험 감독관이 월가 자금 흐름의 감시자 역할까지 떠안게 된 구조예요. <span class="so">내가 든 연금보험·종신보험의 돈이 어디에 투자되는지가 바뀌고 있다는 뜻이라, 노후 자산의 안전성과 직결돼요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>사모자본(private capital)</dt><dd>증권시장에 공개되지 않은 기업이나 대출에 투자하는 돈이에요. 사모펀드·사모대출 운용사가 대표적이고, 일반 공모 펀드보다 정보 공개가 적어요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218082" target="_blank" rel="noopener">오픈AI·앤트로픽·구글 등 8개사, &quot;암호 체계 빨리 바꿔야&quot; 공동성명</a></h3><p>미국 주요 기술 기업 8곳이 전 세계 기업과 정부에 양자내성암호(PQC)로 빨리 전환하라고 촉구했어요. AI 발전이 기존 암호에 위협이 될 수 있다는 미국 정부의 경고를 지지하는 취지예요. <span class="so">은행·병원 전산부터 코인까지, 우리가 쓰는 디지털 보안의 기본 틀이 바뀌기 시작했다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218065" target="_blank" rel="noopener">중국 빅테크 3사, 엔비디아 칩 예산 일부를 중국산으로 돌린다</a></h3><p>텐센트·알리바바·바이트댄스가 엔비디아 칩과 해외 컴퓨팅에 배정했던 내년 예산 일부를 중국산 칩과 자체 반도체 개발에 쓸 것으로 알려졌어요. 미국이 해외 데이터센터를 통한 첨단 칩 이용까지 제한한 영향이에요. <span class="so">미국의 수출 규제가 AI 반도체 시장을 &#x27;미국 진영&#x27;과 &#x27;중국 진영&#x27;으로 나누고 있다는 뜻이에요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218064" target="_blank" rel="noopener">전 구글 수석 과학자 제프 딘의 스타트업, 첫 투자로 약 1.6조원 유치</a></h3><p>제프 딘이 공동 창업한 디스커버리 루프가 시드(창업 초기) 단계에서 12억달러를 유치했어요. AI가 스스로를 개선하는 기술(RSI, 재귀적 자기개선)로 과학 연구를 자동화하는 게 목표예요. <span class="so">창업 첫 투자부터 조 단위 돈이 몰릴 만큼 &#x27;AI로 연구 자체를 자동화&#x27;하는 분야에 기대가 크다는 걸 보여 줘요.</span></p></li><li><div class="src">Google AI · 공식 발표</div><h3><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" target="_blank" rel="noopener">구글, 검색 기록은 남기고 AI 학습에만 안 쓰이게 하는 설정 추가</a></h3><p>구글이 검색·지도·쇼핑 기록은 그대로 두면서 그 데이터를 AI 학습에서 빼는(옵트아웃) 새 설정을 내놨어요. <span class="so">내 데이터가 AI 학습에 쓰일지 사용자가 직접 고를 수 있는 선택지가 늘고 있다는 뜻이에요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">The Economist</div><h3><a href="https://www.economist.com/finance-and-economics/2026/12/03/is-ai-to-blame-for-the-graduate-recession" target="_blank" rel="noopener">대졸 취업난, 진짜 범인은 AI일까?</a></h3><p class="so">&#x27;AI가 신입 일자리를 없앤다&#x27;는 말이 흔한데, 원인을 잘못 짚으면 대책도 엇나가니 지금 짚어 볼 만해요.</p><p><b>무슨 글:</b> 대졸자 취업 부진(graduate recession)의 원인이 AI인지 묻고, 문제는 ChatGPT가 아니라 줌(Zoom), 즉 원격근무에서 시작됐을 수 있다는 관점을 다룬 글이에요.</p><p><b>배경:</b> 신입 직원은 보통 선배 옆에서 보고 묻고 따라 하며 일을 배워요. 코로나19 팬데믹 때 원격근무와 화상회의가 크게 퍼지면서 이런 어깨너머 학습 기회가 줄었다는 지적이 많았어요. 또 경기가 흔들리면 기업은 경력자보다 신입 채용부터 줄이는 경향이 있어 청년 고용은 경기에 더 민감해요. 그래서 대졸 취업난은 기술 변화, 일하는 방식, 경기 흐름이 겹쳐 생기는 문제로 볼 수 있어요.</p><p class="easy">쉽게 말하면, 전공의가 교수님 옆에서 회진을 돌며 배우는데 갑자기 모든 회진이 화상으로 바뀐 상황을 떠올려 보세요. 배우는 속도가 느려지고, 병원은 신입을 뽑아 가르치는 게 부담스러워져요. AI 탓만 하기 전에 이런 &#x27;배움의 통로&#x27;가 먼저 좁아졌을 수 있다는 얘기예요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>대졸자 불황(graduate recession)</dt><dd>전체 경제보다 갓 졸업한 사람들의 취업이 유독 어려운 상황을 가리키는 말이에요.</dd><dt>원격근무(remote work)</dt><dd>사무실 대신 집 등에서 화상회의·메신저로 일하는 방식이에요. 출퇴근은 줄지만 옆에서 보고 배우는 기회도 줄어요.</dd><dt>엔트리 레벨(entry-level) 일자리</dt><dd>경력 없이 처음 들어가는 신입 자리예요. 병원으로 치면 인턴·신규 간호사 같은 첫 단계예요.</dd></dl></details><p><b>생각해 볼 점:</b> 우리 병원에서 신규 직원이 일을 배우는 방식 중, 원격이나 AI로 대체되면 사라질 &#x27;어깨너머 배움&#x27;은 무엇일까요?</p></li><li><div class="src">The Economist</div><h3><a href="https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market" target="_blank" rel="noopener">중국 공산당은 왜 주가에 그렇게 매달릴까</a></h3><p class="so">중국 증시 뉴스가 나올 때마다 정부 개입 얘기가 따라붙는 이유를 이해하는 데 도움이 돼요.</p><p><b>무슨 글:</b> 중국 공산당이 주가를 자신들의 &#x27;성과 정당성&#x27;을 시험하는 잣대로 보고 있어서, 주식시장에 지나치게 큰 믿음을 두고 있다는 점을 다룬 글이에요.</p><p><b>배경:</b> 중국은 선거로 정권을 평가받지 않기 때문에, 경제 성장과 생활 수준 향상 같은 &#x27;성과&#x27;로 통치의 정당성을 보여 주려는 경향이 있다고 흔히 설명돼요. 중국 증시는 개인 투자자 비중이 큰 시장으로 알려져 있어 주가 급락이 사회 불만으로 번질 수 있어요. 그래서 주가가 크게 흔들릴 때 국가 자금이 주식을 사들이는 등 정부가 시장을 떠받치는 모습이 여러 번 나타났어요. 하지만 가격을 인위적으로 받치면 시장이 기업 가치를 제대로 반영하지 못한다는 비판도 함께 따라와요.</p><p class="easy">쉽게 말하면, 병원장이 &#x27;환자 만족도 점수&#x27;를 자기 실력의 증거로 여긴 나머지 점수만 올리려고 애쓰는 상황과 비슷해요. 점수는 원래 진료의 질을 비추는 거울이어야 하는데, 점수 자체를 관리하기 시작하면 거울이 흐려져요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>성과 정당성(performance legitimacy)</dt><dd>선거가 아니라 경제 성장 같은 &#x27;결과&#x27;로 권력을 인정받으려는 방식이에요. 성적이 떨어지면 정당성도 흔들린다는 부담이 생겨요.</dd><dt>시장 개입(market intervention)</dt><dd>정부나 국가 기관이 직접 주식을 사거나 규칙을 바꿔 가격 흐름을 바꾸려는 행동이에요. 열을 해열제로 내리는 것처럼 증상은 누그러지지만 원인은 그대로일 수 있어요.</dd><dt>개인 투자자(retail investor)</dt><dd>기관이 아닌 일반인이 자기 돈으로 투자하는 경우예요. 개인 비중이 큰 시장은 분위기에 따라 더 크게 출렁이는 경향이 있어요.</dd></dl></details><p><b>생각해 볼 점:</b> 정부가 주가를 떠받쳐 주는 시장은 투자자에게 안심이 될까요, 아니면 진짜 가치를 가리는 위험 요인일까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">의학신문 · 규제기관 발표</div><h3><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbTVGWkI4VkFsS3pJU3c5OTl3TlBHdkxPR1dSVkRKSmNJckwtTU96ckdVMzJHbW44V1NSVFl2cHc5d0FaS3NGX3I5MFhva0FrYk84MkJCVE9qVGxERDNjaGpuWUptSDdydXc?oc=5" target="_blank" rel="noopener">중국 NMPA, 의료미용 초음파 기기 분류 기준 명문화…리프팅·탄력 개선은 &#x27;3등급&#x27;</a></h3><p>중국 의약품 규제기관(NMPA)이 의료미용용 초음파 기기의 분류 기준을 문서로 정했어요. 기사 제목에 따르면 리프팅·탄력 개선 목적 기기는 3등급으로 분류돼요. 중국에서 3등급은 가장 엄격하게 관리하는 의료기기 등급이에요. 세부 요건은 기사 요약에 나와 있지 않아요. <span class="so">HIFU(고강도 집속 초음파) 같은 리프팅 기기를 중국에 수출하거나 비교할 때 허가 문턱이 높다는 걸 알 수 있는 규제 레퍼런스예요.</span></p></li><li><div class="src">Dermatology Times · 학회·전문가 의견</div><h3><a href="https://www.dermatologytimes.com/view/individualizing-postprocedural-skin-care-and-scar-management" target="_blank" rel="noopener">시술 후 피부 관리와 흉터 관리, 환자마다 맞춤으로</a></h3><p>고레티 호 타그바(Goretti Ho Taghva) 박사가 시술 후 회복을 돕는 방법을 설명했어요. 흉터 위험 평가, 개인 맞춤 사후 관리, 조기 개입, 환자 교육을 다뤘어요. 전문가 의견이고 연구 자료는 아니어서, 기사 요약에는 대상 수가 없어요. <span class="so">레이저·시술 뒤 흉터 위험을 미리 평가하고 일찍 개입하자는 관점을 정리할 때 참고할 수 있어요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">Lasers Med Sci 2026 · <a href="https://doi.org/10.1007/s10103-026-04898-1" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43099240/" target="_blank" rel="noopener">눈꺼풀·눈가 주름과 처짐에 쓴 프랙셔널 CO₂ 레이저: 표준화된 프로토콜의 단기·장기 결과</a></h3><p class="ds">단일군 평가자 눈가림 임상시험 · 27명 · 1회 시술 · 12개월 추적</p><p>1회 시술 뒤 눈꺼풀·눈가 처짐이 줄었고(p&lt;0.0001), 잔주름과 주름 깊이도 줄었어요(p&lt;0.0001). 3개월째 74%가 &#x27;좋은 개선(50~75% 교정)&#x27;을 보였어요. 효과는 6개월에 가장 컸고 12개월에는 조금 줄었어요. 12개월째 환자의 70%가 만족 또는 매우 만족이라고 답했고, 예상하지 못한 부작용은 없었어요.</p><p class="so">눈가 탄력·주름에 프랙셔널 CO₂ 1회 시술을 표준 프로토콜로 했을 때, 효과가 1년 정도 유지될 수 있다는 예비 근거예요.</p><p class="lim">한계: 비교군이 없고 대상이 27명으로 적어요. 연구용으로 만든 평가 척도를 썼어요. 저자들은 이해관계가 없다고 밝혔어요.</p></li><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71205" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047268/" target="_blank" rel="noopener">여드름 후 홍반에 색깔에 따라 고른 롱펄스 532/1064nm KTP/Nd:YAG 레이저: 실제 진료 연구</a></h3><p class="ds">단일기관 후향 코호트 · 136명 · 4주 간격 3회</p><p>전체 얼굴을 532nm로 낮은 에너지로 훑은 뒤 병변 색깔에 따라 파장을 골랐어요. 분홍~빨간 병변은 532nm, 보랏빛 병변은 1064nm를 썼어요. CAT 점수 중앙값은 5에서 1로, 홍반 면적 비율 중앙값은 4.50%에서 1.00%로 줄었어요. 초록 자료에서 p값 표기가 잘려 있어 정확한 값은 확인하기 어려워요.</p><p class="so">멍(자반)이 잘 생기는 펄스 색소 레이저(PDL) 대신, 붉은 자국의 색깔로 파장을 고르는 방식도 선택지가 될 수 있다는 실제 진료 자료예요.</p><p class="lim">한계: 비교군이 없는 후향 연구라 효과를 단정할 수 없어요. 저자들도 전향 대조연구로 확인이 필요하다고 했어요. 이해관계 정보는 자료가 잘려 있어 확인되지 않아요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기</b><figure class="flow"><div class="steps"><div class="st"><div class="em">🩸</div><div class="lb">헤모글로빈</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🎯</div><div class="lb">파장 맞추기</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔥</div><div class="lb">혈관만 가열</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🌸</div><div class="lb">붉은기 감소</div></div></div><p class="cap">과녁의 거리와 색깔에 맞춰 화살을 고르는 것처럼, 혈관의 깊이와 색에 맞춰 파장을 골라요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">🔴🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">붉은 여드름 자국에 532·1064nm를 나눠 쓴대요, 왜요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🏹🎯</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">가까운 과녁, 먼 과녁에 쓰는 화살이 다른 거랑 비슷해.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🩸🔬</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">532는 얕게 잘 흡수, 1064는 깊이 가. 다만 멜라닌도 흡수해.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😊</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 혈관 깊이·색 보고 파장 고르는 거구나!</span></div></div></div><p>혈관 레이저는 혈액 속 헤모글로빈(hemoglobin)이 빛을 흡수해 열을 내는 원리를 써요. 532nm는 헤모글로빈에 잘 흡수되지만 얕게 들어가고 멜라닌(melanin)도 흡수해요. 그래서 얕고 붉은 혈관에 맞지만, 피부색이 어두우면 색소 부작용을 조심해야 해요. 1064nm는 헤모글로빈·멜라닌 흡수가 약한 대신 깊이 들어가요. 그래서 깊거나 보랏빛인 혈관에 쓰지만, 더 높은 에너지가 필요해 과열·흉터 위험을 주의해야 해요. 오늘 여드름 후 홍반 연구가 병변 색깔로 파장을 고른 것도 이 원리예요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/42766279/" target="_blank" rel="noopener">Laser Therapy for Cutaneous Vascular Anomalies: Efficacy, Safety, and Innovations.</a> Am J Clin Dermatol 2026</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.yna.co.kr/view/AKR20261203193600002" target="_blank" rel="noopener">연합뉴스 경제 · 비트코인, 빅테크 성명에 11%대 급락…5만2천달러대로 &#x27;뚝&#x27;</a></li><li><a href="https://www.hankyung.com/article/2026120383011" target="_blank" rel="noopener">한국경제 증권 · 연기금·외국인 쌍끌이…한달 만에 5500 회복</a></li><li><a href="https://www.blockmedia.co.kr/archives/1174238" target="_blank" rel="noopener">블록미디어 · [뉴욕 코인시황/마감] AI·양자컴퓨터 공포에 비트코인 13.2%↓…투매</a></li><li><a href="https://www.blockmedia.co.kr/archives/1174221" target="_blank" rel="noopener">블록미디어 · AI 보안 공포에 무너진 비트코인…6만달러 회복 조건은</a></li><li><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" target="_blank" rel="noopener">Google AI · We&#x27;re rolling out a new model training c</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218082" target="_blank" rel="noopener">AI타임스 · 오픈AI·앤트로픽 등 8개사 공동성명...&quot;암호화 체계 신속 전환해야&quot;</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218065" target="_blank" rel="noopener">AI타임스 · 텐센트·알리바바·바이트댄스, 엔비디아 칩 예산 중국산으로 전환</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218064" target="_blank" rel="noopener">AI타임스 · 전 구글 수석 과학자 제프 딘, RSI 스타트업으로 시드 투자 1.6조 </a></li><li><a href="https://www.economist.com/finance-and-economics/2026/12/03/is-ai-to-blame-for-the-graduate-recession" target="_blank" rel="noopener">The Economist · Is AI to blame for the graduate recessio</a></li><li><a href="https://www.statnews.com/2026/12/03/hospital-use-of-generative-ai-explosive-growth-health-tech/" target="_blank" rel="noopener">STAT · STAT+: Hospital use of generative AI exp</a></li><li><a href="https://www.statnews.com/2026/12/03/exosome-treatments-boom-unapproved-therapy-market-growth/" target="_blank" rel="noopener">STAT · STAT+: Anti-aging exosome treatments are</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-03-sec-chair-atkins-signals-broader-tokenized-securities-rulemaking-in-coming-months-449709" target="_blank" rel="noopener">The Block · SEC Chair Atkins signals broader tokeniz</a></li><li><a href="https://www.economist.com/finance-and-economics/2026/12/01/chinas-communists-have-too-much-faith-in-the-stock-market" target="_blank" rel="noopener">The Economist · China’s communists have too much faith i</a></li><li><a href="https://www.ft.com/content/4d20786d-bfb1-44fc-9b18-14f26e454ad6?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · The unlikely policemen of Wall Street’s </a></li><li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbTVGWkI4VkFsS3pJU3c5OTl3TlBHdkxPR1dSVkRKSmNJckwtTU96ckdVMzJHbW44V1NSVFl2cHc5d0FaS3NGX3I5MFhva0FrYk84MkJCVE9qVGxERDNjaGpuWUptSDdydXc?oc=5" target="_blank" rel="noopener">의학신문 · 중국 NMPA, 의료미용 초음파 분류 기준 명문화…리프팅·탄력 개선 ‘3</a></li><li><a href="https://www.dermatologytimes.com/view/individualizing-postprocedural-skin-care-and-scar-management" target="_blank" rel="noopener">Dermatology Times · Individualizing Postprocedural Skin Care</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43099240/" target="_blank" rel="noopener">Lasers Med Sci · Fractional CO₂ laser for eyelid and peri</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047268/" target="_blank" rel="noopener">J Cosmet Dermatol · Color-Guided Long-Pulsed 532/1064-nm KTP</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-04.html">12/04</a><a href="2026-12-03.html">12/03</a><a href="2026-12-02.html">12/02</a><a href="2026-12-01.html">12/01</a><a href="2026-11-30.html">11/30</a><a href="2026-11-29.html">11/29</a><a href="2026-11-28.html">11/28</a><a href="2026-11-27.html">11/27</a><a href="2026-11-26.html">11/26</a><a href="2026-11-25.html">11/25</a><a href="2026-11-24.html">11/24</a><a href="2026-11-23.html">11/23</a><a href="2026-11-22.html">11/22</a><a href="2026-11-21.html">11/21</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-04 06:03 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
