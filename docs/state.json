@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "실질금리 (Real Interest Rate)",
     "현물 ETF (Spot ETF)",
     "공모가 (Offering Price)",
     "조정장 (Correction)",
@@ -19,11 +18,11 @@
     "PMI (구매관리자지수, Purchasing Managers' Index)",
     "PBR (주가순자산비율, Price-to-Book Ratio)",
     "외국인 순매도",
-    "데이터센터"
+    "데이터센터",
+    "달러지수 (DXY, US Dollar Index)"
   ],
-  "last_run": "2026-12-03T14:10:09.186907+09:00",
+  "last_run": "2026-12-03T14:14:13.803489+09:00",
   "recent_skin": [
-    "켈로이드 (Keloid)와 비후성 반흔 (Hypertrophic Scar)의 차이",
     "프랙셔널 레이저 (Fractional Laser)의 원리: 피부를 '점'으로 나눠 치료하기",
     "어븀야그(Er:YAG) 레이저와 물 흡수: 왜 2940nm일까",
     "PRP (혈소판 풍부 혈장, Platelet-Rich Plasma)의 원리",
@@ -42,7 +41,8 @@
     "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기",
     "콜라겐 생성 자극제 (Biostimulator) PLLA의 원리: 채우지 않고 '만들게' 하기",
     "HIFU(고강도 집속 초음파)",
-    "피부 장벽"
+    "피부 장벽",
+    "피코초 레이저 (Picosecond Laser)의 원리: 열 대신 '충격'으로 색소 깨기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -162,13 +162,13 @@
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1WSk83X01LTG1WVU9CRGhEV1hURmJMV3dZLUpncUpxNnEtaXpoNHlPekJlNF9fY3R4bmJ2NXcxOGh3WDhDc283OUlnNnVwMHptWXc?oc=5",
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBHdExTMGlLUklQdERwTW5IX0JFZVk3eGpxS1JEZUV0eDRZaF8wR1duYnp3RjdPNVNrTWtqV0xSV2ZOUE5xR2hvTEtJalNHWDZibVdWYQ?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43047248/",
-    "https://pubmed.ncbi.nlm.nih.gov/42909838/"
+    "https://pubmed.ncbi.nlm.nih.gov/42909838/",
+    "https://www.dermatologytimes.com/view/optimizing-injectable-treatment-sequencing-for-menopausal-skin",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcG1oWmpKSlJVQk5hMDczRl94WWdJb3BrMzRpdnA4a0lJbWZFMzVUMFRYUUxoa3djOTNwQ3FHUEtrYllpbVNOLTc2cklDbHNoLV90dXQ5WXMzT2VCTDQxX0Iwc1lBQ3hNbVFaSE9DQm5rMWw5UEhPVURnNUNMQ1ZjVGR1eUZEdDNXcENoa2lYQ29ZS2gxU25qS2lxaXRSRXcwOFA5RldMUm4?oc=5",
+    "https://pubmed.ncbi.nlm.nih.gov/43115208/",
+    "https://pubmed.ncbi.nlm.nih.gov/42901881/"
   ],
   "recent_skin_titles": [
-    "얼굴 회춘을 위한 가정용 LED 광생체조절 기기의 효과와 안전성: 체계적 문헌고찰",
-    "입가 회춘을 위한 히알루론산·콜라겐 병용 주사: 무작위 대조시험",
-    "히알루론산 얼굴 필러 후 초음파로 확인된 혈관 폐색과 관련된 임상 징후: 후향 탐색 연구",
-    "비타민A(레티노이드) 바르는 제품, 눈 통증·건조감과 관련",
     "CO2 레이저 눈꺼풀 성형술은 기존 수술보다 수술 직후 경과가 좋다: 체계적 문헌고찰과 메타분석",
     "중등도~중증 팔자주름 교정용 가교 히알루론산 필러의 효과와 안전성: 다기관 무작위 임상시험",
     "식약처, 집속형 초음파 리프팅 기기 심사 가이드라인 제정",
@@ -188,6 +188,10 @@
     "라메디텍, 레이저 의료기기 ‘레인젯’ 식약처 허가 획득",
     "뉴메코, 보툴리눔 톡신 '뉴럭스' 콜롬비아 품목허가 획득",
     "Topical Epidermal Growth Factor in Acne Vulgaris and Acne-Related Sequelae: Mechanistic Rationale, Clinical Evidence, and Formulation Challenges.",
-    "Skin Quality and Safety Following Liquid-Form Polycaprolactone for Facial Rejuvenation: A Prospective Single-Arm Study."
+    "Skin Quality and Safety Following Liquid-Form Polycaprolactone for Facial Rejuvenation: A Prospective Single-Arm Study.",
+    "폐경기 피부, 스킨부스터와 콜라겐 자극제 주사 '순서'를 어떻게 짤까",
+    "화농성 한선염 치료에 레이저 제모를 쓰는 방법",
+    "기미가 동반된 광노화에 대한 755nm 피코초 레이저: 플랫 옵틱 vs 회절 렌즈 배열(DLA) 비교, 중국 여성 대상 무작위 반쪽 얼굴 시험",
+    "백반증 환자의 기미 치료 안전성: 국제 e-델파이 전문가 합의"
   ]
 }
