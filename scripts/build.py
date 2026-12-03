@@ -1,4 +1,4 @@
-"""매일 아침 피드: AI·IT 소식과 주식·코인 시장을 초보용 한국어 브리핑 한 페이지로 만든다.
+"""매일 아침 피드: 시장·AI·IT·잡지 해설·피부미용 소식을 초보용 한국어 브리핑 한 페이지로 만든다.
 
 GitHub Actions가 매일 아침 이 스크립트를 실행하고, 결과(docs/)를 GitHub Pages로 공개한다.
 - 뉴스와 시세는 공개 RSS·무료 API에서 직접 가져온다 (키 필요 없음).
@@ -41,6 +41,33 @@ MARKET_FEEDS = [
     ("한국경제 증권", "https://www.hankyung.com/feed/finance", "전문", 10),
     ("블록미디어", "https://www.blockmedia.co.kr/feed", "전문", 8),
 ]
+# 넓게 보기·깊이 읽기: 이름 있는 잡지·신문·학술지의 공개 RSS(제목·공개 요약만 쓴다. 본문을 가져오거나 페이월을 우회하지 않는다)
+# (이름, 주소, 등급, 최대 개수)
+DEEP_FEEDS = [
+    ("The Economist", "https://www.economist.com/finance-and-economics/rss.xml", "잡지", 8),
+    ("The Economist", "https://www.economist.com/business/rss.xml", "잡지", 6),
+    ("The Economist", "https://www.economist.com/science-and-technology/rss.xml", "잡지", 6),
+    ("Financial Times", "https://www.ft.com/rss/home", "신문", 10),
+    ("Bloomberg", "https://feeds.bloomberg.com/markets/news.rss", "통신", 10),
+    ("Forbes", "https://www.forbes.com/innovation/feed/", "잡지", 6),
+    ("TIME", "https://time.com/feed/", "잡지", 6),
+    ("Le Monde diplomatique", "https://mondediplo.com/backend", "잡지", 5),
+    ("Foreign Affairs", "https://www.foreignaffairs.com/rss.xml", "잡지", 5),
+    ("The Atlantic", "https://www.theatlantic.com/feed/channel/ideas/", "잡지", 5),
+    ("The Atlantic", "https://www.theatlantic.com/feed/channel/technology/", "잡지", 5),
+    ("Nature", "https://www.nature.com/nature.rss", "학술지", 8),
+    ("Science", "https://www.science.org/rss/news_current.xml", "학술지", 6),
+    ("STAT", "https://www.statnews.com/feed/", "전문", 8),
+    ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/", "전문", 8),
+    ("The Block", "https://www.theblock.co/rss.xml", "전문", 6),
+    ("노블레스", "https://www.noblesse.com/rss", "잡지", 5),
+]
+# 넓게 보기에서 먼저 볼 주제: 토큰화·크립토 ETF, AI 인프라 금융, 연금·제도, 바이오·신약, 의료와 AI
+THEME_WORDS = re.compile(
+    r"tokeni|stablecoin|crypto|bitcoin|ether|ETF|blockchain|data.?cent|GPU|Nvidia|chip|semiconductor|power grid|"
+    r"cooling|private credit|private equity|bond|debt|pension|401\(k\)|retire|annuit|biotech|drug|pharma|trial|FDA|"
+    r"gene|RNA|vaccine|obesity|GLP|hospital|doctor|physician|health|medic|clinic|AI\b|artificial intelligence|"
+    r"토큰|코인|연금|신약|임상|의료|데이터센터|반도체", re.I)
 
 
 def gnews(query, lang="ko"):
@@ -259,12 +286,38 @@ def read_feed(source, url, limit=12, grade="", max_age_days=None):
             "date": parse_date(it.findtext(atom + "published") or it.findtext(atom + "updated")),
             "publisher": "",
         })
+    rss1, dc = "{http://purl.org/rss/1.0/}", "{http://purl.org/dc/elements/1.1/}"
+    for it in root.iter(rss1 + "item"):   # RSS 1.0(RDF): Nature·Science 등
+        items.append({
+            "source": source, "grade": grade,
+            "title": clean(it.findtext(rss1 + "title")),
+            "link": clean(it.findtext(rss1 + "link")),
+            "summary": strip_tags(clean(it.findtext(rss1 + "description"))),
+            "date": parse_date(it.findtext(dc + "date")),
+            "publisher": "",
+        })
     for i in items:
         i["link"] = re.sub(r"[&?]utm_[^&]+", "", i["link"])
     if max_age_days is not None:
         oldest = dt.datetime.now(KST) - dt.timedelta(days=max_age_days)
         items = [i for i in items if i["date"] is None or i["date"] >= oldest]
     return [i for i in items if i["title"]][:limit]
+
+
+def deep_items(limit=70):
+    """잡지·신문 공개 RSS에서 최근 3일 글을 모은다. 주제(THEME_WORDS)에 맞는 글을 앞에 둔다."""
+    raw = [i for src, url, g, n in DEEP_FEEDS for i in read_feed(src, url, n, g, 3)]
+    out, keys = [], set()
+    for i in raw:
+        key = title_key(i["title"])
+        if key in keys:
+            continue
+        keys.add(key)
+        i["summary"] = i["summary"][:320]
+        out.append(i)
+    out.sort(key=lambda i: 0 if THEME_WORDS.search(f"{i['title']} {i['summary']}") else 1)
+    print(f"[info] 잡지·신문 글 {len(out)}개 ({', '.join(sorted({i['source'] for i in out}))})")
+    return out[:limit]
 
 
 def trusted_source(url):
@@ -471,6 +524,18 @@ SCHEMA = {
             "properties": {"title": {"type": "string"}, "body": {"type": "string"},
                            "why": {"type": "string"}, "link": {"type": "string"}},
             "required": ["title", "body", "why", "link"], "additionalProperties": False}},
+        "themes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"theme": {"type": "string", "enum": ["토큰화·크립토", "AI 인프라·금융", "연금·제도", "바이오·신약",
+                                                                "의료와 AI", "세계 경제", "사회·문화"]},
+                           "title": {"type": "string"}, "body": {"type": "string"},
+                           "why": {"type": "string"}, "link": {"type": "string"}},
+            "required": ["theme", "title", "body", "why", "link"], "additionalProperties": False}},
+        "deep_read": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"title": {"type": "string"}, "hook": {"type": "string"}, "gist": {"type": "string"},
+                           "background": {"type": "string"}, "think": {"type": "string"}, "link": {"type": "string"}},
+            "required": ["title", "hook", "gist", "background", "think", "link"], "additionalProperties": False}},
         "skin_tech": {"type": "array", "items": {
             "type": "object",
             "properties": {"title": {"type": "string"}, "body": {"type": "string"},
@@ -488,11 +553,13 @@ SCHEMA = {
                                                         "pubmed_query": {"type": "string"}, **VISUAL},
                        "required": ["name", "explain", "pubmed_query", "picture", "comic"], "additionalProperties": False},
     },
-    "required": ["headline", "lede", "market_why", "market_links", "term", "news", "skin_tech", "skin_papers", "skin_basic"],
+    "required": ["headline", "lede", "market_why", "market_links", "term", "news", "themes", "deep_read",
+                 "skin_tech", "skin_papers", "skin_basic"],
     "additionalProperties": False,
 }
 
-PROMPT = """너는 주식·코인 초보이면서 AI·IT에 관심 있는 한국 사람에게 아침 3분 브리핑을 써 주는 편집자야.
+PROMPT = """너는 주식·코인 초보이면서 AI·IT·금융·의료에 관심 있는 한국 의사(피부미용 진료)에게 출퇴근길 아침 브리핑을 써 주는 편집자야.
+뉴스를 나열하기보다 배경과 구조를 이해하게 해 주는 게 목표야.
 아래 자료(오늘 아침 모은 뉴스 제목·요약과 시세)만 근거로 써. 자료에 없는 사실이나 숫자는 지어내지 마.
 
 쓰는 법:
@@ -501,7 +568,9 @@ PROMPT = """너는 주식·코인 초보이면서 AI·IT에 관심 있는 한국
 - market_why: 시장이 왜 이렇게 움직였는지 2~4개. 각 항목은 "굵은 요점: 설명" 형식으로, 앞부분 요점은 10자 이내. 뉴스 자료에 근거가 없으면 "아직 뚜렷한 이유가 보도되지 않았어요"라고 써도 돼. 금리·물가 이야기는 [공식](한국은행·연준) 자료가 있으면 그것을 먼저 근거로 해. 한 사람이나 한 증권사의 전망은 "~라는 의견도 있어요"처럼 의견으로 써.
 - market_links: headline·lede·market_why를 쓸 때 실제로 근거로 삼은 기사 링크 2~5개(자료의 링크 그대로).
 - term: 오늘 뉴스와 관련된 투자·경제 또는 AI 용어 하나. explain은 2~3문장으로 쉽게 설명하고 마지막 문장은 오늘 뉴스와 연결해.
-- news: AI·IT 소식 정확히 5개. 초보도 알 만한 큰 소식(기업, 제품, 투자, 규제)을 우선하고 개발자 전용 도구는 많아야 1개. 같은 소식이 여러 곳에 있으면 [공식] > [전문] > [모음] 순서로 고르고, [모음] 출처는 다른 출처에 없는 중요한 소식일 때만 써. title은 쉬운 한국어로 다시 쓴 제목, body는 1~2문장, why는 "그래서 왜 중요한지" 한 문장, link는 자료에 있던 원문 링크 그대로.
+- themes: 아래 '잡지·신문' 자료에서 고른 넓게 보기 소식 3~4개. 서로 다른 theme으로 골라. 우선 주제는 토큰화·크립토 ETF, AI 인프라 금융(GPU·데이터센터·전력·빚), 연금·제도 변화, 바이오·신약, 의료와 AI이고, 그날 크게 중요한 세계 경제·사회 글이 있으면 하나 넣어도 돼. title은 쉬운 한국어 제목, body는 2~3문장(무슨 일인지 + 돈이나 제도가 어떻게 움직이는지), why는 "그래서 나와 무슨 상관인지" 한 문장, link는 자료 링크 그대로. AI·IT 소식(news)과 같은 내용은 피해.
+- deep_read: '잡지·신문' 자료 중 배경과 구조를 이해하게 해 주는 해설·분석·에세이 성격의 글 1~2개(The Economist, Foreign Affairs, Le Monde diplomatique, The Atlantic, Nature·Science 해설 등을 우선). 원문 본문은 보지 못했어. 그러니 gist(이 글이 다루는 것)는 자료의 제목·요약에 있는 내용만 1~2문장으로 쓰고 "~를 다룬 글이에요"처럼 써. background는 그 주제를 이해하는 데 필요한 배경·구조를 3~4문장으로, 교과서·백과사전 수준에서 널리 알려진 사실만 써(최신 숫자는 쓰지 마). hook은 왜 지금 읽을 만한지 한 문장, think는 읽으면서 생각해 볼 질문 한 문장. 원문 문장을 그대로 옮기지 말고 우리말로 짧게 요약해. 마땅한 글이 없으면 빈 목록으로 둬.
+- news: AI·IT 소식 정확히 4개. 초보도 알 만한 큰 소식(기업, 제품, 투자, 규제)을 우선하고 개발자 전용 도구는 많아야 1개. 같은 소식이 여러 곳에 있으면 [공식] > [전문] > [모음] 순서로 고르고, [모음] 출처는 다른 출처에 없는 중요한 소식일 때만 써. title은 쉬운 한국어로 다시 쓴 제목, body는 1~2문장, why는 "그래서 왜 중요한지" 한 문장, link는 자료에 있던 원문 링크 그대로.
 - skin_tech: 피부미용의료(레이저, 리프팅·에너지 기기, 주사 시술, 스킨부스터, 허가·안전성, 진료지침) 소식 최대 3개. 레퍼런스로 쓸 수 있는 것만 골라. 우선순위는 ① 규제기관의 허가·회수·안전성 정보 ② 사람 대상 임상 연구를 다룬 전문지 기사 ③ 학회 발표·진료지침·전문가 의견 ④ 업체 신제품 발표.
   · 트렌드 예측, 유명인, 병원·행사·협약 홍보, 회사 실적·주가 기사는 쓰지 마. 피부미용과 관계없는 글(암·아토피 신약 등)도 쓰지 마.
   · ④는 많아야 1개이고, body에 "업체 발표이며 독립적으로 검증된 자료는 아니에요"라는 뜻을 꼭 넣어.
@@ -532,6 +601,9 @@ PROMPT = """너는 주식·코인 초보이면서 AI·IT에 관심 있는 한국
 === AI·IT 뉴스 ===
 {ai_news}
 
+=== 잡지·신문 (themes·deep_read용, 제목·공개 요약만) ===
+{deep_news}
+
 === 피부미용의료 뉴스 ===
 {skin_news}
 
@@ -550,7 +622,7 @@ def fmt_papers(papers):
                      for p in papers)
 
 
-def ask_claude(market, market_news, ai_news, skin_news, papers, recent_terms, recent_skin, recent_titles):
+def ask_claude(market, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin, recent_titles):
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("[info] ANTHROPIC_API_KEY 없음: 기본 브리핑으로 만듭니다.")
         return None
@@ -566,6 +638,7 @@ def ask_claude(market, market_news, ai_news, skin_news, papers, recent_terms, re
         market=json.dumps(market, ensure_ascii=False),
         market_news=fmt_items(market_news),
         ai_news=fmt_items(ai_news),
+        deep_news=fmt_items(deep_news) or "(없음)",
         skin_news=fmt_items(skin_news) or "(없음)",
         papers=fmt_papers(papers) or "(기준을 통과한 새 논문 없음)",
         recent_skin=", ".join(recent_skin) or "없음",
@@ -606,11 +679,12 @@ def ask_claude(market, market_news, ai_news, skin_news, papers, recent_terms, re
     return data
 
 
-def basic_briefing(today, market_news, ai_news, skin_news, papers, recent_terms, recent_skin):
+def basic_briefing(today, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin):
     """키 없이 만드는 기본 브리핑: 제목과 원문 요약을 그대로 보여준다."""
     unused = [t for t in TERMS if t[0] not in recent_terms] or TERMS
     name, explain = unused[today.toordinal() % len(unused)]
-    news = [{"title": i["title"], "body": i["summary"], "why": "", "link": i["link"]} for i in ai_news[:5]]
+    news = [{"title": i["title"], "body": i["summary"], "why": "", "link": i["link"]} for i in ai_news[:4]]
+    themes = [{"theme": "", "title": i["title"], "body": i["summary"][:200], "why": "", "link": i["link"]} for i in deep_news[:4]]
     skin_unused = [t for t in SKIN_BASICS if t[0] not in recent_skin] or SKIN_BASICS
     skin_pick = skin_unused[today.toordinal() % len(skin_unused)]
     return {
@@ -619,6 +693,8 @@ def basic_briefing(today, market_news, ai_news, skin_news, papers, recent_terms,
         "market_why": [f"{i['source']}: {i['title']}" for i in market_news[:4]],
         "term": {"name": name, "explain": explain},
         "news": news,
+        "themes": themes,
+        "deep_read": [],
         "skin_tech": [{"title": i["title"], "body": "", "why": "", "link": i["link"], "basis": ""} for i in skin_news[:3]],
         "skin_papers": [{"title": p["title"], "design": p["design"], "level": "", "finding": p["summary"][:300], "meaning": "", "limits": "", "link": p["link"]} for p in papers[:2]],
         "skin_basic": dict(zip(("name", "explain"), skin_pick)),
@@ -653,7 +729,7 @@ def src_tag(n, basis=None):
 def attach_sources(brief, items):
     """Claude가 준 링크를 원자료와 맞춰 본다. 자료에 없는 링크의 글은 버리고, 출처·저널은 원자료 값으로 붙인다."""
     by_link = {i["link"]: i for i in items}
-    for key in ("news", "skin_tech", "skin_papers"):
+    for key in ("news", "themes", "deep_read", "skin_tech", "skin_papers"):
         kept = []
         for n in brief.get(key, []):
             src = by_link.get(n["link"])
@@ -701,8 +777,26 @@ def render(today, brief, market, sources, archive_dates, is_index):
             why_html += f"<li><b>{esc(head)}:</b>{esc(rest)}</li>"
         else:
             why_html += f"<li>{esc(w)}</li>"
+    themes_html = ""
+    for n in brief.get("themes", [])[:4]:
+        link = n["link"] if n["link"].startswith("http") else ""
+        title = f'<a href="{esc(link)}" target="_blank" rel="noopener">{esc(n["title"])}</a>' if link else esc(n["title"])
+        why = f' <span class="so">{esc(n["why"])}</span>' if n.get("why") else ""
+        body = f"<p>{esc(n['body'])}{why}</p>" if (n.get("body") or why) else ""
+        themes_html += f"<li>{src_tag(n, n.get('theme'))}<h3>{title}</h3>{body}</li>"
+    deep_html = ""
+    for n in brief.get("deep_read", [])[:2]:
+        link = n["link"] if n["link"].startswith("http") else ""
+        title = f'<a href="{esc(link)}" target="_blank" rel="noopener">{esc(n["title"])}</a>' if link else esc(n["title"])
+        deep_html += (f'<li>{src_tag(n)}<h3>{title}</h3><p class="so">{esc(n["hook"])}</p>'
+                      f'<p><b>무슨 글:</b> {esc(n["gist"])}</p><p><b>배경:</b> {esc(n["background"])}</p>'
+                      f'<p><b>생각해 볼 점:</b> {esc(n["think"])}</p></li>')
+    themes_block = (f'<ol class="news">{themes_html}</ol>' if themes_html
+                    else '<p class="small">오늘은 잡지·신문 소식을 가져오지 못했어요.</p>')
+    deep_block = (f'<ol class="news deep">{deep_html}</ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>'
+                  if deep_html else '<p class="small">오늘은 고를 만한 해설 글이 없었어요.</p>')
     news_html = ""
-    for n in brief["news"][:5]:
+    for n in brief["news"][:4]:
         link = n["link"] if n["link"].startswith("http") else ""
         title = f'<a href="{esc(link)}" target="_blank" rel="noopener">{esc(n["title"])}</a>' if link else esc(n["title"])
         why = f' <span class="so">{esc(n["why"])}</span>' if n.get("why") else ""
@@ -745,7 +839,7 @@ def render(today, brief, market, sources, archive_dates, is_index):
         why=why_html, term_name=esc(brief["term"]["name"]), term_explain=esc(brief["term"]["explain"]),
         term_visual=visual_html(brief["term"], ("🦉", "선배")),
         skin_basic_visual=visual_html(sb, ("🧑‍⚕️", "선생님")),
-        news=news_html, skin_tech=skin_tech_block, skin_papers=paper_block,
+        news=news_html, themes=themes_block, deep_read=deep_block, skin_tech=skin_tech_block, skin_papers=paper_block,
         skin_basic_name=esc(sb["name"]), skin_basic_explain=esc(sb["explain"]), skin_basic_review=review_html,
         sources=src_html, archive=arch_html, home=home,
         updated=dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
@@ -782,6 +876,7 @@ def main():
     recent_titles = state.get("recent_skin_titles", [])[-24:]
 
     ai_news = [i for src, url, g, n in AI_FEEDS for i in read_feed(src, url, n, g, 4)]
+    deep_news = deep_items()
     skin_news = skin_news_items(seen)
     papers = pubmed_recent(seen)
     market_news = [i for src, url, g, n in MARKET_FEEDS for i in read_feed(src, url, n, g, 4)]
@@ -789,12 +884,12 @@ def main():
     if not ai_news and not market_news:
         sys.exit("뉴스를 하나도 가져오지 못했어요. 네트워크를 확인하세요.")
 
-    brief = ask_claude(market, market_news, ai_news, skin_news, papers, recent_terms, recent_skin, recent_titles)
+    brief = ask_claude(market, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin, recent_titles)
     if brief:
         brief["_ai"] = True
     else:
-        brief = basic_briefing(today, market_news, ai_news, skin_news, papers, recent_terms, recent_skin)
-    attach_sources(brief, ai_news + skin_news + papers)
+        brief = basic_briefing(today, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin)
+    attach_sources(brief, ai_news + deep_news + skin_news + papers)
     if brief["skin_basic"].get("pubmed_query"):
         brief["skin_basic"]["_review"] = pubmed_review(brief["skin_basic"]["pubmed_query"])
 
@@ -803,6 +898,8 @@ def main():
     sources = [(f"{i['source']} · {i['title'][:40]}", i["link"]) for i in market_news if i["link"] in used_market]
     used = {n["link"] for n in brief["news"]}
     sources += [(f"{i['source']} · {i['title'][:40]}", i["link"]) for i in ai_news if i["link"] in used]
+    used_deep = {n["link"] for n in brief.get("themes", []) + brief.get("deep_read", [])}
+    sources += [(f"{i['source']} · {i['title'][:40]}", i["link"]) for i in deep_news if i["link"] in used_deep]
     used_skin = {n["link"] for n in brief.get("skin_tech", [])} | {p["link"] for p in brief.get("skin_papers", [])}
     sources += [(f"{i['source']} · {i['title'][:40]}", i["link"]) for i in skin_news + papers if i["link"] in used_skin]
 
