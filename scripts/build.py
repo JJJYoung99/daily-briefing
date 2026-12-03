@@ -594,6 +594,11 @@ PROMPT = """너는 주식·코인 초보이면서 AI·IT·금융·의료에 관�
 """
 
 
+TERMS = {"type": "array", "items": {
+    "type": "object",
+    "properties": {"word": {"type": "string"}, "meaning": {"type": "string"}},
+    "required": ["word", "meaning"], "additionalProperties": False}}
+
 DEEP_SCHEMA = {
     "type": "object",
     "properties": {
@@ -601,13 +606,14 @@ DEEP_SCHEMA = {
             "type": "object",
             "properties": {"theme": {"type": "string"},
                            "title": {"type": "string"}, "body": {"type": "string"},
-                           "why": {"type": "string"}, "link": {"type": "string"}},
-            "required": ["theme", "title", "body", "why", "link"], "additionalProperties": False}},
+                           "why": {"type": "string"}, "link": {"type": "string"}, "terms": TERMS},
+            "required": ["theme", "title", "body", "why", "link", "terms"], "additionalProperties": False}},
         "deep_read": {"type": "array", "items": {
             "type": "object",
             "properties": {"title": {"type": "string"}, "hook": {"type": "string"}, "gist": {"type": "string"},
-                           "background": {"type": "string"}, "think": {"type": "string"}, "link": {"type": "string"}},
-            "required": ["title", "hook", "gist", "background", "think", "link"], "additionalProperties": False}},
+                           "background": {"type": "string"}, "easy": {"type": "string"}, "think": {"type": "string"},
+                           "link": {"type": "string"}, "terms": TERMS},
+            "required": ["title", "hook", "gist", "background", "easy", "think", "link", "terms"], "additionalProperties": False}},
     },
     "required": ["themes", "deep_read"],
     "additionalProperties": False,
@@ -618,6 +624,11 @@ DEEP_PROMPT = """너는 AI·IT·금융·의료에 관심 있는 한국 의사(�
 
 - themes: 아래 '잡지·신문' 자료에서 고른 넓게 보기 소식 3~4개. theme은 토큰화·크립토 / AI 인프라·금융 / 연금·제도 / 바이오·신약 / 의료와 AI / 세계 경제 / 사회·문화 중 하나를 글자 그대로 쓰고, 서로 다른 theme으로 골라. 우선 주제는 토큰화·크립토 ETF, AI 인프라 금융(GPU·데이터센터·전력·빚), 연금·제도 변화, 바이오·신약, 의료와 AI이고, 그날 크게 중요한 세계 경제·사회 글이 있으면 하나 넣어도 돼. title은 쉬운 한국어 제목, body는 2~3문장(무슨 일인지 + 돈이나 제도가 어떻게 움직이는지), why는 "그래서 나와 무슨 상관인지" 한 문장, link는 자료 링크 그대로. 아래 '오늘 AI·IT 소식'과 같은 내용은 피해.
 - deep_read: '잡지·신문' 자료 중 배경과 구조를 이해하게 해 주는 해설·분석·에세이 성격의 글 1~2개(The Economist, Foreign Affairs, Le Monde diplomatique, The Atlantic, Nature·Science 해설 등을 우선). 원문 본문은 보지 못했어. 그러니 gist(이 글이 다루는 것)는 자료의 제목·요약에 있는 내용만 1~2문장으로 쓰고 "~를 다룬 글이에요"처럼 써. background는 그 주제를 이해하는 데 필요한 배경·구조를 3~4문장으로, 교과서·백과사전 수준에서 널리 알려진 사실만 써(최신 숫자는 쓰지 마). hook은 왜 지금 읽을 만한지 한 문장, think는 읽으면서 생각해 볼 질문 한 문장. 원문 문장을 그대로 옮기지 말고 우리말로 짧게 요약해. 마땅한 글이 없으면 빈 목록으로 둬.
+- 어려운 말 풀이(terms, easy): 독자는 주식·코인·경제 초보에 가까운 의사야. 
+  · deep_read의 terms에는 그 글의 제목·요약·배경에 나온 어려운 용어 3~5개를 골라, word는 용어(영어 원어가 있으면 "국채 수익률(Treasury yield)"처럼 함께), meaning은 초보 눈높이로 한두 문장. 가능하면 일상이나 병원 일에 빗대어 설명해.
+  · deep_read의 easy는 내용 자체가 어려운 부분(배경 지식, 왜 그렇게 되는지)을 "쉽게 말하면,"으로 시작하는 2~3문장으로 풀어 줘.
+  · themes의 terms에는 어려운 용어 1~3개를 같은 방식으로(쉬운 글이면 빈 목록).
+  · 풀이는 용어와 배경의 일반적인 설명만 써. 기사 본문 내용을 추측해서 지어내지 말고, 최신 숫자도 쓰지 마.
 - 말투는 친근한 해요체, 짧은 문장. 전문용어는 처음 나올 때 원어를 괄호로 함께 쓰고 바로 풀어서 설명해.
 - link는 반드시 아래 자료에 있는 링크를 글자 그대로 옮겨. 자료에 없는 링크는 자동으로 버려져.
 - 특정 종목·코인을 사라/팔라고 하거나 가격을 예측하지 마.
@@ -803,6 +814,14 @@ def visual_html(obj, senior):
     return out
 
 
+def glossary(terms, opened):
+    rows = "".join(f"<dt>{esc(t['word'])}</dt><dd>{esc(t['meaning'])}</dd>"
+                   for t in (terms or [])[:5] if t.get("word") and t.get("meaning"))
+    if not rows:
+        return ""
+    return f'<details class="gl"{" open" if opened else ""}><summary>어려운 말 풀이</summary><dl>{rows}</dl></details>'
+
+
 def render(today, brief, market, sources, archive_dates, is_index):
     wd = "월화수목금토일"[today.weekday()]
     why_html = ""
@@ -818,14 +837,16 @@ def render(today, brief, market, sources, archive_dates, is_index):
         title = f'<a href="{esc(link)}" target="_blank" rel="noopener">{esc(n["title"])}</a>' if link else esc(n["title"])
         why = f' <span class="so">{esc(n["why"])}</span>' if n.get("why") else ""
         body = f"<p>{esc(n['body'])}{why}</p>" if (n.get("body") or why) else ""
-        themes_html += f"<li>{src_tag(n, n.get('theme'))}<h3>{title}</h3>{body}</li>"
+        themes_html += f"<li>{src_tag(n, n.get('theme'))}<h3>{title}</h3>{body}{glossary(n.get('terms'), opened=False)}</li>"
     deep_html = ""
     for n in brief.get("deep_read", [])[:2]:
         link = n["link"] if n["link"].startswith("http") else ""
         title = f'<a href="{esc(link)}" target="_blank" rel="noopener">{esc(n["title"])}</a>' if link else esc(n["title"])
         deep_html += (f'<li>{src_tag(n)}<h3>{title}</h3><p class="so">{esc(n["hook"])}</p>'
                       f'<p><b>무슨 글:</b> {esc(n["gist"])}</p><p><b>배경:</b> {esc(n["background"])}</p>'
-                      f'<p><b>생각해 볼 점:</b> {esc(n["think"])}</p></li>')
+                      + (f'<p class="easy">{esc(n["easy"])}</p>' if n.get("easy") else "")
+                      + glossary(n.get("terms"), opened=True)
+                      + f'<p><b>생각해 볼 점:</b> {esc(n["think"])}</p></li>')
     themes_block = (f'<ol class="news">{themes_html}</ol>' if themes_html
                     else '<p class="small">오늘은 잡지·신문 소식을 가져오지 못했어요.</p>')
     deep_block = (f'<ol class="news deep">{deep_html}</ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>'
