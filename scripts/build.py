@@ -524,17 +524,6 @@ SCHEMA = {
             "properties": {"title": {"type": "string"}, "body": {"type": "string"},
                            "why": {"type": "string"}, "link": {"type": "string"}},
             "required": ["title", "body", "why", "link"], "additionalProperties": False}},
-        "themes": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"theme": {"type": "string"},
-                           "title": {"type": "string"}, "body": {"type": "string"},
-                           "why": {"type": "string"}, "link": {"type": "string"}},
-            "required": ["theme", "title", "body", "why", "link"], "additionalProperties": False}},
-        "deep_read": {"type": "array", "items": {
-            "type": "object",
-            "properties": {"title": {"type": "string"}, "hook": {"type": "string"}, "gist": {"type": "string"},
-                           "background": {"type": "string"}, "think": {"type": "string"}, "link": {"type": "string"}},
-            "required": ["title", "hook", "gist", "background", "think", "link"], "additionalProperties": False}},
         "skin_tech": {"type": "array", "items": {
             "type": "object",
             "properties": {"title": {"type": "string"}, "body": {"type": "string"},
@@ -552,8 +541,7 @@ SCHEMA = {
                                                         "pubmed_query": {"type": "string"}, **VISUAL},
                        "required": ["name", "explain", "pubmed_query", "picture", "comic"], "additionalProperties": False},
     },
-    "required": ["headline", "lede", "market_why", "market_links", "term", "news", "themes", "deep_read",
-                 "skin_tech", "skin_papers", "skin_basic"],
+    "required": ["headline", "lede", "market_why", "market_links", "term", "news", "skin_tech", "skin_papers", "skin_basic"],
     "additionalProperties": False,
 }
 
@@ -567,8 +555,6 @@ PROMPT = """너는 주식·코인 초보이면서 AI·IT·금융·의료에 관�
 - market_why: 시장이 왜 이렇게 움직였는지 2~4개. 각 항목은 "굵은 요점: 설명" 형식으로, 앞부분 요점은 10자 이내. 뉴스 자료에 근거가 없으면 "아직 뚜렷한 이유가 보도되지 않았어요"라고 써도 돼. 금리·물가 이야기는 [공식](한국은행·연준) 자료가 있으면 그것을 먼저 근거로 해. 한 사람이나 한 증권사의 전망은 "~라는 의견도 있어요"처럼 의견으로 써.
 - market_links: headline·lede·market_why를 쓸 때 실제로 근거로 삼은 기사 링크 2~5개(자료의 링크 그대로).
 - term: 오늘 뉴스와 관련된 투자·경제 또는 AI 용어 하나. explain은 2~3문장으로 쉽게 설명하고 마지막 문장은 오늘 뉴스와 연결해.
-- themes: 아래 '잡지·신문' 자료에서 고른 넓게 보기 소식 3~4개. theme은 토큰화·크립토 / AI 인프라·금융 / 연금·제도 / 바이오·신약 / 의료와 AI / 세계 경제 / 사회·문화 중 하나를 글자 그대로 쓰고, 서로 다른 theme으로 골라. 우선 주제는 토큰화·크립토 ETF, AI 인프라 금융(GPU·데이터센터·전력·빚), 연금·제도 변화, 바이오·신약, 의료와 AI이고, 그날 크게 중요한 세계 경제·사회 글이 있으면 하나 넣어도 돼. title은 쉬운 한국어 제목, body는 2~3문장(무슨 일인지 + 돈이나 제도가 어떻게 움직이는지), why는 "그래서 나와 무슨 상관인지" 한 문장, link는 자료 링크 그대로. AI·IT 소식(news)과 같은 내용은 피해.
-- deep_read: '잡지·신문' 자료 중 배경과 구조를 이해하게 해 주는 해설·분석·에세이 성격의 글 1~2개(The Economist, Foreign Affairs, Le Monde diplomatique, The Atlantic, Nature·Science 해설 등을 우선). 원문 본문은 보지 못했어. 그러니 gist(이 글이 다루는 것)는 자료의 제목·요약에 있는 내용만 1~2문장으로 쓰고 "~를 다룬 글이에요"처럼 써. background는 그 주제를 이해하는 데 필요한 배경·구조를 3~4문장으로, 교과서·백과사전 수준에서 널리 알려진 사실만 써(최신 숫자는 쓰지 마). hook은 왜 지금 읽을 만한지 한 문장, think는 읽으면서 생각해 볼 질문 한 문장. 원문 문장을 그대로 옮기지 말고 우리말로 짧게 요약해. 마땅한 글이 없으면 빈 목록으로 둬.
 - news: AI·IT 소식 정확히 4개. 초보도 알 만한 큰 소식(기업, 제품, 투자, 규제)을 우선하고 개발자 전용 도구는 많아야 1개. 같은 소식이 여러 곳에 있으면 [공식] > [전문] > [모음] 순서로 고르고, [모음] 출처는 다른 출처에 없는 중요한 소식일 때만 써. title은 쉬운 한국어로 다시 쓴 제목, body는 1~2문장, why는 "그래서 왜 중요한지" 한 문장, link는 자료에 있던 원문 링크 그대로.
 - skin_tech: 피부미용의료(레이저, 리프팅·에너지 기기, 주사 시술, 스킨부스터, 허가·안전성, 진료지침) 소식 최대 3개. 레퍼런스로 쓸 수 있는 것만 골라. 우선순위는 ① 규제기관의 허가·회수·안전성 정보 ② 사람 대상 임상 연구를 다룬 전문지 기사 ③ 학회 발표·진료지침·전문가 의견 ④ 업체 신제품 발표.
   · 트렌드 예측, 유명인, 병원·행사·협약 홍보, 회사 실적·주가 기사는 쓰지 마. 피부미용과 관계없는 글(암·아토피 신약 등)도 쓰지 마.
@@ -600,14 +586,47 @@ PROMPT = """너는 주식·코인 초보이면서 AI·IT·금융·의료에 관�
 === AI·IT 뉴스 ===
 {ai_news}
 
-=== 잡지·신문 (themes·deep_read용, 제목·공개 요약만) ===
-{deep_news}
-
 === 피부미용의료 뉴스 ===
 {skin_news}
 
 === 최근 PubMed 피부미용 논문 (저널 · 설계 | 제목 | 초록 | 이해관계 | 링크) ===
 {papers}
+"""
+
+
+DEEP_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "themes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"theme": {"type": "string"},
+                           "title": {"type": "string"}, "body": {"type": "string"},
+                           "why": {"type": "string"}, "link": {"type": "string"}},
+            "required": ["theme", "title", "body", "why", "link"], "additionalProperties": False}},
+        "deep_read": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"title": {"type": "string"}, "hook": {"type": "string"}, "gist": {"type": "string"},
+                           "background": {"type": "string"}, "think": {"type": "string"}, "link": {"type": "string"}},
+            "required": ["title", "hook", "gist", "background", "think", "link"], "additionalProperties": False}},
+    },
+    "required": ["themes", "deep_read"],
+    "additionalProperties": False,
+}
+
+DEEP_PROMPT = """너는 AI·IT·금융·의료에 관심 있는 한국 의사(피부미용 진료, 주식·코인 초보)에게 출퇴근길 아침 브리핑의 '넓게 보기'와 '깊이 읽기'를 써 주는 편집자야.
+뉴스를 나열하기보다 배경과 구조를 이해하게 해 주는 게 목표야. 아래 자료(잡지·신문의 제목과 공개 요약)만 근거로 써. 자료에 없는 사실이나 숫자는 지어내지 마.
+
+- themes: 아래 '잡지·신문' 자료에서 고른 넓게 보기 소식 3~4개. theme은 토큰화·크립토 / AI 인프라·금융 / 연금·제도 / 바이오·신약 / 의료와 AI / 세계 경제 / 사회·문화 중 하나를 글자 그대로 쓰고, 서로 다른 theme으로 골라. 우선 주제는 토큰화·크립토 ETF, AI 인프라 금융(GPU·데이터센터·전력·빚), 연금·제도 변화, 바이오·신약, 의료와 AI이고, 그날 크게 중요한 세계 경제·사회 글이 있으면 하나 넣어도 돼. title은 쉬운 한국어 제목, body는 2~3문장(무슨 일인지 + 돈이나 제도가 어떻게 움직이는지), why는 "그래서 나와 무슨 상관인지" 한 문장, link는 자료 링크 그대로. 아래 '오늘 AI·IT 소식'과 같은 내용은 피해.
+- deep_read: '잡지·신문' 자료 중 배경과 구조를 이해하게 해 주는 해설·분석·에세이 성격의 글 1~2개(The Economist, Foreign Affairs, Le Monde diplomatique, The Atlantic, Nature·Science 해설 등을 우선). 원문 본문은 보지 못했어. 그러니 gist(이 글이 다루는 것)는 자료의 제목·요약에 있는 내용만 1~2문장으로 쓰고 "~를 다룬 글이에요"처럼 써. background는 그 주제를 이해하는 데 필요한 배경·구조를 3~4문장으로, 교과서·백과사전 수준에서 널리 알려진 사실만 써(최신 숫자는 쓰지 마). hook은 왜 지금 읽을 만한지 한 문장, think는 읽으면서 생각해 볼 질문 한 문장. 원문 문장을 그대로 옮기지 말고 우리말로 짧게 요약해. 마땅한 글이 없으면 빈 목록으로 둬.
+- 말투는 친근한 해요체, 짧은 문장. 전문용어는 처음 나올 때 원어를 괄호로 함께 쓰고 바로 풀어서 설명해.
+- link는 반드시 아래 자료에 있는 링크를 글자 그대로 옮겨. 자료에 없는 링크는 자동으로 버려져.
+- 특정 종목·코인을 사라/팔라고 하거나 가격을 예측하지 마.
+
+=== 오늘 AI·IT 소식 (겹치지 않게) ===
+{ai_titles}
+
+=== 잡지·신문 (제목·공개 요약만) ===
+{deep_news}
 """
 
 
@@ -621,60 +640,77 @@ def fmt_papers(papers):
                      for p in papers)
 
 
-def ask_claude(market, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin, recent_titles):
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("[info] ANTHROPIC_API_KEY 없음: 기본 브리핑으로 만듭니다.")
-        return None
-    try:
-        import anthropic
-    except ImportError:
-        print("[warn] anthropic 패키지가 없어 기본 브리핑으로 만듭니다.", file=sys.stderr)
-        return None
-
+def call_claude(prompt, schema, label):
+    """구조화 출력으로 Claude를 한 번 부른다. 실패하면 None."""
+    import anthropic
     client = anthropic.Anthropic()
-    prompt = PROMPT.format(
-        recent_terms=", ".join(recent_terms) or "없음",
-        market=json.dumps(market, ensure_ascii=False),
-        market_news=fmt_items(market_news),
-        ai_news=fmt_items(ai_news),
-        deep_news=fmt_items(deep_news) or "(없음)",
-        skin_news=fmt_items(skin_news) or "(없음)",
-        papers=fmt_papers(papers) or "(기준을 통과한 새 논문 없음)",
-        recent_skin=", ".join(recent_skin) or "없음",
-        recent_titles=" / ".join(recent_titles) or "없음",
-    )
     try:
         resp = client.beta.messages.create(
             model=os.environ.get("BRIEFING_MODEL") or "claude-opus-5-5",
             max_tokens=16000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
             messages=[{"role": "user", "content": prompt}],
         )
     except anthropic.AuthenticationError:
         print("[warn] API 키가 올바르지 않아요. GitHub Secrets의 ANTHROPIC_API_KEY를 확인하세요.", file=sys.stderr)
         return None
     except anthropic.RateLimitError:
-        print("[warn] 요청 한도 초과. 기본 브리핑으로 만듭니다.", file=sys.stderr)
+        print(f"[warn] {label}: 요청 한도 초과.", file=sys.stderr)
         return None
     except anthropic.APIStatusError as e:
-        print(f"[warn] Claude API 오류 {e.status_code}: {e.message}", file=sys.stderr)
+        print(f"[warn] {label}: Claude API 오류 {e.status_code}: {e.message}", file=sys.stderr)
         return None
     except anthropic.APIConnectionError:
-        print("[warn] Claude API 연결 실패. 기본 브리핑으로 만듭니다.", file=sys.stderr)
+        print(f"[warn] {label}: Claude API 연결 실패.", file=sys.stderr)
         return None
-
     if resp.stop_reason in ("refusal", "max_tokens"):
-        print(f"[warn] Claude 응답이 완성되지 않음 ({resp.stop_reason}).", file=sys.stderr)
+        print(f"[warn] {label}: Claude 응답이 완성되지 않음 ({resp.stop_reason}).", file=sys.stderr)
         return None
     text = next((b.text for b in resp.content if b.type == "text"), "")
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
-        print("[warn] Claude 응답을 읽지 못함.", file=sys.stderr)
+        print(f"[warn] {label}: Claude 응답을 읽지 못함.", file=sys.stderr)
         return None
-    print(f"[info] Claude 요약 완료 (입력 {resp.usage.input_tokens} / 출력 {resp.usage.output_tokens} 토큰)")
+    print(f"[info] {label} 완료 (입력 {resp.usage.input_tokens} / 출력 {resp.usage.output_tokens} 토큰)")
+    return data
+
+
+def ask_claude(market, market_news, ai_news, deep_news, skin_news, papers, recent_terms, recent_skin, recent_titles):
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("[info] ANTHROPIC_API_KEY 없음: 기본 브리핑으로 만듭니다.")
+        return None
+    try:
+        import anthropic  # noqa: F401
+    except ImportError:
+        print("[warn] anthropic 패키지가 없어 기본 브리핑으로 만듭니다.", file=sys.stderr)
+        return None
+
+    prompt = PROMPT.format(
+        recent_terms=", ".join(recent_terms) or "없음",
+        market=json.dumps(market, ensure_ascii=False),
+        market_news=fmt_items(market_news),
+        ai_news=fmt_items(ai_news),
+        skin_news=fmt_items(skin_news) or "(없음)",
+        papers=fmt_papers(papers) or "(기준을 통과한 새 논문 없음)",
+        recent_skin=", ".join(recent_skin) or "없음",
+        recent_titles=" / ".join(recent_titles) or "없음",
+    )
+    data = call_claude(prompt, SCHEMA, "Claude 요약")
+    if data is None:
+        return None
+    data["themes"], data["deep_read"] = [], []
+    if deep_news:
+        deep = call_claude(DEEP_PROMPT.format(
+            ai_titles="\n".join(f"- {n['title']}" for n in data.get("news", [])) or "(없음)",
+            deep_news=fmt_items(deep_news)), DEEP_SCHEMA, "넓게 보기·깊이 읽기")
+        if deep:
+            data["themes"], data["deep_read"] = deep.get("themes", []), deep.get("deep_read", [])
+        else:   # 두 번째 호출만 실패하면 잡지 제목만이라도 보여 준다
+            data["themes"] = [{"theme": "", "title": i["title"], "body": i["summary"][:200], "why": "", "link": i["link"]}
+                              for i in deep_news[:3]]
     return data
 
 
