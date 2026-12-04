@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "조정장 (Correction)",
     "공매도 (Short Selling)",
     "증안펀드 (증권시장안정펀드)",
     "목표주가 (Target Price)",
@@ -19,11 +18,11 @@
     "데이터센터",
     "달러지수 (DXY, US Dollar Index)",
     "통화 긴축 (Monetary Tightening)",
-    "양자내성암호 (PQC, Post-Quantum Cryptography)"
+    "양자내성암호 (PQC, Post-Quantum Cryptography)",
+    "연환산 매출 (Annualized Revenue Run-rate)"
   ],
-  "last_run": "2026-12-04T06:03:26.832011+09:00",
+  "last_run": "2026-12-05T06:19:01.171985+09:00",
   "recent_skin": [
-    "PRP (혈소판 풍부 혈장, Platelet-Rich Plasma)의 원리",
     "플라즈마(Plasma) 에너지 기기의 원리",
     "기미 (Melasma)와 트라넥삼산 (Tranexamic Acid)의 원리",
     "세포외기질 (ECM, Extracellular Matrix): 피부를 받치는 '틀'",
@@ -42,7 +41,8 @@
     "피부 장벽",
     "피코초 레이저 (Picosecond Laser)의 원리: 열 대신 '충격'으로 색소 깨기",
     "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기",
-    "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기"
+    "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기",
+    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -174,13 +174,13 @@
     "https://news.google.com/rss/articles/CBMiakFVX3lxTFAxbTVGWkI4VkFsS3pJU3c5OTl3TlBHdkxPR1dSVkRKSmNJckwtTU96ckdVMzJHbW44V1NSVFl2cHc5d0FaS3NGX3I5MFhva0FrYk84MkJCVE9qVGxERDNjaGpuWUptSDdydXc?oc=5",
     "https://www.dermatologytimes.com/view/individualizing-postprocedural-skin-care-and-scar-management",
     "https://pubmed.ncbi.nlm.nih.gov/43099240/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047268/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047268/",
+    "https://www.dermatologytimes.com/view/individualizing-periorbital-rejuvenation-the-role-of-topical-skin-care",
+    "https://www.dermatologytimes.com/view/30-years-of-restylane-advancing-individualized-facial-rejuvenation",
+    "https://pubmed.ncbi.nlm.nih.gov/43108280/",
+    "https://pubmed.ncbi.nlm.nih.gov/42918888/"
   ],
   "recent_skin_titles": [
-    "인간 양막 중간엽줄기세포 유래 엑소좀 드레싱, 주근깨·지루각화증 Q스위치 532nm 레이저 후 회복을 앞당긴다: 단일눈가림 반쪽 얼굴 예비연구",
-    "폴리-L-락트산(PLLA) 주사 후 생기는 비염증성·염증성 결절의 진단과 관리: 국제 전문가 합의 권고",
-    "LAUB’S FEEDING & CUBING, INC. EXPANDS RECALL OF A Grade MINI HAY CUBES AND MINI 3-WAY MIX HAY CUBES BECAUSE OF POTENTIAL CLOSTRIDIUM BOTULINUM CONTAMINATION",
-    "파마리서치, EBD ‘리:이넥스’ 허가…에스테틱 영역 확대",
     "파마리서치 '리:이넥스' 허가… 에너지 기반 의료기기 시장 진입",
     "Stem Cell-Based Therapies for Skin Rejuvenation: A Systematic Review of Clinical Efficacy, Safety, and Underlying Mechanisms.",
     "Peptides as Cosmeceuticals for Post-Procedural Wound Healing: A Systematic Review.",
@@ -200,6 +200,10 @@
     "중국 NMPA, 의료미용 초음파 기기 분류 기준 명문화…리프팅·탄력 개선은 '3등급'",
     "시술 후 피부 관리와 흉터 관리, 환자마다 맞춤으로",
     "눈꺼풀·눈가 주름과 처짐에 쓴 프랙셔널 CO₂ 레이저: 표준화된 프로토콜의 단기·장기 결과",
-    "여드름 후 홍반에 색깔에 따라 고른 롱펄스 532/1064nm KTP/Nd:YAG 레이저: 실제 진료 연구"
+    "여드름 후 홍반에 색깔에 따라 고른 롱펄스 532/1064nm KTP/Nd:YAG 레이저: 실제 진료 연구",
+    "눈가 회춘, 부위별로 다르게: 바르는 화장품과 시술의 조합",
+    "히알루론산 필러 30년, 해부학 기반 맞춤 회춘으로",
+    "3차원 1550nm 비박피 프랙셔널 레이저를 이용한 수술 후 흉터 치료(LASH): 후향 증례 연구",
+    "아시아인에서 부채꼴 방식 폴리-L-락트산(PLLA) 주사로 측정 가능한 얼굴 리프팅: 전향 코호트 연구"
   ]
 }
