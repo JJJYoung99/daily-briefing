@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "공매도 (Short Selling)",
     "증안펀드 (증권시장안정펀드)",
     "목표주가 (Target Price)",
     "풋옵션 (Put Option)",
@@ -19,11 +18,11 @@
     "달러지수 (DXY, US Dollar Index)",
     "통화 긴축 (Monetary Tightening)",
     "양자내성암호 (PQC, Post-Quantum Cryptography)",
-    "연환산 매출 (Annualized Revenue Run-rate)"
+    "연환산 매출 (Annualized Revenue Run-rate)",
+    "타원곡선 암호 (ECC, Elliptic Curve Cryptography)"
   ],
-  "last_run": "2026-12-05T06:19:01.171985+09:00",
+  "last_run": "2026-12-06T06:18:44.893831+09:00",
   "recent_skin": [
-    "플라즈마(Plasma) 에너지 기기의 원리",
     "기미 (Melasma)와 트라넥삼산 (Tranexamic Acid)의 원리",
     "세포외기질 (ECM, Extracellular Matrix): 피부를 받치는 '틀'",
     "각질층 장벽 (Stratum Corneum Barrier)과 경피 약물 전달",
@@ -42,7 +41,8 @@
     "피코초 레이저 (Picosecond Laser)의 원리: 열 대신 '충격'으로 색소 깨기",
     "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기",
     "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기",
-    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기"
+    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기",
+    "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -178,12 +178,12 @@
     "https://www.dermatologytimes.com/view/individualizing-periorbital-rejuvenation-the-role-of-topical-skin-care",
     "https://www.dermatologytimes.com/view/30-years-of-restylane-advancing-individualized-facial-rejuvenation",
     "https://pubmed.ncbi.nlm.nih.gov/43108280/",
-    "https://pubmed.ncbi.nlm.nih.gov/42918888/"
+    "https://pubmed.ncbi.nlm.nih.gov/42918888/",
+    "https://www.dermatologytimes.com/view/optimizing-skin-barrier-recovery-after-aesthetic-procedures",
+    "https://pubmed.ncbi.nlm.nih.gov/43000194/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047284/"
   ],
   "recent_skin_titles": [
-    "파마리서치 '리:이넥스' 허가… 에너지 기반 의료기기 시장 진입",
-    "Stem Cell-Based Therapies for Skin Rejuvenation: A Systematic Review of Clinical Efficacy, Safety, and Underlying Mechanisms.",
-    "Peptides as Cosmeceuticals for Post-Procedural Wound Healing: A Systematic Review.",
     "Class 2 Device Recall Nidek MC500 Multicolor Laser Photocoagulator",
     "라메디텍, 레이저 의료기기 ‘레인젯’ 식약처 허가 획득",
     "뉴메코, 보툴리눔 톡신 '뉴럭스' 콜롬비아 품목허가 획득",
@@ -204,6 +204,9 @@
     "눈가 회춘, 부위별로 다르게: 바르는 화장품과 시술의 조합",
     "히알루론산 필러 30년, 해부학 기반 맞춤 회춘으로",
     "3차원 1550nm 비박피 프랙셔널 레이저를 이용한 수술 후 흉터 치료(LASH): 후향 증례 연구",
-    "아시아인에서 부채꼴 방식 폴리-L-락트산(PLLA) 주사로 측정 가능한 얼굴 리프팅: 전향 코호트 연구"
+    "아시아인에서 부채꼴 방식 폴리-L-락트산(PLLA) 주사로 측정 가능한 얼굴 리프팅: 전향 코호트 연구",
+    "미용 시술 후 피부 장벽 회복, 어떻게 앞당길까: 전문가 대담",
+    "얼굴 회춘을 위한 마이크로니들링 후 사과 유래 엑소좀 도포: 전향적 반쪽 얼굴 자가 대조 연구",
+    "여드름 치료에서 비박피 레이저 치료의 위치: 비판적 서술 종설과 전문가 합의"
   ]
 }
