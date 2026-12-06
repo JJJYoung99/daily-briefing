@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "증안펀드 (증권시장안정펀드)",
     "목표주가 (Target Price)",
     "풋옵션 (Put Option)",
     "프로그램 매매 (Program Trading)",
@@ -19,11 +18,11 @@
     "통화 긴축 (Monetary Tightening)",
     "양자내성암호 (PQC, Post-Quantum Cryptography)",
     "연환산 매출 (Annualized Revenue Run-rate)",
-    "타원곡선 암호 (ECC, Elliptic Curve Cryptography)"
+    "타원곡선 암호 (ECC, Elliptic Curve Cryptography)",
+    "공포·탐욕 지수 (Fear & Greed Index)"
   ],
-  "last_run": "2026-12-06T06:18:44.893831+09:00",
+  "last_run": "2026-12-07T06:19:12.147933+09:00",
   "recent_skin": [
-    "기미 (Melasma)와 트라넥삼산 (Tranexamic Acid)의 원리",
     "세포외기질 (ECM, Extracellular Matrix): 피부를 받치는 '틀'",
     "각질층 장벽 (Stratum Corneum Barrier)과 경피 약물 전달",
     "이물 육아종 (Foreign Body Granuloma): 주사 후 생기는 '늦은 혹'",
@@ -42,7 +41,8 @@
     "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기",
     "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기",
     "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기",
-    "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기"
+    "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기",
+    "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -181,11 +181,11 @@
     "https://pubmed.ncbi.nlm.nih.gov/42918888/",
     "https://www.dermatologytimes.com/view/optimizing-skin-barrier-recovery-after-aesthetic-procedures",
     "https://pubmed.ncbi.nlm.nih.gov/43000194/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047284/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047284/",
+    "https://pubmed.ncbi.nlm.nih.gov/43133100/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047165/"
   ],
   "recent_skin_titles": [
-    "Class 2 Device Recall Nidek MC500 Multicolor Laser Photocoagulator",
-    "라메디텍, 레이저 의료기기 ‘레인젯’ 식약처 허가 획득",
     "뉴메코, 보툴리눔 톡신 '뉴럭스' 콜롬비아 품목허가 획득",
     "Topical Epidermal Growth Factor in Acne Vulgaris and Acne-Related Sequelae: Mechanistic Rationale, Clinical Evidence, and Formulation Challenges.",
     "Skin Quality and Safety Following Liquid-Form Polycaprolactone for Facial Rejuvenation: A Prospective Single-Arm Study.",
@@ -207,6 +207,8 @@
     "아시아인에서 부채꼴 방식 폴리-L-락트산(PLLA) 주사로 측정 가능한 얼굴 리프팅: 전향 코호트 연구",
     "미용 시술 후 피부 장벽 회복, 어떻게 앞당길까: 전문가 대담",
     "얼굴 회춘을 위한 마이크로니들링 후 사과 유래 엑소좀 도포: 전향적 반쪽 얼굴 자가 대조 연구",
-    "여드름 치료에서 비박피 레이저 치료의 위치: 비판적 서술 종설과 전문가 합의"
+    "여드름 치료에서 비박피 레이저 치료의 위치: 비판적 서술 종설과 전문가 합의",
+    "안면 광노화에 재조합 3형 인간화 콜라겐 주사와 고주파 마이크로니들링 병용: 탐색적 반쪽 얼굴 증례 시리즈",
+    "아시아인 피부에서 이중 파장 피코초 Nd:YAG 레이저를 이용한 얼굴 리프팅과 피부 회춘: 전향적 예비연구"
   ]
 }
