@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "프로그램 매매 (Program Trading)",
     "근원 PCE (Core Personal Consumption Expenditures, 근원 개인소비지출 물가)",
     "숏스퀴즈 (Short Squeeze)",
     "채굴원가 (Mining Cost)",
@@ -19,11 +18,11 @@
     "타원곡선 암호 (ECC, Elliptic Curve Cryptography)",
     "공포·탐욕 지수 (Fear & Greed Index)",
     "김치 프리미엄 (Kimchi Premium)",
-    "점도표 (Dot Plot)"
+    "점도표 (Dot Plot)",
+    "기준금리 (Policy Rate)"
   ],
-  "last_run": "2026-12-09T06:18:43.957107+09:00",
+  "last_run": "2026-12-10T06:18:50.910836+09:00",
   "recent_skin": [
-    "이물 육아종 (Foreign Body Granuloma): 주사 후 생기는 '늦은 혹'",
     "보툴리눔 톡신 (Botulinum Toxin)의 작용 원리: 신경 신호를 '잠시' 끊기",
     "피부 광유형 (Fitzpatrick Skin Type)과 레이저 안전",
     "IPL (Intense Pulsed Light, 강력 펄스광)의 원리: 여러 파장을 한꺼번에",
@@ -42,7 +41,8 @@
     "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기",
     "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'",
     "Q-스위치 레이저 (Q-switched Laser)의 원리: 나노초 펄스로 색소 깨기",
-    "피부의 층 구조와 주사 깊이: 진피 내(Intradermal) vs 피하(Subdermal)"
+    "피부의 층 구조와 주사 깊이: 진피 내(Intradermal) vs 피하(Subdermal)",
+    "레이저 파장과 침투 깊이: 파장이 '얼마나 깊이'를 정한다"
   ],
   "seen_skin": [
     "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
@@ -189,12 +189,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43144255/",
     "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZmNOelo0SXJJdDNVQmtsZWMtSzJ4cWZJMnNTS2VscmxBV3RSQ0RlNG1mX3h4aGZ2ZnB5VXFLQ3h5dV9hZGRkZXRQNVFOZWxWcnhtRXd5ME56U2c5a19PdUJOcGVhYVpqRlFaVU1EMWhfaVVmSF8zOUd6Y2lIRlVqQUdHaVdtd19aVGxQZS0zQ2I1UlQ1NExxWkZnWVY?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43047133/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047264/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047264/",
+    "https://www.doctorsnews.co.kr/news/articleView.html?idxno=200498",
+    "https://pubmed.ncbi.nlm.nih.gov/43047187/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047144/"
   ],
   "recent_skin_titles": [
-    "백반증 환자의 기미 치료 안전성: 국제 e-델파이 전문가 합의",
-    "의료계, 한의계의 레이저·마취·모발이식 교육 확대에 공동 대응",
-    "테스토스테론 관련 여드름, 어떻게 알아보고 관리할까",
     "안면 모세혈관확장증 치료에 쓴 520±10nm 다이오드 레이저",
     "위축성 여드름 흉터에 대한 프랙셔널 마이크로니들 고주파(MNRF)의 임상 결과와 환자 중심 이점: 후향 연구",
     "중국 NMPA, 의료미용 초음파 기기 분류 기준 명문화…리프팅·탄력 개선은 '3등급'",
@@ -215,6 +215,9 @@
     "미용피부과에서의 폴리-L-락트산(PLLA): 주사 기법, 임상 프로토콜, 피부 질 결과, 위험 관리",
     "라메디텍, 스킨부스터 특화 레이저 의료기기 '레인젯' 식약처 허가",
     "얼굴 개선을 위한 폴리뉴클레오타이드 진피 내 주사 vs 피하 주사의 효과와 안전성: 전향적 반쪽 얼굴 연구",
-    "통증 없는 얼굴 회춘을 위한 다극 MEMS 기반 저출력 고주파 기기 평가: 전향적 임상 연구"
+    "통증 없는 얼굴 회춘을 위한 다극 MEMS 기반 저출력 고주파 기기 평가: 전향적 임상 연구",
+    "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아 미간주름 적응증 허가",
+    "중·하안면 노화에 쓴 롱펄스 1060nm·805nm 레이저 순차 치료의 임상 결과: 단일군 전향 연구",
+    "성 확정 얼굴 윤곽 교정에 쓴 히알루론산 필러: 3D 입체사진 분석과 심리사회적 결과, 전향 연구"
   ]
 }

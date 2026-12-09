@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 10일 (목) · 약 15분 읽기</div>
+    <h1>연준 금리 인상·추가 긴축 예고에도 나스닥·비트코인은 반등</h1>
+    <p class="lede">미국 연준이 기준금리를 올리고 내년 추가 인상까지 내비쳤어요. 그런데도 증시는 막판에 낙폭을 만회했고, 비트코인은 5만달러를 회복했어요. 금리가 시장 분위기를 좌우하는 구조를 보여 준 하루예요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,260.88</div><div class="d up">▲ 0.71%</div><div class="when">12/9 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,063</div><div class="d up">▲ 0.16%</div><div class="when">12/10 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$50,160</div><div class="d up">▲ 5.62%</div><div class="when">12/10 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>연준 금리 인상:</b> 미국 연준(Fed)이 만장일치로 기준금리를 0.25%p 올려 연 4~4.25%가 됐어요. 내년에도 최소 두 차례 추가 인상을 내비쳤어요. 케빈 워시 의장은 물가가 여전히 높다고 강조했어요.</li><li><b>나스닥 막판 만회:</b> 긴축 예고에 뉴욕증시가 한때 급락했어요. 하지만 장기 국채금리가 내리고 반도체주가 강세를 보이면서 나스닥은 0.16% 오르며 마감했어요.</li><li><b>비트코인 반등:</b> AI·양자컴퓨팅이 보안을 위협할 수 있다는 우려로 매도가 이어졌었어요. 이후 현물 ETF 자금 유입과 저가 매수가 들어오며 5만달러선을 되찾았다는 풀이가 나와요.</li><li><b>코스피 상승:</b> 12월 9일 기준 0.71% 올랐어요. 아직 뚜렷한 이유가 보도되지 않았어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 기준금리 (Policy Rate)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">📈</div><div class="lb">물가 높음</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🏦</div><div class="lb">금리 인상</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">💸</div><div class="lb">대출 비싸짐</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧊</div><div class="lb">경기 식힘</div></div></div><p class="cap">너무 뜨거워진 방의 에어컨 온도를 낮추는 것과 비슷해요. 다만 금방 시원해지지 않고 천천히 효과가 나요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">연준이 금리를 올렸대요. 왜 큰일이에요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🌡️</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">뜨거운 경제에 찬물 붓는 거야. 돈 빌리기가 비싸져.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🏦</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">대출금리가 따라 올라. 다만 효과는 몇 달 걸려.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 기준금리는 경제 온도조절기네요!</span></div></div></div>
+    <p>기준금리(Policy Rate)는 중앙은행이 정하는 &#x27;돈의 기본 가격&#x27;이에요. 이게 오르면 대출·예금 금리가 따라 오르고, 소비와 투자가 식으면서 물가를 누르는 효과를 노려요. 오늘 미국 연준은 물가가 아직 높다며 기준금리를 연 4~4.25%로 올렸어요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">Financial Times · 세계 경제</div><h3><a href="https://www.ft.com/content/9e89dbbc-e6db-44ba-81f9-fdd5bbde9e6a?syn-25a6b1a6=1" target="_blank" rel="noopener">미국 연준, 트럼프 압박에도 금리 올렸어요</a></h3><p>미국 중앙은행인 연준(Fed)이 기준금리를 0.25%포인트(25bp) 올렸어요. 2027년에도 더 올릴 수 있다는 신호를 줬고, 금리를 내리라는 트럼프 대통령의 요구와는 반대로 갔어요. 금리가 오르면 돈을 빌리는 비용이 커져서 주식·코인 같은 위험자산에는 부담이 되고, 경기가 식을 수 있다는 걱정도 함께 커져요. <span class="so">미국 금리는 환율, 국내 대출금리, 내 주식·코인 계좌까지 줄줄이 영향을 주는 출발점이에요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>베이시스 포인트(basis point, bp)</dt><dd>금리 변화를 세는 단위예요. 1bp는 0.01%포인트라서, 25bp는 0.25%포인트예요.</dd><dt>중앙은행 독립성(central bank independence)</dt><dd>정치권 눈치를 보지 않고 물가와 경기만 보고 금리를 정할 수 있는 힘이에요. 병원장이 압박해도 의사가 의학적 판단대로 처방하는 것과 비슷해요.</dd></dl></details></li><li><div class="src">Financial Times · AI 인프라·금융</div><h3><a href="https://www.ft.com/content/0f42eb03-5976-4137-b98b-f53c0b0d8b93?syn-25a6b1a6=1" target="_blank" rel="noopener">&quot;엔비디아가 흔들리면 AI 투자 붐도 흔들린다&quot;</a></h3><p>사모펀드 아폴로의 마크 로완 대표가 엔비디아의 혼란이 AI 투자 붐을 약하게 만들 수 있다고 경고했어요. 실리콘밸리가 엔비디아에 컴퓨팅 칩뿐 아니라 자금까지 기대고 있다는 점을 위험으로 짚었어요. 한 회사에 칩과 돈이 함께 몰려 있으면, 그 회사가 흔들릴 때 생태계 전체가 같이 흔들릴 수 있다는 얘기예요. <span class="so">AI 관련 주식이나 펀드를 갖고 있다면, 그 수익이 생각보다 한 회사에 크게 기대고 있을 수 있다는 점을 알아 두면 좋아요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>사모펀드(private equity)</dt><dd>소수의 큰손에게서 돈을 모아 기업에 투자하거나 돈을 빌려주는 회사예요. 아폴로는 이 분야의 대형 회사예요.</dd><dt>집중 위험(concentration risk)</dt><dd>한 곳에 너무 많이 기대서 생기는 위험이에요. 병원 매출의 대부분이 한 시술에서 나오면, 그 시술이 막힐 때 타격이 큰 것과 같아요.</dd></dl></details></li><li><div class="src">STAT · 의료와 AI</div><h3><a href="https://www.statnews.com/2026/12/09/white-house-fda-state-officials-wrestle-over-health-ai-oversight/" target="_blank" rel="noopener">스스로 판단하는 의료 AI, 누가 규제하나요?</a></h3><p>백악관, FDA, 주 정부 관계자들이 자율형 의료 AI 도구를 누가 관리해야 하는지 혼란스럽다고 인정했어요. 다만 당장 내놓은 해법은 없었어요. 규제 주체가 불분명하면 기업은 어떤 기준에 맞춰야 할지 모르고, 사고가 나면 책임 소재도 흐려져요. <span class="so">진료실에 AI 도구가 들어올 때 &#x27;누가 승인했고 문제가 생기면 누가 책임지는지&#x27;는 결국 현장 의사에게 돌아오는 질문이에요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>자율형 AI(autonomous AI)</dt><dd>사람이 하나하나 확인하지 않아도 스스로 판단하고 결과를 내는 AI예요. 의사의 보조 도구를 넘어 직접 판독하거나 결정하는 단계라고 보면 돼요.</dd></dl></details></li><li><div class="src">STAT · 바이오·신약</div><h3><a href="https://www.statnews.com/2026/12/09/novartis-ceo-vas-narasimhan-interview-cart/" target="_blank" rel="noopener">노바티스 &quot;CAR-T 임상 사망, 제조 공정 탓은 아닌 듯&quot;</a></h3><p>노바티스가 자가면역질환용 CAR-T 치료제 임상에서 나온 사망 3건이 제조 과정 때문은 아닐 것이라고 밝혔어요. 그동안 제조 공정이 원인일 수 있다는 추측이 있었어요. 원인이 어디냐에 따라 치료제 개발이 이어질지, 회사와 투자자의 판단이 크게 달라질 수 있어요. <span class="so">암 치료에 쓰이던 세포치료가 자가면역질환으로 넓어지는 중이라, 안전성 논란은 앞으로 피부·면역 질환 치료 흐름에도 영향을 줄 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>CAR-T 치료제</dt><dd>환자의 면역세포(T세포)를 꺼내 특정 표적을 공격하도록 유전적으로 바꾼 뒤 다시 넣는 치료예요. 원래 혈액암에서 먼저 쓰였어요.</dd><dt>자가면역질환(autoimmune disease)</dt><dd>면역계가 자기 몸을 공격하는 병이에요. 루푸스나 건선 같은 질환이 여기에 들어가요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218273" target="_blank" rel="noopener">구글, 기업용 &#x27;제미나이 에이전트&#x27; 전 세계 출시</a></h3><p>구글이 기업용 AI 에이전트 &#x27;제미나이 에이전트&#x27;를 전 세계에 내놓고, 특정 업무를 맡는 AI 비서 &#x27;미니&#x27;도 공개했어요. 앤트로픽·오픈AI 모델과 MS 업무용 소프트웨어까지 지원해요. <span class="so">경쟁사 모델까지 품을 만큼 기업용 AI 에이전트 시장 경쟁이 치열해졌다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218266" target="_blank" rel="noopener">EU, MS·아마존 클라우드를 &#x27;빅테크 규제&#x27; 대상으로 첫 지정</a></h3><p>EU가 MS 애저와 아마존웹서비스(AWS)를 디지털시장법(DMA)의 &#x27;게이트키퍼&#x27;로 지정했어요. 검색·SNS 중심이던 규제를 클라우드로 넓힌 첫 사례예요. <span class="so">AI의 핵심 인프라인 클라우드까지 규제가 들어오면 빅테크의 사업 방식에도 영향이 갈 수 있어요.</span></p></li><li><div class="src">OpenAI · 공식 발표</div><h3><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">오픈AI, AI로 치명적 보안 취약점 대응 속도 높인다</a></h3><p>오픈AI가 코딩 에이전트 &#x27;코덱스(Codex)&#x27;로 소프트웨어 취약점의 위험을 평가하고, 패치가 나오기 전에 방어책을 시험하는 방식을 소개했어요. AI타임스에 따르면 MS 소프트웨어의 위험도 9.8점 취약점 대응에도 기여했어요. <span class="so">AI가 해킹 도구가 될 수도 있지만, 방어 속도를 높이는 도구로도 쓰이고 있다는 사례예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218262" target="_blank" rel="noopener">영국 연구소 &quot;AI 챗봇, 설득력에서 전문 토론가 앞서&quot;</a></h3><p>영국 AI 안전연구소(AISI)가 8만 명 이상이 참여한 실험을 종합했더니, AI 챗봇이 전문 토론가·모금 전문가보다 사람의 생각을 더 잘 바꿨어요. 효과가 한 달 뒤에도 남았고 실제 서명·기부로 이어졌어요. <span class="so">여론 조작이나 사기에 악용될 수 있어서 AI 안전 규제 논의에 힘이 실릴 수 있어요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">The Economist</div><h3><a href="https://www.economist.com/finance-and-economics/2026/12/08/is-bitcoin-dead-for-real-this-time" target="_blank" rel="noopener">Is bitcoin dead, for real this time?</a></h3><p class="so">AI 연구소들이 암호 체계의 약점을 찾아냈다는 소식과 양자 내성 이야기가 한꺼번에 나오고 있어서, 비트코인의 근본 전제를 다시 볼 때예요.</p><p><b>무슨 글:</b> 암호학에서 큰 돌파구가 나오면 비트코인에 결정타가 될 수 있다는 문제를 다룬 글이에요.</p><p><b>배경:</b> 비트코인은 &#x27;공개키 암호&#x27;라는 수학적 자물쇠로 누가 어떤 코인의 주인인지 증명해요. 이 자물쇠는 지금의 컴퓨터로는 푸는 데 사실상 끝없는 시간이 걸린다는 전제 위에 서 있어요. 그런데 충분히 강력한 양자컴퓨터나 새로운 수학적 방법이 나오면 이 전제가 깨질 수 있다는 우려가 오래전부터 있었어요. 그래서 양자컴퓨터로도 풀기 어려운 &#x27;양자 내성 암호&#x27;로 바꾸자는 논의가 진행돼 왔지만, 탈중앙화된 네트워크라 모두가 합의해 바꾸는 데 시간이 걸려요.</p><p class="easy">쉽게 말하면, 비트코인 지갑은 아주 복잡한 자물쇠로 잠긴 금고예요. 지금은 열쇠 없이 열 방법이 없지만, 누군가 만능 열쇠를 만들면 금고 전체를 믿을 수 없게 돼요. 그래서 &#x27;자물쇠를 더 튼튼한 걸로 언제, 어떻게 바꾸느냐&#x27;가 비트코인 가치의 핵심 문제가 된 거예요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>공개키 암호(public-key cryptography)</dt><dd>누구나 볼 수 있는 &#x27;공개키&#x27;와 본인만 아는 &#x27;개인키&#x27; 한 쌍으로 잠그고 여는 방식이에요. 우편함 투입구는 누구나 쓰지만 열쇠는 주인만 가진 것과 비슷해요.</dd><dt>양자 내성 암호(quantum-resistant cryptography)</dt><dd>양자컴퓨터가 나와도 쉽게 풀리지 않도록 설계한 새 암호예요. 내성균에도 듣는 새 항생제를 미리 준비하는 것과 비슷해요.</dd><dt>탈중앙화(decentralization)</dt><dd>한 회사나 기관이 아니라 수많은 참여자가 함께 시스템을 운영하는 구조예요. 그래서 규칙을 바꾸려면 다수의 합의가 필요해요.</dd></dl></details><p><b>생각해 볼 점:</b> 주인이 따로 없는 네트워크가 자물쇠를 통째로 바꿔야 할 때, 누가 결정하고 모두를 따라오게 할 수 있을까요?</p></li><li><div class="src">Nature</div><h3><a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener">China is the global leader in clinical trials — and it’s changing what drugs get made</a></h3><p class="so">중국 유전자치료 확대, 글로벌 제약사의 중국산 후보물질 관심처럼 신약의 무게중심이 움직이는 흐름을 한 번에 정리해 볼 수 있어요.</p><p><b>무슨 글:</b> 중국이 세계 임상시험을 이끄는 나라가 됐고, 그 결과 어떤 약이 만들어지는지까지 바뀌고 있다는 내용을 다룬 글이에요.</p><p><b>배경:</b> 신약은 실험실 연구 뒤에 사람을 대상으로 1상(안전성), 2상(효과 탐색), 3상(대규모 확인) 임상시험을 거쳐야 허가를 받아요. 임상은 신약 개발에서 시간과 돈이 가장 많이 드는 단계라, 환자를 빨리 모으고 비용이 낮은 곳이 유리해요. 중국은 인구가 많고 대형 병원에 환자가 몰려 있어 환자 모집이 빠른 편이에요. 어디서 임상이 많이 열리느냐는 그 지역 환자에게 흔한 질환이나 그곳 규제 환경에 맞는 약이 먼저 개발되는 흐름으로 이어질 수 있어요.</p><p class="easy">쉽게 말하면, 신약 개발에서 가장 비싸고 오래 걸리는 구간이 임상시험이에요. 이 구간을 더 빠르고 싸게 돌릴 수 있는 나라가 생기면, 제약사들이 그쪽으로 몰리고 그 나라의 환경에 맞는 약이 먼저 나오게 돼요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>임상시험(clinical trial)</dt><dd>새 약이나 치료가 사람에게 안전하고 효과가 있는지 단계별로 확인하는 연구예요.</dd><dt>환자 모집(patient recruitment)</dt><dd>조건에 맞는 참여자를 찾는 과정이에요. 여기서 시간이 지연되면 개발 전체가 늦어져요.</dd><dt>신약 파이프라인(pipeline)</dt><dd>회사가 개발 중인 후보 약들의 목록이에요. 진료 예약표처럼 앞으로 무엇이 나올지 보여 줘요.</dd></dl></details><p><b>생각해 볼 점:</b> 임상 데이터가 특정 나라에 몰리면, 다른 나라 환자에게 그 결과를 그대로 적용해도 괜찮을까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">의협신문 · 업체 발표</div><h3><a href="https://www.doctorsnews.co.kr/news/articleView.html?idxno=200498" target="_blank" rel="noopener">종근당바이오 보툴리눔 톡신 &#x27;티엠버스&#x27;, 인도네시아 미간주름 적응증 허가</a></h3><p>종근당바이오는 A형 보툴리눔 톡신 &#x27;티엠버스&#x27;가 인도네시아 식약청(BPOM)에서 미간주름 개선 적응증으로 품목허가를 받았다고 밝혔어요. 2025년 국내 허가 뒤 첫 해외 허가예요. 사람혈청알부민(HSA)을 쓰지 않은 제형이 특징이에요. 업체 발표이며 독립적으로 검증된 자료는 아니에요. <span class="so">국산 톡신 제제의 선택지가 늘고 있어서, 제형 차이(HSA-free 등)를 따져 볼 일이 많아질 수 있어요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71225" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047187/" target="_blank" rel="noopener">중·하안면 노화에 쓴 롱펄스 1060nm·805nm 레이저 순차 치료의 임상 결과: 단일군 전향 연구</a></h3><p class="ds">단일군 전향 연구 · 28명 · 4주 간격 3회 · 마지막 치료 12주 후 평가</p><p>치료 전과 비교해 마지막 치료 12주 뒤 주름 점수, 함몰 지수, 눈에 보이는 모공 수가 유의하게 줄고 피부 탄력은 유의하게 좋아졌어요. GAIS 평가에서 96.43%가 최소 &#x27;약간 개선&#x27;, 71.43%가 &#x27;뚜렷한 개선&#x27; 이상이었어요. 심각한 이상반응은 없었어요.</p><p class="so">비박피 다이오드 레이저 조합이 중·하안면 노화의 선택지가 될 가능성을 보였지만, 아직 예비 자료 수준이에요.</p><p class="lim">한계: 비교군이 없는 소규모 단일군 연구라 자연 변화나 기대 효과를 걸러낼 수 없어요. 초록에 p값이 제시되지 않았고, 이해관계는 &#x27;conflicts of interest&#x27; 표기만 있어 구체 내용을 알 수 없어요.</p></li><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71130" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047144/" target="_blank" rel="noopener">성 확정 얼굴 윤곽 교정에 쓴 히알루론산 필러: 3D 입체사진 분석과 심리사회적 결과, 전향 연구</a></h3><p class="ds">단일기관 전향 연구 · 트랜스젠더 50명(트랜스여성 25명, 트랜스남성 25명) · 30일 추적</p><p>평균 9.8±3.5mL를 주입했고 만족도(+1.53)와 성 정체성 일치감(+1.71)이 유의하게 올랐어요(둘 다 p&lt;0.001). 트랜스여성은 광대 폭 +3.75mm·입술 높이 +1.77mm·체감 턱 폭 −12.94mm, 트랜스남성은 하악각 폭 +5.04mm·턱 폭 +4.53mm 변화를 보였어요(모두 p&lt;0.001). 심각한 이상반응은 없었어요.</p><p class="so">몇 mm 수준의 필러 변화도 3D로 측정 가능하고, 환자의 심리적 만족과 연결될 수 있다는 걸 보여 줘요.</p><p class="lim">한계: 비교군이 없고 추적이 30일로 짧아 지속성과 장기 안전성은 알 수 없어요. 저자 Bravo가 Allergan, Galderma, Merz 등 여러 업체의 의학 자문으로 표기돼 있어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>레이저 파장과 침투 깊이: 파장이 &#x27;얼마나 깊이&#x27;를 정한다</b><figure class="flow"><div class="steps"><div class="st"><div class="em">🌈</div><div class="lb">파장 선택</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔬</div><div class="lb">산란·흡수</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📏</div><div class="lb">도달 깊이</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🎯</div><div class="lb">표적 결정</div></div></div><p class="cap">노을이 붉게 보이는 것처럼, 긴 파장의 빛은 덜 흩어져서 더 멀리 가요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">805, 1060nm 레이저… 숫자가 왜 중요해요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🌅</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">노을이 붉은 이유처럼 긴 파장은 덜 흩어져.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">💧</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">다만 1400nm 넘으면 물이 빨아들여 다시 얕아져.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 파장이 곧 &#x27;깊이 설정&#x27;이구나!</span></div></div></div><p>가시광선~근적외선 범위에서는 파장이 길수록 덜 흩어지고(산란) 멜라닌에 덜 흡수돼 더 깊이 들어가요. 하지만 약 1400nm를 넘으면 물이 빛을 강하게 흡수해서 다시 얕은 곳에서 에너지가 소모돼요(예: 1550nm, CO2 10,600nm). 그래서 오늘 논문의 805nm·1060nm 같은 근적외선은 표피를 비교적 덜 건드리고 진피를 데우는 용도로 쓰여요. 다만 멜라닌 흡수가 &#x27;적다&#x27;는 것이지 &#x27;없다&#x27;는 건 아니라서, 어두운 피부에서는 표피 냉각과 출력 조절이 여전히 중요해요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/33640508/" target="_blank" rel="noopener">Visible light. Part I: Properties and cutaneous effects of visible light.</a> J Am Acad Dermatol 2021</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">미국 연준(Fed) · Federal Reserve issues FOMC statement</a></li><li><a href="https://www.hankyung.com/article/202612100464i" target="_blank" rel="noopener">한국경제 증권 · 美 Fed, 기준금리 0.25%P 인상…내년 두 차례 더 올린다 [Fed</a></li><li><a href="https://www.blockmedia.co.kr/archives/1177169" target="_blank" rel="noopener">블록미디어 · [뉴욕증시 마감] 연준 추가 금리 인상 예고에도 낙폭 만회⋯나스닥 0.1</a></li><li><a href="https://www.blockmedia.co.kr/archives/1177165" target="_blank" rel="noopener">블록미디어 · “비트코인 죽었다더니”…5만달러 회복에 윙클보스 “어느 때보다 살아있다”</a></li><li><a href="https://www.blockmedia.co.kr/archives/1177151" target="_blank" rel="noopener">블록미디어 · 미 연준 만장일치 금리 인상…내년 금리 전망 4.6%로 상향(종합)</a></li><li><a href="https://openai.com/index/vulnerability-response-with-ai" target="_blank" rel="noopener">OpenAI · Scaling a coordinated response to critic</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218273" target="_blank" rel="noopener">AI타임스 · 구글, &#x27;제미나이 에이전트&#x27; 출시...클로드·GPT·MS 365까지 품었</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218266" target="_blank" rel="noopener">AI타임스 · EU, 클라우드에도 빅테크 규제 첫 적용...MS·아마존 &#x27;게이트키퍼&#x27; </a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218262" target="_blank" rel="noopener">AI타임스 · AI 챗봇, 설득력서 전문 토론가·모금 전문가 앞서</a></li><li><a href="https://www.economist.com/finance-and-economics/2026/12/08/is-bitcoin-dead-for-real-this-time" target="_blank" rel="noopener">The Economist · Is bitcoin dead, for real this time?</a></li><li><a href="https://www.ft.com/content/0f42eb03-5976-4137-b98b-f53c0b0d8b93?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · Apollo chief warns Nvidia turmoil could </a></li><li><a href="https://www.nature.com/articles/d41586-026-03918-y" target="_blank" rel="noopener">Nature · China is the global leader in clinical t</a></li><li><a href="https://www.statnews.com/2026/12/09/white-house-fda-state-officials-wrestle-over-health-ai-oversight/" target="_blank" rel="noopener">STAT · STAT+: White House, FDA, and state offic</a></li><li><a href="https://www.statnews.com/2026/12/09/novartis-ceo-vas-narasimhan-interview-cart/" target="_blank" rel="noopener">STAT · STAT+: Novartis CEO says deaths in CAR-T</a></li><li><a href="https://www.ft.com/content/9e89dbbc-e6db-44ba-81f9-fdd5bbde9e6a?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · Federal Reserve raises rates and signals</a></li><li><a href="https://www.doctorsnews.co.kr/news/articleView.html?idxno=200498" target="_blank" rel="noopener">의협신문 · 종근당바이오 ‘티엠버스’ 인도네시아 품목허가…첫 해외 승인</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047187/" target="_blank" rel="noopener">J Cosmet Dermatol · Clinical Outcomes of Sequential Long-Pul</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047144/" target="_blank" rel="noopener">J Cosmet Dermatol · 3D Stereophotogrammetry Analysis and Psy</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-10.html">12/10</a><a href="2026-12-09.html">12/09</a><a href="2026-12-08.html">12/08</a><a href="2026-12-07.html">12/07</a><a href="2026-12-06.html">12/06</a><a href="2026-12-05.html">12/05</a><a href="2026-12-04.html">12/04</a><a href="2026-12-03.html">12/03</a><a href="2026-12-02.html">12/02</a><a href="2026-12-01.html">12/01</a><a href="2026-11-30.html">11/30</a><a href="2026-11-29.html">11/29</a><a href="2026-11-28.html">11/28</a><a href="2026-11-27.html">11/27</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-10 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
