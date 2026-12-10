@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "근원 PCE (Core Personal Consumption Expenditures, 근원 개인소비지출 물가)",
     "숏스퀴즈 (Short Squeeze)",
     "채굴원가 (Mining Cost)",
     "유동성 (Liquidity)",
@@ -19,11 +18,11 @@
     "공포·탐욕 지수 (Fear & Greed Index)",
     "김치 프리미엄 (Kimchi Premium)",
     "점도표 (Dot Plot)",
-    "기준금리 (Policy Rate)"
+    "기준금리 (Policy Rate)",
+    "리스크 오프 (Risk-off, 위험 회피 심리)"
   ],
-  "last_run": "2026-12-10T06:18:50.910836+09:00",
+  "last_run": "2026-12-11T06:19:59.787248+09:00",
   "recent_skin": [
-    "보툴리눔 톡신 (Botulinum Toxin)의 작용 원리: 신경 신호를 '잠시' 끊기",
     "피부 광유형 (Fitzpatrick Skin Type)과 레이저 안전",
     "IPL (Intense Pulsed Light, 강력 펄스광)의 원리: 여러 파장을 한꺼번에",
     "고강도 집속 초음파 (HIFU, High-Intensity Focused Ultrasound)의 원리: 열을 '한 점'에 모으기",
@@ -42,11 +41,10 @@
     "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'",
     "Q-스위치 레이저 (Q-switched Laser)의 원리: 나노초 펄스로 색소 깨기",
     "피부의 층 구조와 주사 깊이: 진피 내(Intradermal) vs 피하(Subdermal)",
-    "레이저 파장과 침투 깊이: 파장이 '얼마나 깊이'를 정한다"
+    "레이저 파장과 침투 깊이: 파장이 '얼마나 깊이'를 정한다",
+    "히알루론산 필러의 유변학 (Rheology): 단단함(G′)과 쓰임새"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5wSmJ2cllPSzR2MUxtekJSYjY4S0p4eFFTRlVsa2dfbGVGcENpbm5Ec1hJMFZ0NlRYbmNSZnlBelY4S09SM3V4aFMzcUdVaDVadzFlOF9BeUhYN0kzTU1vQTlDZlBTTnY40gFsQVVfeXFMT19QU05vSGp1SnVILXQ1bkMyM3VoZk1xem1PcDF4RmpGeVJnTEFDUDl5SlRRc19DOE9haEdNX2MzNGhhMmRrX2VPakVlUUV0N3lXUHllQ0dyRWpwSS0zSXY0MHBoQVNDWHNQWXVa?oc=5",
-    "https://news.google.com/rss/articles/CBMibkFVX3lxTE5TdlpRWkJtV2JrX3phYXhOVm1DU0JocS0zckRjNkhDbGVZd25oNlhITTdvUGRLREhLaTVmNWd1dExGYVRaeWx5MnhMZ0xwSWVtS2gtdzNOUEFoZXk2R3NzNFhkOVlCakhwMWVtbHNR0gFyQVVfeXFMT1dPRkxPWUFKSFcwQXRmQzU2OUpMUGxYc09SazIzWC1vVHBXbmwwSDNZWDZPTHZTR05IUWtISzJPRGN2RjYyTkhhV0VhZng0UjJZNVp5ZTBETFV5Tk1IajY3REh5OHZZZjhXVlFqNnNiS1pn?oc=5",
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnliSlVIVFdNVEZpTEVvVVFhcFlDa0h6UDhuYUNzUF9tdWtxLVVfNnNMdVNlRXZDRU1DTEM3eXZjOEFFY2pka0hENG9GVTBlSk5HaUM2SnhIREt2eXoySmJNME5nRTR1bDkzYlJTOF9qVmpuV0lhLUV6cVhOWV9LN0FDMHhhalRlOEFTelc1NzRyRklCa0l4VnlBTFZtcF9zaUtWSA?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43033286/",
     "https://pubmed.ncbi.nlm.nih.gov/43039988/",
@@ -192,13 +190,13 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047264/",
     "https://www.doctorsnews.co.kr/news/articleView.html?idxno=200498",
     "https://pubmed.ncbi.nlm.nih.gov/43047187/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047144/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047144/",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMOVRwZER4bzI3eEdMZUFQanhseW5BSGpLajE5ZUgzX0hOb2RMNUtXbGdWeU5FeW5ZNnlQZ1NIV3ZzQkJ4MFhQWjBJQzdwS29HdnU4RDEzV3d6azDSAWBBVV95cUxQUk5lUjVzUFYyaXV0UV8zeklnbDVHTXE3ZDJxS2MwTzM5N1RrTEtPZ09lSHo1X3hrZHpveWc4OW9iVi1RUjQwTGJucFF3aWxFVUhNQ2dVaXA2NjgyTnlSWXY?oc=5",
+    "https://www.bosa.co.kr/news/articleView.html?idxno=3018585",
+    "https://pubmed.ncbi.nlm.nih.gov/43047104/",
+    "https://pubmed.ncbi.nlm.nih.gov/43158923/"
   ],
   "recent_skin_titles": [
-    "안면 모세혈관확장증 치료에 쓴 520±10nm 다이오드 레이저",
-    "위축성 여드름 흉터에 대한 프랙셔널 마이크로니들 고주파(MNRF)의 임상 결과와 환자 중심 이점: 후향 연구",
-    "중국 NMPA, 의료미용 초음파 기기 분류 기준 명문화…리프팅·탄력 개선은 '3등급'",
-    "시술 후 피부 관리와 흉터 관리, 환자마다 맞춤으로",
     "눈꺼풀·눈가 주름과 처짐에 쓴 프랙셔널 CO₂ 레이저: 표준화된 프로토콜의 단기·장기 결과",
     "여드름 후 홍반에 색깔에 따라 고른 롱펄스 532/1064nm KTP/Nd:YAG 레이저: 실제 진료 연구",
     "눈가 회춘, 부위별로 다르게: 바르는 화장품과 시술의 조합",
@@ -218,6 +216,10 @@
     "통증 없는 얼굴 회춘을 위한 다극 MEMS 기반 저출력 고주파 기기 평가: 전향적 임상 연구",
     "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아 미간주름 적응증 허가",
     "중·하안면 노화에 쓴 롱펄스 1060nm·805nm 레이저 순차 치료의 임상 결과: 단일군 전향 연구",
-    "성 확정 얼굴 윤곽 교정에 쓴 히알루론산 필러: 3D 입체사진 분석과 심리사회적 결과, 전향 연구"
+    "성 확정 얼굴 윤곽 교정에 쓴 히알루론산 필러: 3D 입체사진 분석과 심리사회적 결과, 전향 연구",
+    "'피부 리프팅' 의료기기를 분해·위장해 들여온 업자 2명 검거",
+    "휴온스, PDRN 바르는 일반의약품 크림 출시",
+    "중안면 볼륨 결핍에 대한 RHA4와 비교 제품의 효과·안전성: 무작위 전향 다기관 임상연구",
+    "넓어진 얼굴 모공과 피부 질에 대한 6.78MHz 단극성 고주파의 전향적 평가"
   ]
 }
