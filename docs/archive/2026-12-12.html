@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 12일 (토) · 약 15분 읽기</div>
+    <h1>코스피 3.7% 급락, AI 인프라 &#x27;돈줄&#x27; 걱정과 美 셧다운 변수</h1>
+    <p class="lede">AI 데이터센터를 짓는 데 필요한 돈이 잘 돌지 않는다는 소식이 이어졌어요. 미국 정부 셧다운 시한까지 겹치면서 주식과 코인 모두 불안한 하루였어요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,064.32</div><div class="d dn">▼ 3.74%</div><div class="when">12/11 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">23,437</div><div class="d up">▲ 0.44%</div><div class="when">12/12 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$46,033</div><div class="d dn">▼ 3.47%</div><div class="when">12/12 0시 (24시간)</div></div></div>
+    <ul class="why"><li><b>AI 인프라 자금난:</b> 데이터센터 짓는 돈줄이 마르는 &#x27;AI 인프라 신용위기&#x27;가 번지고 있다는 보도가 나왔어요. 영국 엔스케일(Nscale)은 엔비디아의 신용보증 협상이 늦어지자 앤트로픽에 공급할 미국 데이터센터 공사를 잠정 중단했어요. 이 소식이 코스피 급락의 직접 원인이라고 짚은 기사는 자료에 없어요.</li><li><b>실적 눈높이 하향:</b> 증권가가 상장사 실적 전망을 점점 낮추고 있다는 보도가 있어요. 기업이 벌 돈의 기대치가 내려가면 주가에도 부담이 돼요.</li><li><b>금리 인상 우려:</b> 연준이 12월 8~9일 FOMC 성명과 경제전망을 발표했어요. 다만 자료에는 제목만 있어 구체적인 내용은 확인하지 못했어요. 블록미디어는 인플레이션과 금리 인상 우려로 뉴욕증시와 코인이 함께 떨어졌다고 전했어요.</li><li><b>美 셧다운 변수:</b> 미국 상원이 정부 셧다운(일시적 업무정지)을 막을 임시예산안 표결을 앞두고 있어요. 그 사이 비트코인은 4만6000달러대로 내려왔어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 신용보증 (Credit Guarantee)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">🏗️</div><div class="lb">큰돈 필요</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🤝</div><div class="lb">보증 약속</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🏦</div><div class="lb">대출 실행</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🚧</div><div class="lb">지연→공사중단</div></div></div><p class="cap">친구 대출에 보증을 서 주면 은행이 그 약속을 믿고 돈을 빌려주는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">🏗️❓</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">데이터센터 공사가 보증 때문에 멈췄대요. 왜요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🏠🤝</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">전세대출 받을 때 보증서 끊는 거랑 비슷해.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🏦</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">큰 회사가 &#x27;못 갚으면 내가 책임질게&#x27; 하면 은행이 빌려줘.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 보증이 늦어지면 돈도 공사도 멈추는구나!</span></div></div></div>
+    <p>신용보증은 돈을 빌린 쪽이 못 갚으면 보증해 준 쪽이 대신 책임지겠다고 약속하는 거예요. 덕분에 신용이 약한 회사도 돈을 더 쉽게 빌릴 수 있어요. 오늘 엔스케일은 엔비디아의 신용보증 협상이 늦어지자 데이터센터 공사를 잠정 중단했어요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">The Block · 토큰화·크립토</div><h3><a href="https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693" target="_blank" rel="noopener">미국 예금보험공사, 스테이블코인 규칙 확정</a></h3><p>미국 예금보험공사(FDIC)가 결제용 스테이블코인 법인 &#x27;지니어스법(GENIUS Act)&#x27;을 실제로 적용하는 최종 규칙을 승인했어요. 발행한 코인만큼 준비금을 1:1로 쌓아야 해요. 돈을 돌려달라고 하면 이틀 안에 내줘야 해요. 준비금은 예금보험에서 기업 예금처럼 다루게 돼요. 코인이 &#x27;말로만 달러&#x27;가 아니라 실제 예금 제도 안으로 들어오는 셈이에요. <span class="so">스테이블코인이 은행 예금처럼 규칙을 갖추면, 앞으로 코인 결제나 관련 상품을 접할 때 &#x27;안전장치가 무엇인지&#x27; 따져볼 기준이 생겨요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>스테이블코인(Stablecoin)</dt><dd>가격이 달러 같은 법정화폐에 1:1로 묶이도록 설계한 코인이에요. 병원 상품권처럼 &#x27;1장=1만원&#x27;이 약속된 디지털 쿠폰이라고 생각하면 돼요.</dd><dt>준비금(Reserve)</dt><dd>발행한 코인을 언제든 돌려줄 수 있도록 발행사가 따로 쌓아 두는 실제 돈이나 안전자산이에요.</dd><dt>예금보험(Deposit insurance)</dt><dd>은행이 망해도 예금을 일정 한도까지 나라 기관이 대신 돌려주는 제도예요.</dd></dl></details></li><li><div class="src">Bloomberg · AI 인프라·금융</div><h3><a href="https://www.bloomberg.com/news/articles/2026-12-11/us-stock-index-futures-drop-as-ai-selloff-extends-into-friday" target="_blank" rel="noopener">AI 투자 걱정에 흔들린 미국 증시</a></h3><p>목요일 미국 주식이 크게 떨어진 뒤, 금요일에는 오르내리며 출발했어요. 투자자들은 엔비디아와 텍사스에서 나온 AI 소식을 따져보며 &#x27;AI 설비 구축(buildout)&#x27;에 대한 걱정을 이어갔어요. 유가가 내려간 건 그나마 숨통을 틔워 줬어요. 데이터센터에 쏟는 거대한 돈이 제값을 할지 시장이 계속 시험하고 있는 거예요. <span class="so">연금이나 미국 지수 ETF에 돈을 넣었다면, 그 안에서 AI 관련 큰 기업 비중이 커서 이런 흔들림이 내 계좌에도 바로 영향을 줘요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>AI 빌드아웃(AI buildout)</dt><dd>AI를 돌리기 위해 데이터센터, 반도체, 전력 설비를 대규모로 짓는 일이에요. 병원으로 치면 장비와 병동을 미리 크게 늘리는 투자예요.</dd><dt>매도세(Sell-off)</dt><dd>많은 투자자가 한꺼번에 주식을 팔아 가격이 빠르게 내려가는 현상이에요.</dd></dl></details></li><li><div class="src">STAT · 바이오·신약</div><h3><a href="https://www.statnews.com/2026/12/11/niroda-therapeutics-non-opioid-pain-drugs-rival-vertex-journavx/" target="_blank" rel="noopener">마약성 아닌 진통제 노리는 신생 바이오, 1억9500만 달러로 출범</a></h3><p>니로다 테라퓨틱스(Niroda Therapeutics)가 1억9500만 달러를 모아 문을 열었어요. 이 회사는 오피오이드(마약성 진통제)가 아닌 새로운 진통제를 만들려고 해요. 버텍스의 진통제 &#x27;저나백스(Journavx)&#x27;와 경쟁하겠다는 목표예요. 중독 걱정 없는 진통제 시장에 투자금이 몰리고 있다는 신호예요. <span class="so">시술 후 통증 관리에 쓸 수 있는 약 선택지가 앞으로 어떻게 바뀔지 보여 주는 흐름이에요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>오피오이드(Opioid)</dt><dd>모르핀 계열의 강한 진통제예요. 효과는 좋지만 중독과 호흡 억제 위험이 있어요.</dd><dt>비오피오이드 진통제(Non-opioid)</dt><dd>마약성 경로를 쓰지 않고 통증 신호를 막는 진통제예요. 중독 위험을 줄이는 게 목표예요.</dd></dl></details></li><li><div class="src">Financial Times · 세계 경제</div><h3><a href="https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1" target="_blank" rel="noopener">이스라엘 총리 교체에 국제 유가 4개월 만에 최저</a></h3><p>브렌트유가 한때 6%까지 떨어지며 4개월 만에 가장 낮아졌어요. 네타냐후 총리가 물러나고, 미국 하원이 미군 개입을 제한하는 결의안을 내면서 이란과의 평화 기대가 커졌기 때문이에요. 덕분에 에너지 기업 주가는 내리고, 연료비 부담이 줄 항공사·크루즈 주가는 올랐어요. <span class="so">유가는 물가와 금리로 이어져서, 결국 대출 이자와 병원 운영비에도 영향을 줘요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>브렌트유(Brent crude)</dt><dd>북해에서 나는 원유로, 세계 유가의 기준으로 많이 쓰이는 가격표예요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218345" target="_blank" rel="noopener">앤트로픽, 알아서 일 찾아 하는 AI 비서 &#x27;클로드 듀엣&#x27; 정식 출시</a></h3><p>앤트로픽이 사용자 지시를 기다리지 않고 필요한 업무를 찾아 처리하는 AI 에이전트 &#x27;클로드 듀엣&#x27;을 한국을 포함한 153개국에 정식 출시했어요. 대기자 명단 없이 바로 쓸 수 있어요. <span class="so">오픈AI &#x27;닷츠&#x27;, 메타 &#x27;뮤즈&#x27;와 함께 AI가 &#x27;묻는 도구&#x27;에서 &#x27;일을 대신 하는 비서&#x27;로 넘어가는 경쟁이 본격화했어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218349" target="_blank" rel="noopener">중국 딥시크, 기업가치 약 330조원 목표로 상장 검토</a></h3><p>로이터가 소식통 2명을 인용해 전한 내용이에요. 딥시크는 기업가치 2500억달러(약 330조원)를 목표로 내년 2월 초 상장 신청을 검토하고 있어요. 두 달 전 투자 유치 때 평가액의 3배에 가까운 규모예요. <span class="so">AI 기업에 대한 시장의 기대가 얼마나 큰지, 그리고 중국 AI가 자본시장에서 어떤 평가를 받는지 보여 주는 잣대가 될 수 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218348" target="_blank" rel="noopener">미국, 중국산 AI 모델 내려받을 때 신원 확인 의무화 법안 발의</a></h3><p>미국 하원에서 여야 의원이 함께 &#x27;트레이스(TRACE) 법안&#x27;을 냈어요. 중국산 고성능 AI 모델을 내려받거나 배포할 때 이용자 신원 확인을 의무화하는 내용이에요. 중국 모델을 바탕으로 다른 나라에서 만든 파생 모델도 규제 대상이 될 수 있어요. <span class="so">누구나 내려받아 고쳐 쓰는 오픈소스 AI 생태계 전체에 영향을 줄 수 있는 규제예요.</span></p></li><li><div class="src">OpenAI · 공식 발표</div><h3><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener">오픈AI, AI로 분자 구조 복원 시험…일부는 전문가 수준</a></h3><p>오픈AI가 리고 바이오사이언스(Ligo Biosciences)와 함께 극저온전자현미경(cryo-EM) 과제 100개로 AI를 평가하는 벤치마크를 만들었어요. GPT-6.2 아스트라는 비교적 단순한 분자 구조 일부에서 전문가와 같은 결과를 냈어요. <span class="so">신약·바이오 연구에서 AI 활용 가능성을 보여 줘요. 다만 아직은 단순한 구조에 한정된 결과예요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">The Economist</div><h3><a href="https://www.economist.com/science-and-technology/2026/12/10/ai-has-weakened-the-cryptography-underpinning-the-digital-economy" target="_blank" rel="noopener">AI가 디지털 경제의 암호 기반을 흔들고 있다</a></h3><p class="so">오늘 비트코인 앱 결함 경고와 &#x27;비트코인은 진짜 끝났나&#x27;라는 글까지 나온 날이라, 코인과 인터넷 보안의 바닥을 짚어 볼 때예요.</p><p><b>무슨 글:</b> AI 때문에 디지털 경제를 떠받치는 암호 기술이 약해졌고, 안전함을 수학적으로 증명할 수 있는 대안을 찾는 경쟁이 더 치열해졌다는 내용을 다룬 글이에요.</p><p><b>배경:</b> 인터넷 결제, 온라인 뱅킹, 코인 지갑은 대부분 공개키 암호에 기대요. 이 방식은 &#x27;한쪽으로는 쉽게 계산되지만 거꾸로 풀기는 엄청 어려운&#x27; 수학 문제를 자물쇠로 써요. 비트코인도 전자서명으로 &#x27;이 돈의 주인이 나&#x27;라는 걸 증명해요. 그래서 이런 수학 문제가 예상보다 쉽게 풀리면 코인과 금융 보안 전체가 흔들릴 수 있어요. 이미 양자컴퓨터 위협에 대비해 새 암호(양자내성암호)를 표준으로 만드는 작업이 진행돼 왔어요.</p><p class="easy">쉽게 말하면, 지금 인터넷 금고는 &#x27;아무도 못 푸는 수학 퍼즐&#x27;을 자물쇠로 쓰고 있어요. 그런데 더 똑똑한 도구가 퍼즐을 빨리 풀 수 있게 되면 자물쇠를 통째로 바꿔야 해요. 그래서 &#x27;아무리 똑똑해도 못 푼다&#x27;는 걸 수학으로 증명할 수 있는 새 자물쇠를 찾는 거예요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>공개키 암호(Public-key cryptography)</dt><dd>누구나 볼 수 있는 &#x27;공개 열쇠&#x27;로 잠그고, 나만 가진 &#x27;개인 열쇠&#x27;로만 여는 방식이에요. 우편함 투입구는 모두에게 열려 있지만 꺼내는 열쇠는 주인만 가진 것과 비슷해요.</dd><dt>전자서명(Digital signature)</dt><dd>이 거래를 정말 내가 했다는 걸 증명하는 디지털 도장이에요. 처방전의 의사 서명 같은 역할이에요.</dd><dt>양자내성암호(Post-quantum cryptography)</dt><dd>양자컴퓨터 같은 강력한 계산 장비로도 풀기 어렵게 새로 설계한 암호예요.</dd><dt>증명 가능한 안전성(Provable security)</dt><dd>&#x27;아직 아무도 못 뚫었다&#x27;가 아니라 &#x27;이 조건이면 뚫을 수 없다&#x27;를 수학으로 보여 주는 안전성이에요. 경험적 효과가 아니라 기전까지 입증된 약과 비슷해요.</dd></dl></details><p><b>생각해 볼 점:</b> 암호가 바뀌어야 한다면, 수많은 은행·병원 시스템과 오래된 코인 지갑은 누가 어떤 비용으로 옮겨야 할까요?</p></li><li><div class="src">Science</div><h3><a href="https://www.science.org/content/article/can-injections-mitochondria-combat-aging-and-disease-bold-idea-faces-skepticism" target="_blank" rel="noopener">미토콘드리아 주사로 노화와 질병을 막을 수 있을까</a></h3><p class="so">안티에이징 수요를 매일 마주하는 피부미용 의사라면, 새로운 &#x27;젊어지는 시술&#x27;이 근거보다 앞서 나갈 때를 가려내는 눈이 필요해요.</p><p><b>무슨 글:</b> 세포의 에너지 공장인 미토콘드리아를 이식하는 방법에 투자와 사람 대상 시험이 몰리고 있지만, 주장이 근거를 앞서간다는 경고도 있다는 걸 다룬 글이에요.</p><p><b>배경:</b> 미토콘드리아는 세포 안에서 영양분을 에너지(ATP)로 바꾸는 작은 기관이에요. 자기만의 DNA를 갖고 있고, 주로 어머니에게서 물려받아요. 미토콘드리아 기능이 떨어지는 것은 노화와 여러 질환과 관련이 있다고 알려져 있어요. 그래서 건강한 미토콘드리아를 밖에서 넣어 주자는 아이디어가 나왔지만, 새 치료법은 여러 단계의 임상시험을 거쳐야 효과와 안전성이 확인돼요.</p><p class="easy">쉽게 말하면, 낡은 발전소를 고치는 대신 새 발전기를 통째로 넣어 주자는 생각이에요. 그런데 넣은 발전기가 제자리에서 제대로 돌아가는지, 부작용은 없는지는 아직 충분히 확인되지 않았어요. 돈과 기대가 먼저 달려가고 있다는 게 비판의 핵심이에요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>미토콘드리아(Mitochondria)</dt><dd>세포 속 에너지 공장이에요. 우리가 먹은 영양분을 몸이 쓸 수 있는 에너지로 바꿔요.</dd><dt>ATP(아데노신삼인산)</dt><dd>세포가 쓰는 에너지 화폐예요. 근육 수축부터 피부 재생까지 세포 활동에 다 쓰여요.</dd><dt>임상시험(Clinical trial)</dt><dd>새 치료법을 사람에게 단계별로 시험해 안전성과 효과를 확인하는 과정이에요. 소수 대상 안전성 확인부터 시작해 점점 대상을 넓혀요.</dd></dl></details><p><b>생각해 볼 점:</b> 환자가 &#x27;미토콘드리아 주사&#x27;를 물어 온다면, 어느 정도 근거가 쌓여야 권할 수 있다고 설명할까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <p class="small">오늘은 공식기관·의학 전문지에 새로 실을 만한 소식이 없었어요.</p>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">Aesthet Surg J 2026 · <a href="https://doi.org/10.1093/asj/sjag261" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43165021/" target="_blank" rel="noopener">중안면 볼륨 보충용 히알루론산 필러 두 제품의 효과와 안전성 비교(팔자주름 개선 포함): 무작위·피험자·평가자 눈가림·다기관 비열등성 시험</a></h3><p class="ds">무작위 대조 비열등성 시험(피험자·평가자 눈가림, 다기관, 평행군) · 최대 48주 추적</p><p>중등도~중증 중안면 볼륨 결핍 환자에게 Saypha volume prime lidocaine(SVPrL)과 쥬비덤 볼루마 XC를 비교했어요. 24주째 반응률은 각각 87.9%, 83.9%였어요(차이 4.04%, 단측 97.5% 신뢰하한 -2.10%). 미리 정한 비열등성 기준(-10%)을 충족했어요. 팔자주름 개선과 FACE-Q 만족도는 두 군이 비슷했고, 이상반응은 대부분 가볍고 일시적이었어요.</p><p class="so">새 HA 필러가 중안면 볼륨 보충에서 볼루마보다 &#x27;못하지 않다&#x27;는 근거가 생긴 것이지, 더 낫다는 뜻은 아니에요.</p><p class="lim">한계: 초록에는 대상 수가 없어서 규모를 판단하기 어려워 &#x27;중간&#x27;으로 매겼어요. 일부 2차 지표의 수치 차이는 시점마다 엇갈렸고, 이해관계 정보는 자료에 없어요.</p></li><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71109" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047138/" target="_blank" rel="noopener">보툴리눔 톡신으로 생긴 눈꺼풀 처짐에 대한 고강도 집속 초음파(HIFU) 치료: 후향 예비 증례 시리즈</a></h3><p class="ds">후향 증례 시리즈 · 5명 · 21일 추적</p><p>미간·이마·눈가에 디스포트 130~150단위를 맞은 뒤 3~7일 만에 안검하수가 생긴 5명이 대상이에요. 증상이 생기고 3~6일 뒤 울트라셀 Q+로 HIFU를 시행했어요(3mm 도트 핸드피스, 에너지 0.7, 12샷). 비교군은 없었어요. 평균 MRD1(각막 반사점~윗눈꺼풀 거리)은 0.76mm에서 시술 직후 1.98mm, 7일째 2.30mm, 21일째 4.44mm로 늘었어요.</p><p class="so">톡신 안검하수에 약물 외 선택지로 HIFU를 시도해 볼 수 있다는 아이디어 수준의 보고예요. 효과가 입증된 치료는 아니에요.</p><p class="lim">한계: 5명뿐이고 비교군이 없어요. 그래서 시간이 지나며 저절로 회복된 것과 HIFU 효과를 구분할 수 없어요. 특정 기기 한 가지만 썼고, 이해관계 정보는 구체적이지 않아요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>보툴리눔 톡신 유발 안검하수 (Eyelid Ptosis): 톡신이 &#x27;번지는&#x27; 문제</b><figure class="flow"><div class="steps"><div class="st"><div class="em">💉</div><div class="lb">톡신 주사</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🌊</div><div class="lb">주변 확산</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔌</div><div class="lb">올림근 약화</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">👁️</div><div class="lb">눈꺼풀 처짐</div></div></div><p class="cap">물감 한 방울이 옆 칸까지 번져 원치 않는 곳에 색이 묻는 것과 비슷해요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">👁️😟</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">보톡스 맞고 눈꺼풀이 처진 논문 봤어요. 왜요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🎨💧</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">물감 한 방울이 옆 칸으로 번지는 거랑 비슷해.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔌</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">톡신이 눈꺼풀 올림근에 닿아 신호를 막아. 영구는 아니야.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 번짐을 막는 게 예방이고 대개 시간이 지나면 풀리는구나!</span></div></div></div><p>보툴리눔 톡신은 신경 끝에서 아세틸콜린(acetylcholine, 근육에 &#x27;움직여&#x27;라고 전하는 신호 물질)의 분비를 막아 근육을 쉬게 해요. 이마·미간에 놓은 톡신이 눈 위 막(안와격막)을 지나 윗눈꺼풀올림근(levator palpebrae superioris)까지 번지면 눈꺼풀이 처져요. 이런 처짐은 보통 주사 후 며칠 안에 나타나고, 대개 몇 주에 걸쳐 회복되는 일시적 합병증이에요. 눈썹 자체가 내려가는 것은 이마근(frontalis)이 약해져서 생기는 별개의 문제예요. 예방은 눈 위 뼈 테두리에서 충분히 떨어져 주사하고, 용량과 부피를 조절하고, 시술 직후 문지르지 않게 안내하는 거예요. 치료로는 뮐러근(Müller&#x27;s muscle)을 자극해 눈꺼풀을 잠시 올리는 안약이 주로 쓰여요. 오늘 논문의 HIFU처럼 다른 방법도 시도되지만 근거는 아직 적어요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/34378298/" target="_blank" rel="noopener">Botulinum toxin-induced blepharoptosis: Anatomy, etiology, prevention, and therapeutic options.</a> J Cosmet Dermatol 2021</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">미국 연준(Fed) · Federal Reserve issues FOMC statement</a></li><li><a href="https://www.hankyung.com/article/202612115188i" target="_blank" rel="noopener">한국경제 증권 · 점점 낮아지는 상장사 실적 눈높이…싸늘해진 증권가 전망</a></li><li><a href="https://www.hankyung.com/article/2026121151011" target="_blank" rel="noopener">한국경제 증권 · 이젠 돈줄 말라 못 짓는다…AI 인프라 신용위기 확산</a></li><li><a href="https://www.blockmedia.co.kr/archives/1178128" target="_blank" rel="noopener">블록미디어 · 미국 셧다운 운명의 날⋯비트코인 4만6000달러대 하락(종합)</a></li><li><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai" target="_blank" rel="noopener">OpenAI · Reconstructing molecular structures with</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218348" target="_blank" rel="noopener">AI타임스 · 미국, 중국산 AI 모델 다운로드 시 신원 확인 의무화 추진</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218349" target="_blank" rel="noopener">AI타임스 · 딥시크, IPO 목표 기업가치 330조원...내년 2월 초 상장 신청 전</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218345" target="_blank" rel="noopener">AI타임스 · 앤트로픽, 업무용 에이전트 &#x27;클로드 듀엣&#x27; 정식 출시...한국 포함 15</a></li><li><a href="https://www.economist.com/science-and-technology/2026/12/10/ai-has-weakened-the-cryptography-underpinning-the-digital-economy" target="_blank" rel="noopener">The Economist · AI has weakened the cryptography underpi</a></li><li><a href="https://www.bloomberg.com/news/articles/2026-12-11/us-stock-index-futures-drop-as-ai-selloff-extends-into-friday" target="_blank" rel="noopener">Bloomberg · US Stocks Fluctuate Amid AI Buildout Fea</a></li><li><a href="https://www.science.org/content/article/can-injections-mitochondria-combat-aging-and-disease-bold-idea-faces-skepticism" target="_blank" rel="noopener">Science · Can injections of mitochondria combat ag</a></li><li><a href="https://www.statnews.com/2026/12/11/niroda-therapeutics-non-opioid-pain-drugs-rival-vertex-journavx/" target="_blank" rel="noopener">STAT · STAT+: Niroda Therapeutics launches with</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693" target="_blank" rel="noopener">The Block · FDIC board approves final rule implement</a></li><li><a href="https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · Oil tumbles to four-month low over Iran </a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43165021/" target="_blank" rel="noopener">Aesthet Surg J · Comparison of Effectiveness and Safety o</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047138/" target="_blank" rel="noopener">J Cosmet Dermatol · High-Intensity Focused Ultrasound for Bo</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-12.html">12/12</a><a href="2026-12-11.html">12/11</a><a href="2026-12-10.html">12/10</a><a href="2026-12-09.html">12/09</a><a href="2026-12-08.html">12/08</a><a href="2026-12-07.html">12/07</a><a href="2026-12-06.html">12/06</a><a href="2026-12-05.html">12/05</a><a href="2026-12-04.html">12/04</a><a href="2026-12-03.html">12/03</a><a href="2026-12-02.html">12/02</a><a href="2026-12-01.html">12/01</a><a href="2026-11-30.html">11/30</a><a href="2026-11-29.html">11/29</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-12 00:25 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
