@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "보호예수 (Lock-up)",
     "지수 편출 (Index Deletion)",
     "MSCI 지수 (MSCI Index)",
     "PMI (구매관리자지수, Purchasing Managers' Index)",
@@ -19,11 +18,11 @@
     "리스크 오프 (Risk-off, 위험 회피 심리)",
     "신용보증 (Credit Guarantee)",
     "총예치액 (TVL, Total Value Locked)",
-    "풋옵션 (Put Option)"
+    "풋옵션 (Put Option)",
+    "AI 에이전트 (AI Agent)"
   ],
-  "last_run": "2026-12-14T06:19:05.427970+09:00",
+  "last_run": "2026-12-15T06:18:59.000304+09:00",
   "recent_skin": [
-    "광생체조절 (PBM, Photobiomodulation)의 원리: 빛으로 세포를 '깨우기'",
     "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간",
     "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기",
     "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기",
@@ -42,12 +41,10 @@
     "히알루론산 필러의 유변학 (Rheology): 단단함(G′)과 쓰임새",
     "보툴리눔 톡신 유발 안검하수 (Eyelid Ptosis): 톡신이 '번지는' 문제",
     "위축성 여드름 흉터의 분류: 아이스픽·박스카·롤링",
-    "기미 (Melasma): 레이저로 '지워도' 다시 올라오는 이유"
+    "기미 (Melasma): 레이저로 '지워도' 다시 올라오는 이유",
+    "진피 내 보툴리눔 톡신 (Intradermal Botulinum Toxin)의 원리: 피지·땀 '신호' 줄이기"
   ],
   "seen_skin": [
-    "https://pubmed.ncbi.nlm.nih.gov/43039988/",
-    "https://pubmed.ncbi.nlm.nih.gov/43033286/",
-    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnliSlVIVFdNVEZpTEVvVVFhcFlDa0h6UDhuYUNzUF9tdWtxLVVfNnNMdVNlRXZDRU1DTEM3eXZjOEFFY2pka0hENG9GVTBlSk5HaUM2SnhIREt2eXoySmJNME5nRTR1bDkzYlJTOF9qVmpuV0lhLUV6cVhOWV9LN0FDMHhhalRlOEFTelc1NzRyRklCa0l4VnlBTFZtcF9zaUtWSA?oc=5",
     "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSnh4R25fTEY4VmNESEd2a3B1aWI0dlJhcWY4c3B4clJwYi1Dd3FBRWhKblJGekpxbVlnSUVXRjBKZmFxOEctQlZycUZKTGdEc2hqaVVkd1Y5NXN6RGlNLW9vNGVXYlpUSDR3cDFuZmJXOEREMzV5S09aQU5QdUFjUHllMWtFX3Y1SW9Ka1dnQTBTRGhheDFn?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43052576/",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047010/",
     "https://pubmed.ncbi.nlm.nih.gov/43171278/",
     "https://pubmed.ncbi.nlm.nih.gov/43047125/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047066/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047066/",
+    "https://www.bosa.co.kr/news/articleView.html?idxno=3018826",
+    "https://pubmed.ncbi.nlm.nih.gov/43047198/",
+    "https://pubmed.ncbi.nlm.nih.gov/43008799/"
   ],
   "recent_skin_titles": [
-    "미용 시술 후 피부 장벽 회복, 어떻게 앞당길까: 전문가 대담",
-    "얼굴 회춘을 위한 마이크로니들링 후 사과 유래 엑소좀 도포: 전향적 반쪽 얼굴 자가 대조 연구",
-    "여드름 치료에서 비박피 레이저 치료의 위치: 비판적 서술 종설과 전문가 합의",
     "안면 광노화에 재조합 3형 인간화 콜라겐 주사와 고주파 마이크로니들링 병용: 탐색적 반쪽 얼굴 증례 시리즈",
     "아시아인 피부에서 이중 파장 피코초 Nd:YAG 레이저를 이용한 얼굴 리프팅과 피부 회춘: 전향적 예비연구",
     "갈더마 '스컬트라'(PLLA), 12년 실사용 데이터로 장기 안전성 강조",
@@ -220,6 +217,9 @@
     "여드름 흉터에 1064nm 프랙셔널 Q-스위치 레이저와 국소 이소트레티노인 병용의 효과: 반쪽 얼굴 무작위 임상시험",
     "아시아인 넓은 모공에서 플라스마 피부재생(PSR)과 1064nm 피코초 프랙셔널 레이저 비교: 전향 무작위 평가자 눈가림 대조시험",
     "얼굴 과색소침착에 영상 기반 '이중 축' 피코초 Nd:YAG 프로토콜 적용 후 시간에 따른 영상 변화",
-    "피부 회춘을 위한 폴리뉴클레오타이드(PN) 기반 진피 필러: 전향 임상 연구"
+    "피부 회춘을 위한 폴리뉴클레오타이드(PN) 기반 진피 필러: 전향 임상 연구",
+    "대웅제약 턱밑 지방 주사 '브이올렛', 팔뚝·하복부·겨드랑이로 연구 확대",
+    "지성 피부와 넓은 모공에 대한 진피 내 보툴리눔 톡신 A형 주사 후 Keratograph 5M 전향적 평가",
+    "차세대 양극성 고주파 'Quantum' 프로브로 바디 컨투어링 시 피부 타이트닝: 첫 임상 평가"
   ]
 }
