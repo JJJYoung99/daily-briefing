@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "지수 편출 (Index Deletion)",
     "MSCI 지수 (MSCI Index)",
     "PMI (구매관리자지수, Purchasing Managers' Index)",
     "PBR (주가순자산비율, Price-to-Book Ratio)",
@@ -19,11 +18,11 @@
     "신용보증 (Credit Guarantee)",
     "총예치액 (TVL, Total Value Locked)",
     "풋옵션 (Put Option)",
-    "AI 에이전트 (AI Agent)"
+    "AI 에이전트 (AI Agent)",
+    "근원 생산자물가지수 (Core PPI, Core Producer Price Index)"
   ],
-  "last_run": "2026-12-15T06:18:59.000304+09:00",
+  "last_run": "2026-12-16T00:30:49.737289+09:00",
   "recent_skin": [
-    "필러 혈관 폐색 (Vascular Occlusion)과 모세혈관 재충전 시간",
     "CO2 레이저 (탄산가스 레이저, 10,600nm)의 원리: 자르면서 지혈하기",
     "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기",
     "콜라겐 생성 자극제 (Biostimulator) PLLA의 원리: 채우지 않고 '만들게' 하기",
@@ -42,12 +41,10 @@
     "보툴리눔 톡신 유발 안검하수 (Eyelid Ptosis): 톡신이 '번지는' 문제",
     "위축성 여드름 흉터의 분류: 아이스픽·박스카·롤링",
     "기미 (Melasma): 레이저로 '지워도' 다시 올라오는 이유",
-    "진피 내 보툴리눔 톡신 (Intradermal Botulinum Toxin)의 원리: 피지·땀 '신호' 줄이기"
+    "진피 내 보툴리눔 톡신 (Intradermal Botulinum Toxin)의 원리: 피지·땀 '신호' 줄이기",
+    "레이저 보조 약물 전달 (LADD, Laser-Assisted Drug Delivery): 미세 통로로 흡수 높이기"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnliSlVIVFdNVEZpTEVvVVFhcFlDa0h6UDhuYUNzUF9tdWtxLVVfNnNMdVNlRXZDRU1DTEM3eXZjOEFFY2pka0hENG9GVTBlSk5HaUM2SnhIREt2eXoySmJNME5nRTR1bDkzYlJTOF9qVmpuV0lhLUV6cVhOWV9LN0FDMHhhalRlOEFTelc1NzRyRklCa0l4VnlBTFZtcF9zaUtWSA?oc=5",
-    "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSnh4R25fTEY4VmNESEd2a3B1aWI0dlJhcWY4c3B4clJwYi1Dd3FBRWhKblJGekpxbVlnSUVXRjBKZmFxOEctQlZycUZKTGdEc2hqaVVkd1Y5NXN6RGlNLW9vNGVXYlpUSDR3cDFuZmJXOEREMzV5S09aQU5QdUFjUHllMWtFX3Y1SW9Ka1dnQTBTRGhheDFn?oc=5",
-    "https://pubmed.ncbi.nlm.nih.gov/43052576/",
     "https://pubmed.ncbi.nlm.nih.gov/43045403/",
     "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnliSlVIVFdNVEZpTEVvVVFhcFlDa0h6UDhuYUNzUF9tdWtxLVVfNnNMdVNlRXZDRU1DTEM3eXZjOEFFY2pka0hENG9GVTBlSk5HaUM2SnhIREt2eXoySmJNME5nRTR1bDkzYlJTOF9qVmpuV0lhLUV6cVhOWV9LN0FDMHhhalRlOEFTelc1NzRyRklCa0l4VnlBTFZtcF9zaUtWSA?oc=5",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047066/",
     "https://www.bosa.co.kr/news/articleView.html?idxno=3018826",
     "https://pubmed.ncbi.nlm.nih.gov/43047198/",
-    "https://pubmed.ncbi.nlm.nih.gov/43008799/"
+    "https://pubmed.ncbi.nlm.nih.gov/43008799/",
+    "https://www.bosa.co.kr/news/articleView.html?idxno=3018910",
+    "https://pubmed.ncbi.nlm.nih.gov/43187774/",
+    "https://pubmed.ncbi.nlm.nih.gov/43033286/"
   ],
   "recent_skin_titles": [
-    "안면 광노화에 재조합 3형 인간화 콜라겐 주사와 고주파 마이크로니들링 병용: 탐색적 반쪽 얼굴 증례 시리즈",
-    "아시아인 피부에서 이중 파장 피코초 Nd:YAG 레이저를 이용한 얼굴 리프팅과 피부 회춘: 전향적 예비연구",
-    "갈더마 '스컬트라'(PLLA), 12년 실사용 데이터로 장기 안전성 강조",
     "폴리도카놀 경화요법 후 과색소침착에 대한 Q-스위치 Nd:YAG 1064nm 레이저 vs 미백 외용제: 전향적 무작위 대조시험",
     "미용피부과에서의 폴리-L-락트산(PLLA): 주사 기법, 임상 프로토콜, 피부 질 결과, 위험 관리",
     "라메디텍, 스킨부스터 특화 레이저 의료기기 '레인젯' 식약처 허가",
@@ -220,6 +217,9 @@
     "피부 회춘을 위한 폴리뉴클레오타이드(PN) 기반 진피 필러: 전향 임상 연구",
     "대웅제약 턱밑 지방 주사 '브이올렛', 팔뚝·하복부·겨드랑이로 연구 확대",
     "지성 피부와 넓은 모공에 대한 진피 내 보툴리눔 톡신 A형 주사 후 Keratograph 5M 전향적 평가",
-    "차세대 양극성 고주파 'Quantum' 프로브로 바디 컨투어링 시 피부 타이트닝: 첫 임상 평가"
+    "차세대 양극성 고주파 'Quantum' 프로브로 바디 컨투어링 시 피부 타이트닝: 첫 임상 평가",
+    "에이피알, 첫 미용 의료기기 '맥스트리'로 에너지 기반 기기(EBD) 시장 진출",
+    "중증 여드름 흉터의 다중 패스 CO2 프랙셔널 박피 중 레이저 보조 리도카인 전달이 통증 증가를 줄인다",
+    "수술 후 얼굴 흉터에 프랙셔널 1064nm Nd:YAG 레이저 보조제로 쓴 엑소좀 기반 외용제"
   ]
 }
