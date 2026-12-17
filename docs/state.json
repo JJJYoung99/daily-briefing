@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "PMI (구매관리자지수, Purchasing Managers' Index)",
     "PBR (주가순자산비율, Price-to-Book Ratio)",
     "외국인 순매도",
     "데이터센터",
@@ -19,11 +18,11 @@
     "풋옵션 (Put Option)",
     "AI 에이전트 (AI Agent)",
     "근원 생산자물가지수 (Core PPI, Core Producer Price Index)",
-    "기업공개 (IPO, Initial Public Offering)"
+    "기업공개 (IPO, Initial Public Offering)",
+    "숏 청산 (Short Liquidation)"
   ],
-  "last_run": "2026-12-17T06:18:48.887450+09:00",
+  "last_run": "2026-12-18T06:18:30.134232+09:00",
   "recent_skin": [
-    "고주파 (RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기",
     "콜라겐 생성 자극제 (Biostimulator) PLLA의 원리: 채우지 않고 '만들게' 하기",
     "HIFU(고강도 집속 초음파)",
     "피부 장벽",
@@ -42,12 +41,10 @@
     "기미 (Melasma): 레이저로 '지워도' 다시 올라오는 이유",
     "진피 내 보툴리눔 톡신 (Intradermal Botulinum Toxin)의 원리: 피지·땀 '신호' 줄이기",
     "레이저 보조 약물 전달 (LADD, Laser-Assisted Drug Delivery): 미세 통로로 흡수 높이기",
-    "히알루로니다제 (Hyaluronidase)의 원리: HA 필러만 골라 녹이기"
+    "히알루로니다제 (Hyaluronidase)의 원리: HA 필러만 골라 녹이기",
+    "교근 보툴리눔 톡신의 원리: '안 써서' 작아지는 근육 (Disuse Atrophy)"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSnh4R25fTEY4VmNESEd2a3B1aWI0dlJhcWY4c3B4clJwYi1Dd3FBRWhKblJGekpxbVlnSUVXRjBKZmFxOEctQlZycUZKTGdEc2hqaVVkd1Y5NXN6RGlNLW9vNGVXYlpUSDR3cDFuZmJXOEREMzV5S09aQU5QdUFjUHllMWtFX3Y1SW9Ka1dnQTBTRGhheDFn?oc=5",
-    "https://pubmed.ncbi.nlm.nih.gov/43045403/",
-    "https://pubmed.ncbi.nlm.nih.gov/43052576/",
     "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
     "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcnliSlVIVFdNVEZpTEVvVVFhcFlDa0h6UDhuYUNzUF9tdWtxLVVfNnNMdVNlRXZDRU1DTEM3eXZjOEFFY2pka0hENG9GVTBlSk5HaUM2SnhIREt2eXoySmJNME5nRTR1bDkzYlJTOF9qVmpuV0lhLUV6cVhOWV9LN0FDMHhhalRlOEFTelc1NzRyRklCa0l4VnlBTFZtcF9zaUtWSA?oc=5",
     "https://news.google.com/rss/articles/CBMiigFBVV95cUxOU0p0RGpXT2lMN01DWmNQRUNTajZWeWVLOGVfa3ZDVlpOUmRUckhlM3NtQ3ktSW1HU2VIeWUyV1Jmem0tSk1QRVRTZ2NfUG5Cd0labEp4QW02NGI3NzQ3amZHSktmeVdfV1lhaERxNTNDN0Z4bWRJM3lBdEYtMDEtdXpLM0ZmQ21Gb1E?oc=5",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43033286/",
     "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aY1NEOFdKbjE2aWpncVVSWW40TnMtT0pGQVZTSzhNZ1U0VzZodjZ2V19nWkxxVnNLU3RTNjRoNG9LNXFoT3JQNlFxaFRVWXFoQkh6QTc1ZEZwQnJJXzl2N0RwbzUzVjA?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43195842/",
-    "https://pubmed.ncbi.nlm.nih.gov/43180884/"
+    "https://pubmed.ncbi.nlm.nih.gov/43180884/",
+    "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045579",
+    "https://pubmed.ncbi.nlm.nih.gov/43047243/",
+    "https://pubmed.ncbi.nlm.nih.gov/43199624/"
   ],
   "recent_skin_titles": [
-    "얼굴 개선을 위한 폴리뉴클레오타이드 진피 내 주사 vs 피하 주사의 효과와 안전성: 전향적 반쪽 얼굴 연구",
-    "통증 없는 얼굴 회춘을 위한 다극 MEMS 기반 저출력 고주파 기기 평가: 전향적 임상 연구",
-    "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아 미간주름 적응증 허가",
     "중·하안면 노화에 쓴 롱펄스 1060nm·805nm 레이저 순차 치료의 임상 결과: 단일군 전향 연구",
     "성 확정 얼굴 윤곽 교정에 쓴 히알루론산 필러: 3D 입체사진 분석과 심리사회적 결과, 전향 연구",
     "'피부 리프팅' 의료기기를 분해·위장해 들여온 업자 2명 검거",
@@ -220,6 +217,9 @@
     "수술 후 얼굴 흉터에 프랙셔널 1064nm Nd:YAG 레이저 보조제로 쓴 엑소좀 기반 외용제",
     "휴젤, 가교제 양을 절반 이상 줄인 HA 필러 출시",
     "얼굴 피부 회춘을 위한 폴리뉴클레오타이드(PN)의 효과와 안전성: 체계적 문헌고찰 및 메타분석",
-    "기존 HA 필러를 히알루로니다제로 교정한 뒤 이어서 시행한 PLLA 치료: 임상·3D 영상 결과, 전향 예비 연구"
+    "기존 HA 필러를 히알루로니다제로 교정한 뒤 이어서 시행한 PLLA 치료: 임상·3D 영상 결과, 전향 예비 연구",
+    "일동제약, 히드로퀴논 2% 기미 치료 일반의약품 '멜로덤크림' 출시",
+    "중안면 회춘을 위한 PLLA 치료 후 조직 변화의 장기 다중 영상 평가: 탐색적 예비 연구",
+    "교근 노화가 미용에 미치는 영향: 서술적 종설"
   ]
 }
