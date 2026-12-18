@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 19일 (토) · 약 15분 읽기</div>
+    <h1>일본 금리 31년 만에 최고, 뉴욕은 오르고 코인은 주춤</h1>
+    <p class="lede">일본은행이 기준금리를 1.50%로 올렸어요. 그런데도 뉴욕증시는 소비심리 개선에 힘입어 사흘째 올랐고, 비트코인은 약세였어요. 같은 소식에도 시장마다 반응이 달랐던 하루예요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,150.48</div><div class="d up">▲ 2.20%</div><div class="when">12/18 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,888</div><div class="d up">▲ 1.92%</div><div class="when">12/19 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$45,498</div><div class="d dn">▼ 1.07%</div><div class="when">12/19 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>미 소비심리 개선:</b> 미시간대 12월 소비자심리지수 확정치가 56.4로 나왔어요. 11월 51.5와 이달 잠정치 55.7보다 높았고, 뉴욕 3대 지수는 사흘 연속 올랐어요.</li><li><b>주도주 교체:</b> 마이크론이 소비자용 제품 수요 둔화와 데이터센터 규제 강화 가능성을 경고하면서 장중 6.77% 떨어졌어요. 그러자 반도체 대신 사이버보안주와 경기소비재주가 상승을 이끌었어요.</li><li><b>일본 금리 인상:</b> 일본은행이 기준금리를 31년 만의 최고 수준인 1.50%로 올렸어요. 이날 코인시장은 약세였고, 비트코인은 4만6천 달러 부근에서 막혔다는 보도가 나왔어요.</li><li><b>코스피 상승:</b> 오늘 오른 이유는 아직 뚜렷하게 보도되지 않았어요. &#x27;삼성전자·SK하이닉스가 내년 1분기에 반등할 것&#x27;이라는 의견도 있어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 소비자심리지수 (Consumer Sentiment Index)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">📋</div><div class="lb">가계 설문</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧮</div><div class="lb">점수 계산</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📈</div><div class="lb">56.4로 개선</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🛍️</div><div class="lb">소비 기대</div></div></div><p class="cap">식당 손님들에게 &#x27;요즘 외식할 맛 나세요?&#x27; 하고 물어 점수를 매기는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">소비심리가 좋아져서 증시가 올랐대요. 그게 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🍽️</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">손님들한테 &#x27;요즘 외식할 맛 나요?&#x27; 묻는 거랑 비슷해.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">📊</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">다만 실제 지출이 아니라 &#x27;마음&#x27;을 잰 설문 점수야.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 사람들이 돈 쓸 마음을 미리 재는 거네요!</span></div></div></div>
+    <p>소비자에게 살림살이와 경기를 어떻게 느끼는지 물어보고, 그 답을 숫자로 바꾼 지표예요. 사람들이 지갑을 열 마음이 있는지 미리 보여 주는 &#x27;분위기 온도계&#x27; 역할을 해요. 오늘 미시간대 지수가 56.4로 예상보다 높게 나온 것도 뉴욕증시 상승 배경 중 하나로 꼽혔어요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">The Block · 토큰화·크립토</div><h3><a href="https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092" target="_blank" rel="noopener">일본, 엔화 스테이블코인 세금 신고 부담 줄이자는 제안</a></h3><p>일본 여당이 신탁형 스테이블코인(trust-type stablecoin)의 세금 신고 요건을 완화하자고 제안했어요. 지금은 신고 요건 때문에 엔화 스테이블코인을 외부 지갑끼리 자유롭게 옮기기 어려웠어요. 이게 풀리면 엔화 코인이 블록체인 위에서 더 자유롭게 돌 수 있는 길이 열려요. <span class="so">이웃 나라 일본이 &#x27;디지털 엔화&#x27; 유통 규칙을 어떻게 바꾸는지는 한국 원화 스테이블코인 제도 논의의 참고가 될 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>스테이블코인(stablecoin)</dt><dd>가격이 엔화·달러 같은 법정화폐에 1:1로 묶이도록 설계된 코인이에요. 병원 포인트처럼 &#x27;1포인트=1원&#x27;이 고정된 디지털 돈이라고 생각하면 쉬워요.</dd><dt>신탁형(trust-type)</dt><dd>코인을 뒷받침하는 돈을 신탁은행 같은 곳에 따로 맡겨 두는 방식이에요. 발행사가 그 돈을 마음대로 못 쓰게 칸막이를 친 구조예요.</dd><dt>온체인(onchain)</dt><dd>블록체인 장부 위에서 직접 기록되고 거래된다는 뜻이에요.</dd></dl></details></li><li><div class="src">TIME · 바이오·신약</div><h3><a href="https://time.com/article/2026/12/18/new-weight-loss-drug-targets-more-than-glp-1/" target="_blank" rel="noopener">GLP-1 하나가 아니라 호르몬 두 개를 겨냥한 새 비만약</a></h3><p>새로 승인된 비만약 &#x27;글렘웨이(Glemway)&#x27;는 체중과 관련된 호르몬 두 가지에 동시에 작용해요. 위고비 같은 GLP-1 단독 약에서 한 걸음 나아간 &#x27;다중 표적&#x27; 경쟁이 본격화되는 흐름이에요. 같은 날 노보 노디스크의 차세대 먹는 비만약도 미국 승인을 받아, 비만 시장의 주도권 다툼이 더 치열해지고 있어요. <span class="so">비만약 환자가 늘면 체중 감량 후 피부 처짐·볼륨 상담 같은 피부미용 수요도 함께 바뀔 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>GLP-1</dt><dd>식사 후 장에서 나오는 호르몬으로, 포만감을 주고 혈당을 조절해요. 위고비·마운자로 계열 약이 이 호르몬을 흉내 내요.</dd><dt>다중 표적(multi-target)</dt><dd>한 약이 여러 수용체를 동시에 건드리는 방식이에요. 처방 하나로 두 가지 작용을 노리는 복합제와 비슷한 발상이에요.</dd></dl></details></li><li><div class="src">STAT · 연금·제도</div><h3><a href="https://www.statnews.com/2026/12/18/fda-proposes-rule-to-speed-up-clinical-trials/" target="_blank" rel="noopener">FDA, 임상시험 속도 높이는 규칙 제안…시범 기업 9곳 지정</a></h3><p>미국 식품의약국(FDA)이 임상시험을 더 빠르게 진행할 수 있게 하는 규칙안을 내놨어요. 이와 연결된 시범사업에 참여할 기업 9곳도 발표했어요. 임상 기간이 줄면 신약 개발 비용과 출시 시점이 달라져 제약·바이오 기업 가치에도 영향을 줘요. <span class="so">임상 규칙이 바뀌면 새 치료제가 진료실에 들어오는 속도와 바이오 투자 분위기가 함께 바뀌어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>규칙안(proposed rule)</dt><dd>정부가 새 규정을 확정하기 전에 공개해 의견을 듣는 초안이에요. 확정 전까지 내용이 바뀔 수 있어요.</dd><dt>시범사업(pilot program)</dt><dd>전면 시행 전에 일부 참여자로 먼저 해 보는 테스트예요. 새 진료 프로토콜을 한 병동에서 먼저 돌려 보는 것과 비슷해요.</dd></dl></details></li><li><div class="src">Financial Times · AI 인프라·금융</div><h3><a href="https://www.ft.com/content/c089cba1-d02f-4198-b13a-80534995808b?syn-25a6b1a6=1" target="_blank" rel="noopener">미국 개인투자자 자산, 3분의 1 넘게 AI 주식에 몰려</a></h3><p>미국 개인투자자가 가진 주식 중 AI 관련 비중이 3분의 1을 넘었어요. 한 분야에 쏠림이 크다 보니, AI 업종이 둔화하면 소비자 지갑과 미국 경제 전체가 흔들릴 수 있다는 걱정이 커지고 있어요. 주가가 오르면 소비가 늘고, 떨어지면 소비가 줄어드는 &#x27;부의 효과&#x27;가 AI에 묶여 버린 셈이에요. <span class="so">내 계좌도 미국 기술주 ETF 위주라면 같은 쏠림 위험을 안고 있는지 한번 점검해 볼 만해요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>집중도(concentration)</dt><dd>자산이 몇몇 종목이나 한 업종에 몰려 있는 정도예요. 환자가 한 시술에만 몰린 병원이 유행이 바뀌면 타격이 큰 것과 같아요.</dd><dt>개인투자자(retail investor)</dt><dd>기관이 아닌 일반 개인이 자기 돈으로 투자하는 사람을 말해요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">OpenAI · 공식 발표</div><h3><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener">오픈AI, 영상을 보면서 동시에 대화하는 &#x27;GPT-Live-1.2&#x27; 공개</a></h3><p>GPT-Live-1.2는 내 말을 들으면서 카메라 영상이나 공유한 화면을 실시간으로 보고 바로 답해요. ChatGPT와 오픈AI API에서 쓸 수 있어요. <span class="so">AI가 글로 묻고 답하는 수준을 넘어, 옆에서 보면서 도와주는 비서에 가까워지고 있다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218629" target="_blank" rel="noopener">구글 &#x27;제미나이 헬륨&#x27; 출시…경쟁 모델과 비슷한 성능, 비용은 3분의 1</a></h3><p>구글이 앤트로픽 &#x27;클로드 오퍼스 5.5&#x27;와 종합 지능 평가에서 동점을 받은 중급 모델을 내놨어요. 작업 비용은 3분의 1 수준이고, 여러 AI 에이전트를 동시에 돌리는 데 맞춰져 있어요. <span class="so">AI 경쟁이 &#x27;누가 더 똑똑한가&#x27;에서 &#x27;누가 더 싸게 많이 돌리나&#x27;로 옮겨 가고 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218620" target="_blank" rel="noopener">엔비디아, GPU를 파는 대신 빌려주고 임대료를 나누는 방식 추진</a></h3><p>블룸버그에 따르면 엔비디아는 해외 클라우드 업체에 AI 서버 소유권을 넘기지 않고, GPU 한 개당 시간당 임대료에서 5달러를 먼저 가져가는 조건을 제시했어요. 대상은 차세대 칩 &#x27;베라 루빈 200&#x27;이에요. <span class="so">한 번 팔고 끝나는 장사에서 계속 돈이 들어오는 구조로 바꾸려는 시도라, 엔비디아의 수익 구조가 달라질 수 있어요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218615" target="_blank" rel="noopener">대출·채용에 AI를 쓰면 알려야…정부, AI기본법 개선안 공개</a></h3><p>과기정통부가 공청회를 열고 AI기본법 제도개선 방안을 내놨어요. 은행 대출 심사나 기업 채용에 AI를 쓰면 그 사실을 당사자에게 알리도록 하는 내용이 담겼어요. <span class="so">AI가 내 삶에 중요한 결정을 내릴 때 최소한 &#x27;알 권리&#x27;를 보장하려는 규칙이라, 의료를 포함한 여러 분야에 기준이 될 수 있어요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">Foreign Affairs</div><h3><a href="https://www.foreignaffairs.com/case-technocommunitarianism" target="_blank" rel="noopener">AI와 데이터센터에 화난 유권자들, 해법은 &#x27;기술 공동체주의&#x27;?</a></h3><p class="so">AI가 이제 기술 뉴스가 아니라 선거를 가르는 정치 이슈가 됐다는 신호라서 지금 읽어 볼 만해요.</p><p><b>무슨 글:</b> AI가 공동체를 다시 세우고 정치를 새로 상상하는 데 쓰일 수 있다는 주장을 다룬 글이에요. 요약에 따르면 2026년 미국에서 데이터센터 관련 주민투표 47건 중 46건이 제한 쪽으로 결론 났고, 유권자 과반이 AI·데이터센터를 투표의 주요 요인으로 꼽았어요.</p><p><b>배경:</b> 공동체주의(communitarianism)는 개인의 권리만큼 지역사회와 공동의 가치를 중시하는 정치철학이에요. 데이터센터는 AI를 돌리는 거대한 컴퓨터 창고로, 전기와 냉각용 물을 많이 써요. 그래서 혜택은 멀리 있는 기업과 사용자가 누리고, 소음·전기요금·물 부족 같은 부담은 근처 주민이 진다는 불만이 생기기 쉬워요. 이런 &#x27;우리 동네엔 안 돼&#x27; 정서는 발전소·쓰레기 처리장 때도 반복된 오래된 갈등 구조예요.</p><p class="easy">쉽게 말하면, AI는 전 세계가 쓰지만 그 기계는 어느 동네엔가 지어져야 하고, 그 동네 사람들이 반발하기 시작했다는 이야기예요. 글쓴이는 AI를 막기보다 AI로 공동체를 오히려 튼튼하게 만들 방법을 고민해 보자고 제안하는 것으로 보여요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>공동체주의(communitarianism)</dt><dd>개인의 자유만큼 가족·지역 같은 공동체의 유대와 책임을 중요하게 보는 생각이에요.</dd><dt>데이터센터(data center)</dt><dd>수많은 서버를 모아 놓은 건물이에요. AI가 생각하는 &#x27;뇌&#x27;가 실제로 들어 있는 곳이라 전기와 냉각이 많이 필요해요.</dd><dt>주민투표(ballot measure)</dt><dd>특정 정책을 주민이 직접 찬반 투표로 정하는 제도예요.</dd><dt>출구조사(exit poll)</dt><dd>투표를 마치고 나온 사람에게 누구를, 왜 찍었는지 묻는 조사예요.</dd></dl></details><p><b>생각해 볼 점:</b> AI의 이익과 부담을 동네와 사회가 공정하게 나누려면, 어떤 규칙이나 보상이 필요할까요?</p></li><li><div class="src">The Atlantic</div><h3><a href="https://www.theatlantic.com/ideas/2026/12/encryption-ai-cryptography-cybersecurity/689788/" target="_blank" rel="noopener">암호화 없이 우리는 살 수 있을까</a></h3><p class="so">이더리움·비트텐서가 양자 대비 서명으로 서두르고, 이코노미스트도 암호 경쟁을 다룰 만큼 &#x27;암호가 깨질 수 있다&#x27;는 걱정이 커진 시점이에요.</p><p><b>무슨 글:</b> 우리 삶이 서로 통신하는 컴퓨터에 크게 기대고 있는 상황에서, 암호화 없이도 살 수 있는지를 묻는 글이에요.</p><p><b>배경:</b> 인터넷 뱅킹, 카드 결제, 전자의무기록 전송, 코인 지갑까지 대부분 공개키 암호(public-key cryptography)로 보호돼요. 이 방식은 &#x27;보통 컴퓨터로는 엄청나게 오래 걸리는 수학 문제&#x27;에 안전성을 기대요. 그런데 충분히 강력한 양자컴퓨터가 나오면 이런 문제 일부를 빨리 풀 수 있다는 이론이 알려져 있어요. 그래서 양자컴퓨터로도 깨기 어려운 &#x27;양자내성암호(post-quantum cryptography)&#x27;로 갈아타려는 움직임이 각 분야에서 진행 중이에요.</p><p class="easy">쉽게 말하면, 지금 인터넷의 자물쇠는 &#x27;열쇠 없이 따려면 수천 년 걸린다&#x27;는 전제로 만들어졌어요. 새로운 종류의 컴퓨터가 그 시간을 확 줄일 수 있다면 모든 자물쇠를 바꿔 달아야 하고, 코인도 결국 이 자물쇠 위에 서 있어요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>암호화(encryption)</dt><dd>정보를 정해진 열쇠가 있는 사람만 읽을 수 있게 뒤섞는 기술이에요. 환자 기록을 잠긴 서랍에 넣는 것과 비슷해요.</dd><dt>공개키 암호(public-key cryptography)</dt><dd>누구나 쓸 수 있는 &#x27;잠그는 열쇠&#x27;와 본인만 가진 &#x27;여는 열쇠&#x27;를 따로 두는 방식이에요. 코인 지갑 주소와 비밀키가 이 원리예요.</dd><dt>양자내성암호(post-quantum cryptography)</dt><dd>양자컴퓨터로도 쉽게 풀 수 없도록 새로 설계한 암호예요. 내성균에 대비해 새 항생제를 미리 준비하는 것과 비슷해요.</dd></dl></details><p><b>생각해 볼 점:</b> 내 병원 차트와 코인 지갑을 지키는 암호가 바뀌어야 한다면, 그 전환 비용과 위험은 누가 책임져야 할까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">데일리메디 · 학회·전문가 의견</div><h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9ibTFmV3JrWWRtOGZlMVlmTlRKZnlFNklSdndYcUJERVoxMEcyYVpEcEpSYW8wdUljLUlDRWRDRWhBMF8wNWpwY3plT1I5b1Y3eVl3bjd6Y21UWlJUTkYxMTJkRHAtSGJkOUM0UGN3Q0hfNV9B?oc=5" target="_blank" rel="noopener">ECM 스킨부스터, 안전성·윤리성 논란 불거져</a></h3><p>세포외기질(ECM, Extracellular Matrix) 성분 스킨부스터를 두고 안전성과 윤리성 논란이 제기됐다는 전문지 보도예요. 기사 요약에는 제목 외에 구체적인 근거나 대상 수가 없어요. <span class="so">인기 시술일수록 원료 출처와 안전성 자료를 환자 설명 전에 한 번 더 확인할 필요가 있다는 점을 일깨워 줘요.</span></p></li><li><div class="src">메디칼타임즈 · 학회·전문가 의견</div><h3><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE40RzlOOWFpSmwzREhSb0x6V3A1UUc2Um1fdk5pNUtNUjZBTlF6UHRaSDZ0bWNQN09lYUhsUlllclpaQnNLTFo1NHpFVlc1eEUybndaWEY1SjRiLWZZVTRUbkxNMUQ3TE5EQW1jeA?oc=5" target="_blank" rel="noopener">스킨부스터 인기에 화장품도 &#x27;약처럼&#x27; 광고…가이드라인은 없어</a></h3><p>스킨부스터가 인기를 끌면서 화장품까지 시술 효과가 있는 것처럼 광고하는데, 이를 가를 가이드라인이 없다는 전문지 보도예요. 기사 요약에는 제목 외 세부 내용이 없어요. <span class="so">환자가 &#x27;바르는 스킨부스터&#x27;와 주사 시술을 헷갈릴 수 있어서, 상담할 때 차이를 분명히 설명하는 게 중요해요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">Clin Cosmet Investig Dermatol 2026 · <a href="https://doi.org/10.2147/CCID.S617235" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43169492/" target="_blank" rel="noopener">실시간 영상화 기능이 있는 미세집속초음파(MFU-V)의 사용에 관한 전문가 합의: 치료 전 과정의 안전성을 높이기 위한 영상 활용 권고</a></h3><p class="ds">국제 전문가 합의 · 임상의 18명 · 1회 구조화 토론·투표</p><p>피부과·성형외과·영상의학과 전문가 18명이 8개 합의문을 만장일치(18/18)로 채택했어요. 핵심은 실시간 초음파 영상으로 환자별 해부 구조를 파악하고, 치료 계획을 세우고, 안전하게 에너지를 전달하고, 치료 후 경과를 보는 것이에요. 최신 기기(MFU-V 2.0) 초기 사용 경험에서는 사용 편의성과 환자 편안함, 시술 자신감이 나아졌다는 의견이 나왔어요.</p><p class="so">초음파 리프팅에서 &#x27;보면서 쏘는&#x27; 영상 확인이 안전의 핵심 요소로 권고된다는 뜻이고, 영상 판독 교육도 함께 필요하다는 의미예요.</p><p class="lim">한계: 비교군이나 정량적 결과가 없는 전문가 의견이고, 특정 최신 기기의 초기 사용 경험에 기반해요. 자료의 이해관계 문구가 잘려 있어 업체 관련 여부를 확인하기 어려워요.</p></li><li><div class="jr">Aesthetic Plast Surg 2026 · <a href="https://doi.org/10.1007/s00266-026-06477-9" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43149724/" target="_blank" rel="noopener">리포인트(Re-Point) 시스템: 퓨라쥬브(폴리카프로락톤 필러)로 중안면을 회춘시키는 해부학 기반 구조화 접근법</a></h3><p class="ds">후향 단일군 코호트 · 15명 · 6개월 추적(3D 부피 분석 10명) + 실험실 물성 평가</p><p>팔자주름 중증도(NLFSS)는 기저 2.75±0.44에서 주입 후 0.99±0.26으로 낮아졌어요. 시술자·독립 평가자의 GAIS는 75회 평가 중 71회(94.7%)에서 3점 이상이었고, 6개월째 팔자주름 부위 주름 부피는 평균 0.17±0.07mL 줄었어요. 희석 비율 1:0.2에서는 탄성계수(G′)가 162.4~957.6Pa로, 1:1 희석(4.5~69.1Pa)보다 훨씬 단단했고 중대한 이상반응은 없었어요.</p><p class="so">폴리카프로락톤(PCL) 필러는 희석 비율에 따라 단단함이 크게 달라져서, 부위별로 희석과 주입 지점을 정해 두는 것이 재현성을 높이는 방법일 수 있어요.</p><p class="lim">한계: 비교군 없는 후향 연구이고 대상이 15명뿐이며, 특정 제품에 한정된 프로토콜이에요. 저자들은 이해관계가 없다고 밝혔고, 더 큰 대조 연구로 검증이 필요하다고 스스로 적었어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>필러 혈관 폐색 (Vascular Occlusion): 주사 한 번이 &#x27;혈관을 막을&#x27; 때</b><figure class="flow"><div class="steps"><div class="st"><div class="em">💉</div><div class="lb">필러 주입</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🩸</div><div class="lb">동맥 막힘</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">⚪</div><div class="lb">피부 창백</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🚨</div><div class="lb">괴사 위험</div></div></div><p class="cap">수도관에 이물질이 끼면 그 아래 집들에 물이 끊기는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📄🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">필러 논문마다 &#x27;안전성&#x27;을 강조하던데 왜요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🚰</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">수도관이 막히면 아랫집에 물이 끊기잖아. 그거야.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🩺</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">필러가 동맥을 막으면 피부가 하얘지고 괴사까지 가.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 혈관 지도를 아는 게 제일 큰 안전장치네요!</span></div></div></div><p>필러가 동맥 안으로 들어가거나 바깥에서 혈관을 세게 누르면 피가 흐르지 못해요. 그러면 피부가 하얗게 질리고, 그물 모양 반점이나 통증이 생기다가 심하면 괴사로 이어지고, 드물게 실명까지 올 수 있어요. 그래서 혈관 주행을 아는 해부학 지식이 가장 중요하고, 캐뉼라를 쓰면 위험이 줄지만 없어지지는 않아요. 히알루론산(HA) 필러는 히알루로니다제로 녹일 수 있지만 PCL·PLLA 같은 비HA 필러는 녹일 수 없어서, 오늘 논문들처럼 주입 기법을 표준화하고 영상으로 확인하려는 노력이 이어지고 있어요. 주입 전 흡인(aspiration) 확인이 얼마나 믿을 만한지는 연구마다 결과가 엇갈려요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/39719485/" target="_blank" rel="noopener">A Systematic Review on the Effectiveness and Safety of Combining Biostimulators with Botulinum Toxin, Dermal Fillers, and Energy-Based Devices.</a> Aesthetic Plast Surg 2025</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.hankyung.com/article/2026121894931" target="_blank" rel="noopener">한국경제 증권 · &quot;삼전닉스 내년 1분기 반등할 것&quot; [한경 프리미엄9 TODAY]</a></li><li><a href="https://www.blockmedia.co.kr/archives/1181382" target="_blank" rel="noopener">블록미디어 · [뉴욕증시 마감] 미 소비심리 개선 속 3대 지수 사흘째 상승…보안주 강</a></li><li><a href="https://www.blockmedia.co.kr/archives/1181377" target="_blank" rel="noopener">블록미디어 · [뉴욕 코인시황/마감] 일 금리 1.5% 인상에 출렁인 코인시장…BTC,</a></li><li><a href="https://www.blockmedia.co.kr/archives/1181359" target="_blank" rel="noopener">블록미디어 · 마이크론 장중 6.77%↓⋯월가 목표가 하향</a></li><li><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener">OpenAI · Introducing GPT-Live-1.2 with full-duple</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218629" target="_blank" rel="noopener">AI타임스 · 구글, &#x27;제미나이 헬륨&#x27; 출시...오퍼스 5.5와 동급 성능에 비용은 3</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218620" target="_blank" rel="noopener">AI타임스 · 엔비디아, GPU 판매 대신 임대료 배분 추진...시간당 5달러 우선 확</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218615" target="_blank" rel="noopener">AI타임스 · 대출·채용에 AI 쓰면 알려야…&#x27;AI기본법&#x27; 제도 개선안 공개</a></li><li><a href="https://www.ft.com/content/c089cba1-d02f-4198-b13a-80534995808b?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · US retail investors’ exposure to AI stoc</a></li><li><a href="https://time.com/article/2026/12/18/new-weight-loss-drug-targets-more-than-glp-1/" target="_blank" rel="noopener">TIME · A New Weight-Loss Drug Targets More Than</a></li><li><a href="https://www.foreignaffairs.com/case-technocommunitarianism" target="_blank" rel="noopener">Foreign Affairs · The Case for Technocommunitarianism</a></li><li><a href="https://www.statnews.com/2026/12/18/fda-proposes-rule-to-speed-up-clinical-trials/" target="_blank" rel="noopener">STAT · STAT+: FDA proposes rule to speed up cli</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092" target="_blank" rel="noopener">The Block · Japan’s ruling parties propose easing ta</a></li><li><a href="https://www.theatlantic.com/ideas/2026/12/encryption-ai-cryptography-cybersecurity/689788/" target="_blank" rel="noopener">The Atlantic · Can We Live Without Encryption?</a></li><li><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9ibTFmV3JrWWRtOGZlMVlmTlRKZnlFNklSdndYcUJERVoxMEcyYVpEcEpSYW8wdUljLUlDRWRDRWhBMF8wNWpwY3plT1I5b1Y3eVl3bjd6Y21UWlJUTkYxMTJkRHAtSGJkOUM0UGN3Q0hfNV9B?oc=5" target="_blank" rel="noopener">데일리메디 · ECM 스킨부스터, 불거진 안전성·윤리성 논란</a></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE40RzlOOWFpSmwzREhSb0x6V3A1UUc2Um1fdk5pNUtNUjZBTlF6UHRaSDZ0bWNQN09lYUhsUlllclpaQnNLTFo1NHpFVlc1eEUybndaWEY1SjRiLWZZVTRUbkxNMUQ3TE5EQW1jeA?oc=5" target="_blank" rel="noopener">메디칼타임즈 · 스킨부스터 인기에 화장품도 약처럼 광고…가이드라인은 부재</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43149724/" target="_blank" rel="noopener">Aesthetic Plast Surg · The Re-Point System: A Structured and An</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43169492/" target="_blank" rel="noopener">Clin Cosmet Investig Dermatol · Expert Consensus on the Use of Microfocu</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-19.html">12/19</a><a href="2026-12-18.html">12/18</a><a href="2026-12-17.html">12/17</a><a href="2026-12-16.html">12/16</a><a href="2026-12-15.html">12/15</a><a href="2026-12-14.html">12/14</a><a href="2026-12-13.html">12/13</a><a href="2026-12-12.html">12/12</a><a href="2026-12-11.html">12/11</a><a href="2026-12-10.html">12/10</a><a href="2026-12-09.html">12/09</a><a href="2026-12-08.html">12/08</a><a href="2026-12-07.html">12/07</a><a href="2026-12-06.html">12/06</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-19 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
