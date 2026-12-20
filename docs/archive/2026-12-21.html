@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2026년 12월 21일 (월) · 약 15분 읽기</div>
+    <h1>나스닥 2% 가까이 반등, 비트코인은 &#x27;극도의 공포&#x27;</h1>
+    <p class="lede">같은 위험자산인데 주식과 코인의 분위기가 엇갈렸어요. 코인은 사려는 힘이 약해 4만6천달러대에 머물고 있고, 투자심리 지표는 바닥 수준이에요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,150.48</div><div class="d dn">▼ 0.06%</div><div class="when">12/18 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,888</div><div class="d up">▲ 1.92%</div><div class="when">12/19 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$46,653</div><div class="d dn">▼ 1.21%</div><div class="when">12/21 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>코인 매수 실종:</b> 블록미디어에 따르면 비트코인이 주말 한때 4만7000달러를 넘었지만 현물 매수세가 둔화됐어요. 바이낸스로 들어온 매수를 다른 거래소 매도가 대부분 상쇄했고, 선물시장도 매도 우위라 공포지수가 &#x27;5&#x27;까지 내려갔어요.</li><li><b>4만6300달러:</b> 이 가격대를 지켜내느냐가 반등의 분수령이라는 분석도 있어요. 다만 이건 시장 해석이지 정해진 법칙은 아니에요.</li><li><b>나스닥 반등:</b> 나스닥이 1.9% 올랐지만, 오늘 모은 자료에는 아직 뚜렷한 이유가 보도되지 않았어요.</li><li><b>코스피 보합:</b> 0.06% 내리며 거의 제자리였어요. 뚜렷한 이유는 보도되지 않았어요. 배경으로는 삼성전자·SK하이닉스의 올해 반도체 설비투자가 120조원대로 전망된다는 소식과, 소매판매가 28개월 만에 가장 크게 줄었다는 소식이 함께 나왔어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 지지선 (Support Level)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">📉</div><div class="lb">가격 하락</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧱</div><div class="lb">지지선 도달</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🛒</div><div class="lb">매수 몰림</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">↩️</div><div class="lb">반등·이탈</div></div></div><p class="cap">공이 바닥에 닿아 튀어 오르는 것과 비슷하지만, 이 바닥은 언제든 꺼질 수 있어요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">4만6300달러가 분수령이래요. 무슨 뜻이에요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🛒🏷️</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">마트 세일가 같아. 그 값이면 사겠다는 사람이 많지.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">📊🧱</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">그래서 자주 멈췄던 가격대야. 다만 깨질 수도 있어.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😀</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 사람들 심리가 만든 바닥 후보구나!</span></div></div></div>
+    <p>지지선은 가격이 떨어지다가 자주 멈추거나 반등했던 가격대예요. 그 값이면 사겠다는 사람이 많이 몰렸던 자리라서 &#x27;바닥 후보&#x27;로 여겨지지만, 뚫리면 더 내려갈 수도 있어요. 오늘 비트코인 기사에서 &#x27;4만6300달러 지지가 분수령&#x27;이라고 한 게 바로 이 개념이에요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">Financial Times · AI 인프라·금융</div><h3><a href="https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1" target="_blank" rel="noopener">오픈AI에 돈 빌려주는 쪽이 깐깐해졌어요</a></h3><p>FT에 따르면 챗GPT를 만든 오픈AI가 대출 기관들에게서 더 엄격한 조건을 요구받고 있어요. 손실과 지출이 계속 불어나면서 회사의 앞날을 의심하는 시선이 커졌기 때문이에요. AI는 데이터센터와 칩에 막대한 돈이 들어서 빚에 기대는 비중이 큰데, 빌려주는 쪽이 조건을 올리면 그만큼 자금 조달 비용이 비싸져요. <span class="so">AI 관련 주식이나 ETF를 갖고 있다면, &#x27;AI 붐을 떠받치는 돈줄&#x27;이 조여지는지 보는 게 중요한 신호가 될 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>대출 조건(lending terms)</dt><dd>돈을 빌릴 때 붙는 이자율, 담보, 상환 약속 같은 조건이에요. 위험해 보이는 환자일수록 수술 전 검사와 동의서가 늘어나듯, 위험해 보이는 회사일수록 조건이 까다로워져요.</dd></dl></details></li><li><div class="src">The Block · 토큰화·크립토</div><h3><a href="https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236" target="_blank" rel="noopener">비트코인 개발자들, 양자컴퓨터 대비책 두고 갈라졌어요</a></h3><p>새 비트코인 지갑을 암호 기술 발전과 양자컴퓨터로부터 지키기 위한 두 가지 제안(Hashstone, Waystone)을 두고 개발자들이 맞서고 있어요. 한쪽 공동 저자는 상대 방식이 &#x27;시스템 위험&#x27;을 낳을 수 있다고 경고했어요. 비트코인은 중앙 관리자가 없어서 이런 업그레이드도 합의로만 바뀌기 때문에 논쟁이 길어지기 쉬워요. <span class="so">코인을 갖고 있다면, &#x27;보안 업그레이드 합의&#x27;가 장기적인 신뢰에 영향을 줄 수 있다는 점을 알아 두면 좋아요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>양자컴퓨터(quantum computer)</dt><dd>기존 컴퓨터와 전혀 다른 원리로 계산하는 컴퓨터예요. 충분히 발전하면 지금 쓰는 암호를 풀 수 있다는 우려가 있어서, 미리 자물쇠를 바꾸자는 얘기가 나와요.</dd><dt>시스템 위험(systemic risk)</dt><dd>한 부분의 문제가 전체로 번질 수 있는 위험이에요. 병원 전산 하나가 멈추면 진료 전체가 마비되는 것과 비슷해요.</dd></dl></details></li><li><div class="src">TIME · 바이오·신약</div><h3><a href="https://time.com/article/2026/12/18/new-weight-loss-drug-targets-more-than-glp-1/" target="_blank" rel="noopener">GLP-1 하나가 아니라 두 호르몬을 겨냥한 새 비만약</a></h3><p>새로 승인된 비만 치료제 &#x27;글렘웨이(Glemway)&#x27;는 체중과 관련된 서로 다른 호르몬 두 가지에 작용한다고 TIME이 전했어요. 위고비 같은 GLP-1 약이 연 시장에서, 이제 여러 표적을 함께 노리는 약으로 경쟁이 넓어지는 흐름이에요. <span class="so">비만·체형 관리 상담이 많은 피부미용 진료에서 환자 질문이 늘어날 수 있고, 제약사 경쟁 구도를 이해하는 데도 도움이 돼요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>GLP-1</dt><dd>식사 후 장에서 나오는 호르몬으로, 인슐린 분비를 돕고 포만감을 주며 위 배출을 늦춰요. 이걸 흉내 낸 약이 요즘 비만약의 중심이에요.</dd></dl></details></li><li><div class="src">Financial Times · 연금·제도</div><h3><a href="https://www.ft.com/content/7be3e3f9-4015-4adf-b2e2-fb513081e4b8?syn-25a6b1a6=1" target="_blank" rel="noopener">AI가 일자리를 대신하면 세금은 누가 내나요</a></h3><p>유럽 전문가들이 AI로 일자리가 자동화되면 근로소득에서 걷던 세금이 줄 수 있다고 경고했어요. 정부들이 그 빈자리를 무엇으로 메울지 &#x27;급히&#x27; 계획을 세워야 한다는 거예요. 복지와 연금은 상당 부분 일하는 사람의 소득에서 나오기 때문에, 세금 구조 자체를 다시 짜야 할 수도 있다는 얘기예요. <span class="so">소득세·사회보험료 중심의 지금 제도가 바뀌면, 고소득 전문직인 의사의 세금과 연금 계산도 장기적으로 영향을 받을 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>세수(tax revenue)</dt><dd>정부가 세금으로 거둬들이는 돈이에요. 병원으로 치면 진료 수입처럼, 나라 살림의 기본 수입원이에요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">OpenAI · 공식 발표</div><h3><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener">오픈AI, 보면서 동시에 대화하는 &#x27;GPT-Live-1.2&#x27; 공개</a></h3><p>ChatGPT와 API에 &#x27;전이중(full-duplex, 듣기와 말하기를 동시에 하는 방식)&#x27; 영상 기능이 들어왔어요. 사용자가 보여 주는 화면을 보면서 듣고, 실시간으로 대답해요. <span class="so">AI 비서가 글로 묻고 답하는 단계를 넘어 &#x27;보면서 대화하는&#x27; 단계로 가고 있다는 신호예요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218663" target="_blank" rel="noopener">오픈AI, 연구·안전 조직 합친 지 5개월 만에 다시 분리</a></h3><p>WSJ 보도에 따르면 오픈AI가 AI 안전팀을 마크 첸 최고연구책임자 직속으로 되돌렸어요. AI 에이전트의 통제 이탈과 기술 유출 의혹으로 내부 갈등이 있었다고 해요. <span class="so">선두 AI 회사가 &#x27;빠른 개발&#x27;과 &#x27;안전 검증&#x27; 사이에서 아직 균형점을 찾고 있다는 걸 보여 줘요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218651" target="_blank" rel="noopener">메타, AI 비서 &#x27;뮤즈&#x27;와 나눈 대화를 광고에 활용</a></h3><p>뮤즈 대화에서 파악한 관심사와 쇼핑 성향을 페이스북·인스타그램 광고에 쓰기로 했어요. 신규 연결 이용자에겐 기본으로 켜지고, 기능을 켜기 전 대화도 분석 대상에 들어가요. <span class="so">AI 비서에게 털어놓은 이야기가 광고 데이터가 될 수 있어 개인정보 논쟁이 커질 수 있어요.</span></p></li><li><div class="src">Google AI · 공식 발표</div><h3><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">구글, 의료 영상·기록을 폰에서 검색하는 &#x27;임베딩젬마&#x27; 공개</a></h3><p>텍스트·이미지·단일세포 데이터를 함께 검색하고 분류하는 생물의학 특화 오픈 모델이에요. 환자 정보를 외부 서버로 보내지 않고 비슷한 사례나 지침을 찾을 수 있다는 게 특징이에요. <span class="so">의료 현장에서 개인정보 걱정 없이 AI를 쓰는 방향으로 도구가 나오고 있다는 점에서 의미가 있어요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">The Atlantic</div><h3><a href="https://www.theatlantic.com/ideas/2026/12/us-national-debt-deficit/689871/" target="_blank" rel="noopener">America’s Debt Game Can Go On Only So Long (The Atlantic)</a></h3><p class="so">미국 10년물 국채 금리가 높은 수준에서 움직이는 지금, 나랏빚이 얼마나 오래 버틸 수 있는지는 전 세계 투자자의 공통 관심사예요.</p><p><b>무슨 글:</b> 미국 나랏빚이 경제 규모 대비 역대 최고였던 때는 2차대전 직후인 1946년이었다는 점에서 출발해, 지금의 빚 늘리기가 언제까지 이어질 수 있는지를 다룬 글이에요.</p><p><b>배경:</b> 나랏빚의 부담은 보통 빚 총액보다 경제 규모(GDP) 대비 비율로 봐요. 2차대전 직후 미국은 전쟁 비용으로 빚이 크게 늘었지만, 이후 빠른 성장과 물가 상승 덕분에 비율이 점차 낮아졌어요. 정부는 국채를 팔아 돈을 빌리고, 금리가 오르면 이자 부담도 함께 커져요. 미국 국채는 세계 금융의 기준 자산이라 그 신뢰가 흔들리면 다른 나라 금리와 주식·코인 시장까지 영향을 받아요.</p><p class="easy">쉽게 말하면, 전쟁 때 진 빚은 &#x27;한 번의 큰 수술비&#x27;라 회복하면서 갚을 수 있었지만, 평상시에 계속 빚을 늘리는 건 &#x27;만성질환 약값&#x27;처럼 끝이 없어요. 게다가 이자율이 오르면 같은 빚이라도 매년 내야 할 이자가 커져서 부담이 빠르게 불어나요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>GDP 대비 국가부채 비율(debt-to-GDP ratio)</dt><dd>나랏빚을 한 해 경제 규모로 나눈 값이에요. 연봉 대비 대출 비율처럼, 갚을 능력에 비해 빚이 얼마나 큰지 보여 줘요.</dd><dt>국채(Treasury bond)</dt><dd>정부가 돈을 빌리면서 발행하는 차용증이에요. 정해진 날 이자와 원금을 돌려주겠다는 약속이에요.</dd><dt>재정적자(deficit)</dt><dd>한 해 동안 정부가 쓴 돈이 걷은 돈보다 많은 상태예요. 적자가 쌓이면 그게 나랏빚이 돼요.</dd><dt>채권자(creditor)</dt><dd>돈을 빌려준 쪽이에요. 미국 정부의 채권자는 국내외 투자자, 연금, 다른 나라 중앙은행 등이에요.</dd></dl></details><p><b>생각해 볼 점:</b> 전후처럼 성장과 물가로 빚 부담을 줄이는 방법이 지금도 가능할지, 아니면 다른 길이 필요할지 생각해 보세요.</p></li><li><div class="src">Foreign Affairs</div><h3><a href="https://www.foreignaffairs.com/case-technocommunitarianism" target="_blank" rel="noopener">The Case for Technocommunitarianism (Foreign Affairs)</a></h3><p class="so">데이터센터가 선거 쟁점이 될 만큼 AI 인프라가 지역 주민의 삶에 직접 닿기 시작했어요.</p><p><b>무슨 글:</b> AI가 공동체를 다시 세우고 정치를 새롭게 상상하는 데 쓰일 수 있다는 주장을 다룬 글이에요. 요약에 따르면 미국에서 데이터센터 관련 주민투표 47건 중 46건이 제한하는 쪽으로 결론 났고, 과반 유권자가 AI와 데이터센터를 투표의 주요 요인으로 꼽았다고 해요.</p><p><b>배경:</b> 공동체주의(communitarianism)는 개인의 자유만큼 가족·지역·공동체의 유대와 책임을 중시하는 정치철학이에요. AI 데이터센터는 많은 전기와 물, 넓은 땅이 필요해서 들어서는 지역에 전기요금, 환경, 소음 같은 부담을 줄 수 있어요. 그래서 기술의 이익은 멀리 있는 기업과 주주가, 비용은 동네 주민이 진다는 불만이 생기기 쉬워요. 이런 갈등이 지역 정치와 선거로 이어지는 구조예요.</p><p class="easy">쉽게 말하면, AI는 &#x27;전국 단위 서비스&#x27;지만 그걸 돌리는 공장(데이터센터)은 &#x27;어느 동네&#x27;에 지어져요. 동네 사람들은 혜택보다 불편을 먼저 느끼니 반대가 커지고, 이 글은 거꾸로 AI를 공동체를 살리는 쪽으로 쓸 방법을 고민해요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>공동체주의(communitarianism)</dt><dd>개인보다 공동체의 관계와 책임을 더 중시하는 생각이에요. 의사 개인 실력만큼 병원 팀워크와 지역 의료망을 중요하게 보는 시각과 비슷해요.</dd><dt>데이터센터(data center)</dt><dd>수많은 서버 컴퓨터를 모아 24시간 돌리는 큰 건물이에요. 전기와 냉각수를 엄청나게 써요.</dd><dt>주민투표(ballot measure)</dt><dd>특정 정책을 주민이 직접 찬반으로 결정하는 투표예요. 미국에선 선거 때 함께 붙는 경우가 많아요.</dd><dt>출구조사(exit poll)</dt><dd>투표를 마치고 나온 사람에게 누구를, 왜 찍었는지 묻는 조사예요.</dd></dl></details><p><b>생각해 볼 점:</b> AI의 이익과 비용을 지역 공동체와 어떻게 나눠야 주민들이 받아들일 수 있을까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">메디칼타임즈 · 업체 발표</div><h3><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5Rb1VuWHY3bjBKNzI2T0JKNjNUOExNdlNyNXhYQm9hRUY1VVFWb3ZaZ1IwclZtdkwyMjQxc1puRmpyV0NHXzdZV3NlaXpMN2xsenhSYkI0QWQ1SG92NUJIVEdWbnM4eEJ1dkhPbQ?oc=5" target="_blank" rel="noopener">사이노슈어 루트로닉, 고주파 기기 &#x27;세르프&#x27;용 정교한 핸드피스 팁 출시</a></h3><p>고주파(RF, Radiofrequency) 리프팅 기기 세르프에 쓰는 새 핸드피스 팁을 내놨다는 소식이에요. 기사 요약에는 팁의 구체적 사양이나 임상 자료가 없어요. 업체 발표이며 독립적으로 검증된 자료는 아니에요. <span class="so">기존 장비에 팁만 바꿔 시술 부위를 넓히려는 흐름이라, 도입 전엔 임상 근거를 따로 확인해야 해요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">Skin Health Dis 2026 · <a href="https://doi.org/10.1093/skinhd/vzag112" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43094815/" target="_blank" rel="noopener">여드름 유발 색소침착의 실용적 치료: 체계적 문헌고찰</a></h3><p class="ds">체계적 문헌고찰 · 50편(51개 연구) · 69개 치료법 · 1868명</p><p>국소 레티노이드와 아젤라산처럼 항염·색소 조절 효과가 있는 치료가 포함된 연구 대부분에서 부분 호전과 관련이 있었어요. 2-머캅토니코티노일 글리신, 티아미돌, 시스테아민, 트라넥삼산, 하이드로퀴논 성분 제품도 여러 연구에서 부분 반응을 보였어요. 연구 간 차이가 커서 메타분석 없이 서술적으로 종합했어요.</p><p class="so">여드름 뒤 색소침착에는 레이저부터 찾기보다 레티노이드·아젤라산 같은 외용 치료를 기본으로 고려할 근거가 있다는 뜻이에요.</p><p class="lim">한계: 무작위시험뿐 아니라 비무작위 연구와 증례군까지 포함했고 영어 논문만 봤어요. 완전 관해보다 &#x27;부분 반응&#x27;이 주된 결과이고, 이해관계 내용은 자료에 구체적으로 나와 있지 않아요.</p></li><li><div class="jr">Aesthetic Plast Surg 2026 · <a href="https://doi.org/10.1007/s00266-026-06347-4" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43039988/" target="_blank" rel="noopener">켈로이드 고위험 정형외과 수술 환자에서 예방적 병변 내 보툴리눔 톡신 A vs 트리암시놀론, 이후 병용 치료: 후향 비교 연구</a></h3><p class="ds">후향 비교 연구 · 74명(톡신 39명, 트리암시놀론 35명)</p><p>켈로이드 발생률은 톡신군 82.1%, 트리암시놀론군 85.7%로 비슷했어요(p=0.670). 톡신군은 켈로이드가 생기기까지 더 오래 걸렸고(8.03 vs 4.87개월, p&lt;0.001) 가로 지름이 더 작았어요(p&lt;0.001). 켈로이드가 생겨 병용 치료를 받은 뒤엔 트리암시놀론 예방군의 두께 개선이 더 컸어요(87.87% vs 79.50%, p=0.006).</p><p class="so">톡신 예방이 켈로이드를 막지는 못했지만 늦추고 작게 할 가능성이 있어, 병용 전략을 연구해 볼 만하다는 정도의 의미예요.</p><p class="lim">한계: 무작위가 아니라 집도의의 평소 방식대로 약을 나눈 후향 연구라 비교가 치우쳤을 수 있어요. 정형외과 수술 환자 대상이라 미용 시술에 그대로 옮기긴 어렵고, 피부 위축이 가장 흔한 합병증(46.7%)이었어요. 저자들은 이해관계가 없다고 밝혔어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>켈로이드 (Keloid) vs 비후성 반흔 (Hypertrophic Scar): &#x27;선을 넘는&#x27; 흉터</b><figure class="flow"><div class="steps"><div class="st"><div class="em">🩹</div><div class="lb">상처 생김</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🧶</div><div class="lb">콜라겐 과잉</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📏</div><div class="lb">선 안=비후성</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🚧</div><div class="lb">선 밖=켈로이드</div></div></div><p class="cap">공사장 펜스 안에만 흙이 쌓이면 비후성, 펜스를 넘어 옆 땅까지 덮으면 켈로이드예요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📄🤔</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">켈로이드 예방에 톡신 쓴 논문 봤어요. 켈로이드가 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🏗️🧱</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">공사가 끝났는데 시멘트를 계속 붓는 거야.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔬🧶</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">콜라겐이 넘쳐 상처 밖까지 자라. 비후성은 경계 안이고.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡😀</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 선 넘는 흉터가 켈로이드구나!</span></div></div></div><p>두 흉터 모두 상처가 아무는 과정에서 콜라겐이 지나치게 쌓여 생겨요. 비후성 반흔은 원래 상처 경계 안에 머물고 시간이 지나며 줄어들기도 하지만, 켈로이드는 경계를 넘어 자라고 저절로 줄어드는 경우가 드물며 잘라내도 재발이 잦아요. 그래서 피어싱·레이저·여드름 시술 전에 켈로이드 병력을 묻는 게 중요하고, 흔히 병변 내 스테로이드(트리암시놀론) 주사를 써요. 오늘 논문처럼 보툴리눔 톡신을 쓰는 시도도 있지만 아직 근거는 제한적이에요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/34813576/" target="_blank" rel="noopener">The Most Current Algorithms for the Treatment and Prevention of Hypertrophic Scars and Keloids: A 2020 Update of the Algorithms Published 10 Years Ago.</a> Plast Reconstr Surg 2022</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.yna.co.kr/view/AKR20261220035300003" target="_blank" rel="noopener">연합뉴스 경제 · 올해 삼전닉스 반도체 설비투자 120조대 전망…중장기 속도전</a></li><li><a href="https://www.yna.co.kr/view/AKR20261218177400002" target="_blank" rel="noopener">연합뉴스 경제 · 옷·가전 안 산다…소매판매 28개월 만에 최대폭 감소</a></li><li><a href="https://www.blockmedia.co.kr/archives/1181615" target="_blank" rel="noopener">블록미디어 · [뉴욕 코인시황] 비트코인 4만7000달러 못 지켰다…매수세 실종에 공포</a></li><li><a href="https://www.blockmedia.co.kr/archives/1181598" target="_blank" rel="noopener">블록미디어 · 비트코인, 연내 5만달러 돌파 가능성은…”4만6300달러 지지가 분수령”</a></li><li><a href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener">OpenAI · Introducing GPT-Live-1.2 with full-duple</a></li><li><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">Google AI · Introducing EmbeddingGemma for Biomedici</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218663" target="_blank" rel="noopener">AI타임스 · 오픈AI, 연구·안전 조직 통합 5개월 만에 철회...기술 기밀·안전 검</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218651" target="_blank" rel="noopener">AI타임스 · 메타, AI 비서 &#x27;뮤즈&#x27;와 나눈 과거 대화까지 광고에 활용</a></li><li><a href="https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · OpenAI faces harsher demands from lender</a></li><li><a href="https://www.ft.com/content/7be3e3f9-4015-4adf-b2e2-fb513081e4b8?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · Europe warned of threat to tax revenues </a></li><li><a href="https://time.com/article/2026/12/18/new-weight-loss-drug-targets-more-than-glp-1/" target="_blank" rel="noopener">TIME · A New Weight-Loss Drug Targets More Than</a></li><li><a href="https://www.foreignaffairs.com/case-technocommunitarianism" target="_blank" rel="noopener">Foreign Affairs · The Case for Technocommunitarianism</a></li><li><a href="https://www.theatlantic.com/ideas/2026/12/us-national-debt-deficit/689871/" target="_blank" rel="noopener">The Atlantic · America’s Debt Game Can Go On Only So Lo</a></li><li><a href="https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236" target="_blank" rel="noopener">The Block · Bitcoin developers clash over Hashstone </a></li><li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5Rb1VuWHY3bjBKNzI2T0JKNjNUOExNdlNyNXhYQm9hRUY1VVFWb3ZaZ1IwclZtdkwyMjQxc1puRmpyV0NHXzdZV3NlaXpMN2xsenhSYkI0QWQ1SG92NUJIVEdWbnM4eEJ1dkhPbQ?oc=5" target="_blank" rel="noopener">메디칼타임즈 · 사이노슈어 루트로닉, 세르프 정교한 고주파용 핸드피스 팁 출시</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43094815/" target="_blank" rel="noopener">Skin Health Dis · Practical management of acne-induced pig</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43039988/" target="_blank" rel="noopener">Aesthetic Plast Surg · Prophylactic Intralesional Botulinum Tox</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2026-12-21.html">12/21</a><a href="2026-12-20.html">12/20</a><a href="2026-12-19.html">12/19</a><a href="2026-12-18.html">12/18</a><a href="2026-12-17.html">12/17</a><a href="2026-12-16.html">12/16</a><a href="2026-12-15.html">12/15</a><a href="2026-12-14.html">12/14</a><a href="2026-12-13.html">12/13</a><a href="2026-12-12.html">12/12</a><a href="2026-12-11.html">12/11</a><a href="2026-12-10.html">12/10</a><a href="2026-12-09.html">12/09</a><a href="2026-12-08.html">12/08</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2026-12-21 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
