@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "통화 긴축 (Monetary Tightening)",
     "양자내성암호 (PQC, Post-Quantum Cryptography)",
     "연환산 매출 (Annualized Revenue Run-rate)",
     "타원곡선 암호 (ECC, Elliptic Curve Cryptography)",
@@ -19,11 +18,11 @@
     "소비자심리지수 (Consumer Sentiment Index)",
     "산타랠리 (Santa Claus Rally)",
     "지지선 (Support Level)",
-    "PCE 물가지수 (Personal Consumption Expenditures Price Index)"
+    "PCE 물가지수 (Personal Consumption Expenditures Price Index)",
+    "신용등급 강등 (Credit Rating Downgrade)"
   ],
-  "last_run": "2026-12-22T06:18:38.840062+09:00",
+  "last_run": "2026-12-23T06:20:09.531826+09:00",
   "recent_skin": [
-    "선택적 광열분해 (Selective Photothermolysis): 표적만 골라 데우기",
     "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기",
     "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기",
     "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기",
@@ -42,12 +41,10 @@
     "필러 혈관 폐색 (Vascular Occlusion): 주사 한 번이 '혈관을 막을' 때",
     "콜라겐 자극제 PLLA(Poly-L-lactic Acid)의 원리: 채우지 않고 '만들게' 하기",
     "켈로이드 (Keloid) vs 비후성 반흔 (Hypertrophic Scar): '선을 넘는' 흉터",
-    "콜라겐 자극제 뒤의 혹: 결절 (Nodule) vs 육아종 (Granuloma)"
+    "콜라겐 자극제 뒤의 혹: 결절 (Nodule) vs 육아종 (Granuloma)",
+    "미세집속초음파 (MFU, Micro-Focused Ultrasound)의 원리: 깊이를 골라 '열응고점' 만들기"
   ],
   "seen_skin": [
-    "https://pubmed.ncbi.nlm.nih.gov/43045406/",
-    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
-    "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wc21DeXBkclZGYmV0VE9ET1YyclFNX0xUYTkzTWo5MGFxaG9EOW9DVlo0VUdIVWx1cGNNNHFfNFQ4SHFubkY3NmVGOVhYTEVrdmtSajJyRVRQZko1Ql9GNGlfbl9YRlNzQ3NQVw?oc=5",
     "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTR3YjZvTFNSdGlnMThqUkhYRVNOQ2FmZVRWZ3ZueWVkdUZqUlNETmxjSzhONlM3NjAwRXBZSkE0d2pVa2hVVkYyTGJkWGVTektqbTEwNTRTTGViZmV3ajRvTkZGZVo0ODhMOUx0c1E3bHVGU0NwMVpjMFJaVkdHMVZUU0E2MUxra0d1NUZVRU5kTWxHcUJTdTRvT1E2VDItMncyS2xjR0RYZHFMRkxiSQ?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43045406/",
     "https://pubmed.ncbi.nlm.nih.gov/43052576/",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43039988/",
     "https://www.healio.com/news/dermatology/20261215/their-choice-dont-shy-away-from-discussing-birth-control-for-adolescent-acne",
     "https://pubmed.ncbi.nlm.nih.gov/43052206/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047150/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047150/",
+    "https://www.bosa.co.kr/news/articleView.html?idxno=3019500",
+    "https://pubmed.ncbi.nlm.nih.gov/43225453/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047325/"
   ],
   "recent_skin_titles": [
-    "차세대 양극성 고주파 'Quantum' 프로브로 바디 컨투어링 시 피부 타이트닝: 첫 임상 평가",
-    "에이피알, 첫 미용 의료기기 '맥스트리'로 에너지 기반 기기(EBD) 시장 진출",
-    "중증 여드름 흉터의 다중 패스 CO2 프랙셔널 박피 중 레이저 보조 리도카인 전달이 통증 증가를 줄인다",
     "수술 후 얼굴 흉터에 프랙셔널 1064nm Nd:YAG 레이저 보조제로 쓴 엑소좀 기반 외용제",
     "휴젤, 가교제 양을 절반 이상 줄인 HA 필러 출시",
     "얼굴 피부 회춘을 위한 폴리뉴클레오타이드(PN)의 효과와 안전성: 체계적 문헌고찰 및 메타분석",
@@ -220,6 +217,9 @@
     "켈로이드 고위험 정형외과 수술 환자에서 예방적 병변 내 보툴리눔 톡신 A vs 트리암시놀론, 이후 병용 치료: 후향 비교 연구",
     "청소년 여드름, 복합 경구피임약도 치료 선택지로 설명하라는 권고",
     "체리혈관종의 1064nm 롱펄스 레이저 치료: Antera 3D를 이용한 다시점·다차원 정량 평가",
-    "다양한 환자군에서 AART 방법론을 적용한 PLLA(스컬트라) 임상 경험과 합병증 위험 최소화에 관한 전문가 합의: 말레이시아의 관점"
+    "다양한 환자군에서 AART 방법론을 적용한 PLLA(스컬트라) 임상 경험과 합병증 위험 최소화에 관한 전문가 합의: 말레이시아의 관점",
+    "레이저옵텍 589nm 혈관 레이저 '바스큐라589', 미국 FDA 510(k) 허가",
+    "여드름 흉터 치료에서 마이크로니들링+PRP vs 프랙셔널 CO2 레이저+PRP: 무작위 대조시험",
+    "중·하안면 회춘을 위한 미세집속초음파(MFU) 1회 시술의 효과와 안전성: 임상·고주파 초음파·VISIA를 함께 쓴 후향 연구"
   ]
 }
