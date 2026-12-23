@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "양자내성암호 (PQC, Post-Quantum Cryptography)",
     "연환산 매출 (Annualized Revenue Run-rate)",
     "타원곡선 암호 (ECC, Elliptic Curve Cryptography)",
     "공포·탐욕 지수 (Fear & Greed Index)",
@@ -19,11 +18,11 @@
     "산타랠리 (Santa Claus Rally)",
     "지지선 (Support Level)",
     "PCE 물가지수 (Personal Consumption Expenditures Price Index)",
-    "신용등급 강등 (Credit Rating Downgrade)"
+    "신용등급 강등 (Credit Rating Downgrade)",
+    "맞춤형 AI 칩 (ASIC, Application-Specific Integrated Circuit)"
   ],
-  "last_run": "2026-12-23T06:20:09.531826+09:00",
+  "last_run": "2026-12-24T06:18:56.947273+09:00",
   "recent_skin": [
-    "혈관 레이저의 파장 선택: 532nm vs 1064nm, 헤모글로빈을 겨냥하기",
     "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기",
     "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기",
     "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'",
@@ -42,12 +41,10 @@
     "콜라겐 자극제 PLLA(Poly-L-lactic Acid)의 원리: 채우지 않고 '만들게' 하기",
     "켈로이드 (Keloid) vs 비후성 반흔 (Hypertrophic Scar): '선을 넘는' 흉터",
     "콜라겐 자극제 뒤의 혹: 결절 (Nodule) vs 육아종 (Granuloma)",
-    "미세집속초음파 (MFU, Micro-Focused Ultrasound)의 원리: 깊이를 골라 '열응고점' 만들기"
+    "미세집속초음파 (MFU, Micro-Focused Ultrasound)의 원리: 깊이를 골라 '열응고점' 만들기",
+    "보툴리눔 톡신의 작용 원리: 신경 말단의 '배달 단백질'을 자르기"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTR3YjZvTFNSdGlnMThqUkhYRVNOQ2FmZVRWZ3ZueWVkdUZqUlNETmxjSzhONlM3NjAwRXBZSkE0d2pVa2hVVkYyTGJkWGVTektqbTEwNTRTTGViZmV3ajRvTkZGZVo0ODhMOUx0c1E3bHVGU0NwMVpjMFJaVkdHMVZUU0E2MUxra0d1NUZVRU5kTWxHcUJTdTRvT1E2VDItMncyS2xjR0RYZHFMRkxiSQ?oc=5",
-    "https://pubmed.ncbi.nlm.nih.gov/43045406/",
-    "https://pubmed.ncbi.nlm.nih.gov/43052576/",
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wc21DeXBkclZGYmV0VE9ET1YyclFNX0xUYTkzTWo5MGFxaG9EOW9DVlo0VUdIVWx1cGNNNHFfNFQ4SHFubkY3NmVGOVhYTEVrdmtSajJyRVRQZko1Ql9GNGlfbl9YRlNzQ3NQVw?oc=5",
     "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
     "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTR3YjZvTFNSdGlnMThqUkhYRVNOQ2FmZVRWZ3ZueWVkdUZqUlNETmxjSzhONlM3NjAwRXBZSkE0d2pVa2hVVkYyTGJkWGVTektqbTEwNTRTTGViZmV3ajRvTkZGZVo0ODhMOUx0c1E3bHVGU0NwMVpjMFJaVkdHMVZUU0E2MUxra0d1NUZVRU5kTWxHcUJTdTRvT1E2VDItMncyS2xjR0RYZHFMRkxiSQ?oc=5",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047150/",
     "https://www.bosa.co.kr/news/articleView.html?idxno=3019500",
     "https://pubmed.ncbi.nlm.nih.gov/43225453/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047325/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047325/",
+    "https://www.dermatologytimes.com/view/abbvie-resubmits-fda-application-for-trenibotulinumtoxine",
+    "https://pubmed.ncbi.nlm.nih.gov/43047257/",
+    "https://pubmed.ncbi.nlm.nih.gov/43230968/"
   ],
   "recent_skin_titles": [
-    "수술 후 얼굴 흉터에 프랙셔널 1064nm Nd:YAG 레이저 보조제로 쓴 엑소좀 기반 외용제",
-    "휴젤, 가교제 양을 절반 이상 줄인 HA 필러 출시",
-    "얼굴 피부 회춘을 위한 폴리뉴클레오타이드(PN)의 효과와 안전성: 체계적 문헌고찰 및 메타분석",
     "기존 HA 필러를 히알루로니다제로 교정한 뒤 이어서 시행한 PLLA 치료: 임상·3D 영상 결과, 전향 예비 연구",
     "일동제약, 히드로퀴논 2% 기미 치료 일반의약품 '멜로덤크림' 출시",
     "중안면 회춘을 위한 PLLA 치료 후 조직 변화의 장기 다중 영상 평가: 탐색적 예비 연구",
@@ -220,6 +217,9 @@
     "다양한 환자군에서 AART 방법론을 적용한 PLLA(스컬트라) 임상 경험과 합병증 위험 최소화에 관한 전문가 합의: 말레이시아의 관점",
     "레이저옵텍 589nm 혈관 레이저 '바스큐라589', 미국 FDA 510(k) 허가",
     "여드름 흉터 치료에서 마이크로니들링+PRP vs 프랙셔널 CO2 레이저+PRP: 무작위 대조시험",
-    "중·하안면 회춘을 위한 미세집속초음파(MFU) 1회 시술의 효과와 안전성: 임상·고주파 초음파·VISIA를 함께 쓴 후향 연구"
+    "중·하안면 회춘을 위한 미세집속초음파(MFU) 1회 시술의 효과와 안전성: 임상·고주파 초음파·VISIA를 함께 쓴 후향 연구",
+    "애브비, 미간주름용 E형 톡신 '트레니보툴리눔톡신E' FDA 허가 재신청",
+    "60세 이상 한국 성인에서 흡수성 PDO 실과 가는 비흡수성 PP 실을 함께 쓴 실리프팅의 장기 결과",
+    "HIFES와 동기화 고주파(RF)를 이용한 눈가·아래 눈꺼풀의 비침습 치료"
   ]
 }
