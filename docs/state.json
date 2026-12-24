@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "연환산 매출 (Annualized Revenue Run-rate)",
     "타원곡선 암호 (ECC, Elliptic Curve Cryptography)",
     "공포·탐욕 지수 (Fear & Greed Index)",
     "김치 프리미엄 (Kimchi Premium)",
@@ -19,11 +18,11 @@
     "지지선 (Support Level)",
     "PCE 물가지수 (Personal Consumption Expenditures Price Index)",
     "신용등급 강등 (Credit Rating Downgrade)",
-    "맞춤형 AI 칩 (ASIC, Application-Specific Integrated Circuit)"
+    "맞춤형 AI 칩 (ASIC, Application-Specific Integrated Circuit)",
+    "수출통제 (Export Control)"
   ],
-  "last_run": "2026-12-24T06:18:56.947273+09:00",
+  "last_run": "2026-12-25T06:18:45.370545+09:00",
   "recent_skin": [
-    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부를 '점점이' 데우기",
     "마이크로니들링 (Microneedling, 경피 콜라겐 유도술)의 원리: 작은 상처로 재생 깨우기",
     "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'",
     "Q-스위치 레이저 (Q-switched Laser)의 원리: 나노초 펄스로 색소 깨기",
@@ -42,12 +41,10 @@
     "켈로이드 (Keloid) vs 비후성 반흔 (Hypertrophic Scar): '선을 넘는' 흉터",
     "콜라겐 자극제 뒤의 혹: 결절 (Nodule) vs 육아종 (Granuloma)",
     "미세집속초음파 (MFU, Micro-Focused Ultrasound)의 원리: 깊이를 골라 '열응고점' 만들기",
-    "보툴리눔 톡신의 작용 원리: 신경 말단의 '배달 단백질'을 자르기"
+    "보툴리눔 톡신의 작용 원리: 신경 말단의 '배달 단백질'을 자르기",
+    "보툴리눔 톡신 '단위(U)'는 제품마다 다르다: 단위 비호환성 (Unit Non-interchangeability)"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wc21DeXBkclZGYmV0VE9ET1YyclFNX0xUYTkzTWo5MGFxaG9EOW9DVlo0VUdIVWx1cGNNNHFfNFQ4SHFubkY3NmVGOVhYTEVrdmtSajJyRVRQZko1Ql9GNGlfbl9YRlNzQ3NQVw?oc=5",
-    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
-    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTR3YjZvTFNSdGlnMThqUkhYRVNOQ2FmZVRWZ3ZueWVkdUZqUlNETmxjSzhONlM3NjAwRXBZSkE0d2pVa2hVVkYyTGJkWGVTektqbTEwNTRTTGViZmV3ajRvTkZGZVo0ODhMOUx0c1E3bHVGU0NwMVpjMFJaVkdHMVZUU0E2MUxra0d1NUZVRU5kTWxHcUJTdTRvT1E2VDItMncyS2xjR0RYZHFMRkxiSQ?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43066956/",
     "https://pubmed.ncbi.nlm.nih.gov/43052576/",
     "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
@@ -194,12 +191,12 @@
     "https://pubmed.ncbi.nlm.nih.gov/43047325/",
     "https://www.dermatologytimes.com/view/abbvie-resubmits-fda-application-for-trenibotulinumtoxine",
     "https://pubmed.ncbi.nlm.nih.gov/43047257/",
-    "https://pubmed.ncbi.nlm.nih.gov/43230968/"
+    "https://pubmed.ncbi.nlm.nih.gov/43230968/",
+    "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045836",
+    "https://pubmed.ncbi.nlm.nih.gov/43239419/",
+    "https://pubmed.ncbi.nlm.nih.gov/43176355/"
   ],
   "recent_skin_titles": [
-    "기존 HA 필러를 히알루로니다제로 교정한 뒤 이어서 시행한 PLLA 치료: 임상·3D 영상 결과, 전향 예비 연구",
-    "일동제약, 히드로퀴논 2% 기미 치료 일반의약품 '멜로덤크림' 출시",
-    "중안면 회춘을 위한 PLLA 치료 후 조직 변화의 장기 다중 영상 평가: 탐색적 예비 연구",
     "교근 노화가 미용에 미치는 영향: 서술적 종설",
     "ECM 스킨부스터, 안전성·윤리성 논란 불거져",
     "스킨부스터 인기에 화장품도 '약처럼' 광고…가이드라인은 없어",
@@ -220,6 +217,9 @@
     "중·하안면 회춘을 위한 미세집속초음파(MFU) 1회 시술의 효과와 안전성: 임상·고주파 초음파·VISIA를 함께 쓴 후향 연구",
     "애브비, 미간주름용 E형 톡신 '트레니보툴리눔톡신E' FDA 허가 재신청",
     "60세 이상 한국 성인에서 흡수성 PDO 실과 가는 비흡수성 PP 실을 함께 쓴 실리프팅의 장기 결과",
-    "HIFES와 동기화 고주파(RF)를 이용한 눈가·아래 눈꺼풀의 비침습 치료"
+    "HIFES와 동기화 고주파(RF)를 이용한 눈가·아래 눈꺼풀의 비침습 치료",
+    "'나보타' 진피 내 주입, 태국 임상서 안면 리프팅·피부 질 개선 가능성 보고",
+    "눈가 주름에서 합의 권장 용량의 오나보툴리눔톡신A vs 아보보툴리눔톡신A: 탐색적 2차 비교",
+    "폴리디옥시리보뉴클레오티드(PDRN)와 피부 광노화: 기전, 임상 근거, 치료적 활용"
   ]
 }
