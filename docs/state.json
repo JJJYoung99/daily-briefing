@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "공포·탐욕 지수 (Fear & Greed Index)",
     "김치 프리미엄 (Kimchi Premium)",
     "점도표 (Dot Plot)",
     "기준금리 (Policy Rate)",
@@ -19,11 +18,11 @@
     "신용등급 강등 (Credit Rating Downgrade)",
     "맞춤형 AI 칩 (ASIC, Application-Specific Integrated Circuit)",
     "수출통제 (Export Control)",
-    "옵션 만기 (Options Expiration)"
+    "옵션 만기 (Options Expiration)",
+    "주식예탁증서 (ADR, American Depositary Receipt)"
   ],
-  "last_run": "2026-12-26T06:19:16.019924+09:00",
+  "last_run": "2026-12-27T06:18:54.947448+09:00",
   "recent_skin": [
-    "염증 후 과색소침착 (PIH, Post-inflammatory Hyperpigmentation): 상처 뒤 남는 '갈색 자국'",
     "Q-스위치 레이저 (Q-switched Laser)의 원리: 나노초 펄스로 색소 깨기",
     "피부의 층 구조와 주사 깊이: 진피 내(Intradermal) vs 피하(Subdermal)",
     "레이저 파장과 침투 깊이: 파장이 '얼마나 깊이'를 정한다",
@@ -42,11 +41,10 @@
     "미세집속초음파 (MFU, Micro-Focused Ultrasound)의 원리: 깊이를 골라 '열응고점' 만들기",
     "보툴리눔 톡신의 작용 원리: 신경 말단의 '배달 단백질'을 자르기",
     "보툴리눔 톡신 '단위(U)'는 제품마다 다르다: 단위 비호환성 (Unit Non-interchangeability)",
-    "보툴리눔 톡신 중화항체 (Neutralizing Antibody): 효과가 '안 듣게' 되는 이유"
+    "보툴리눔 톡신 중화항체 (Neutralizing Antibody): 효과가 '안 듣게' 되는 이유",
+    "고주파(RF, Radiofrequency)의 원리: 피부의 '저항'으로 열 만들기"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wc21DeXBkclZGYmV0VE9ET1YyclFNX0xUYTkzTWo5MGFxaG9EOW9DVlo0VUdIVWx1cGNNNHFfNFQ4SHFubkY3NmVGOVhYTEVrdmtSajJyRVRQZko1Ql9GNGlfbl9YRlNzQ3NQVw?oc=5",
-    "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTR3YjZvTFNSdGlnMThqUkhYRVNOQ2FmZVRWZ3ZueWVkdUZqUlNETmxjSzhONlM3NjAwRXBZSkE0d2pVa2hVVkYyTGJkWGVTektqbTEwNTRTTGViZmV3ajRvTkZGZVo0ODhMOUx0c1E3bHVGU0NwMVpjMFJaVkdHMVZUU0E2MUxra0d1NUZVRU5kTWxHcUJTdTRvT1E2VDItMncyS2xjR0RYZHFMRkxiSQ?oc=5",
     "https://pubmed.ncbi.nlm.nih.gov/43066956/",
     "https://pubmed.ncbi.nlm.nih.gov/43052576/",
     "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wc21DeXBkclZGYmV0VE9ET1YyclFNX0xUYTkzTWo5MGFxaG9EOW9DVlo0VUdIVWx1cGNNNHFfNFQ4SHFubkY3NmVGOVhYTEVrdmtSajJyRVRQZko1Ql9GNGlfbl9YRlNzQ3NQVw?oc=5",
@@ -194,11 +192,11 @@
     "https://pubmed.ncbi.nlm.nih.gov/43176355/",
     "https://www.hitnews.co.kr/news/articleView.html?idxno=82007",
     "https://pubmed.ncbi.nlm.nih.gov/43047073/",
-    "https://pubmed.ncbi.nlm.nih.gov/43095392/"
+    "https://pubmed.ncbi.nlm.nih.gov/43095392/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047101/",
+    "https://pubmed.ncbi.nlm.nih.gov/43047171/"
   ],
   "recent_skin_titles": [
-    "실시간 영상화 기능이 있는 미세집속초음파(MFU-V)의 사용에 관한 전문가 합의: 치료 전 과정의 안전성을 높이기 위한 영상 활용 권고",
-    "리포인트(Re-Point) 시스템: 퓨라쥬브(폴리카프로락톤 필러)로 중안면을 회춘시키는 해부학 기반 구조화 접근법",
     "'먹는 콜라겐이 주름을 줄일까?' SNS 속설 근거 점검",
     "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아 허가",
     "얼굴 바깥 윤곽 지점에 PLLA를 주사해 중·하안면을 개선하는 방법: 전향 단일군 연구",
@@ -220,6 +218,8 @@
     "폴리디옥시리보뉴클레오티드(PDRN)와 피부 광노화: 기전, 임상 근거, 치료적 활용",
     "시지메드텍, 무세포동종진피(hADM) 기반 주입형 의료기기 내년 임상 추진",
     "진피 내 마이크로톡신에서만 나타나는 면역 상호작용: 미용·치료·백신 연구에서 얻은 통찰",
-    "IPL, 하이브리드 1470/2940nm 프랙셔널 레이저, 1927nm 프랙셔널 레이저 병용으로 광범위 색소·광노화 변화 치료: 예비 연구"
+    "IPL, 하이브리드 1470/2940nm 프랙셔널 레이저, 1927nm 프랙셔널 레이저 병용으로 광범위 색소·광노화 변화 치료: 예비 연구",
+    "HA 필러로 인한 얼굴 혈관 폐색 후, 인도시아닌 그린 혈관조영술(ICGA)로 혈류를 객관적으로 모니터링하기",
+    "얼굴 노화 징후와 피부 처짐에 대한 단극성(UniPolar) 고주파 치료"
   ]
 }
