@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 아침 피드</title>
+<meta name="description" content="AI·IT, 주식·코인, 피부미용의료 소식을 쉽게 정리한 아침 브리핑">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아침 피드">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fd1'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E아%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5a6678; --line:#dde3ec;
+  --it:#1f5fd1; --it-soft:#e6eefc; --money:#b86a00; --money-soft:#fbf0de;
+  --up:#d1342f; --down:#1f5fd1; --skin:#b0306a; --skin-soft:#fbe8f0;
+  --deep:#2d6e5a; --deep-soft:#e2f1eb;
+  --display:"Do Hyeon","Apple SD Gothic Neo",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f141c; --surface:#18202c; --ink:#e7ecf3; --muted:#9aa6b8; --line:#2a3443;
+  --it:#7aa7ff; --it-soft:#1c2a44; --money:#f0b356; --money-soft:#33280f;
+  --up:#ff7a70; --down:#7aa7ff; --skin:#f58bb8; --skin-soft:#3a1a29;
+  --deep:#7fcdb0; --deep-soft:#173229; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.date{font-size:.8rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:1.02rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .chip{font-family:var(--body);font-size:.72rem;padding:1px 8px;border-radius:999px;font-weight:500}
+.m .chip{background:var(--money-soft);color:var(--money)}
+.a .chip{background:var(--it-soft);color:var(--it)}
+.s .chip{background:var(--skin-soft);color:var(--skin)}
+.w .chip{background:var(--deep-soft);color:var(--deep)}
+.w .src{color:var(--deep)}
+.w .small{margin-top:8px}
+ol.deep p b{color:var(--ink);font-weight:500}
+ol.news p.easy{background:var(--deep-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px}
+details.gl{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.86rem;background:var(--bg)}
+details.gl summary{color:var(--deep);font-size:.84rem}
+details.gl dl{margin:6px 0 0}
+details.gl dt{font-weight:500;color:var(--ink);margin-top:6px}
+details.gl dd{margin:2px 0 0;color:var(--muted);overflow-wrap:anywhere}
+h4{font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:.04em;margin:16px 0 8px}
+.s h4:first-of-type{margin-top:0}
+.jr{font-size:.72rem;color:var(--skin);font-weight:500;letter-spacing:.03em}
+.papers p.so{margin-top:6px}
+.src{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em;margin-bottom:2px}
+.s .src{color:var(--skin)}
+.jr a{color:inherit}
+.lv{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;border:1px solid currentColor;font-size:.68rem}
+.lv0{color:var(--muted)} .lv1{color:var(--money)} .lv2{color:var(--it)}
+.papers p.ds{color:var(--ink);font-weight:500;font-size:.85rem}
+.papers p.lim{font-size:.84rem}
+.basic p.small{margin-top:8px}
+.basic p.small a{color:var(--skin)}
+.basic{background:var(--skin-soft);border-radius:12px;padding:14px 16px}
+.basic b{font-size:1.05rem}
+.basic p{margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.tile .k{font-size:.75rem;color:var(--muted)}
+.tile .v{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .d{font-size:.78rem;font-variant-numeric:tabular-nums}
+.dn{color:var(--down)} .up{color:var(--up)}
+.tile .when{font-size:.68rem;color:var(--muted)}
+ul.why{margin:12px 0 0;padding-left:1.1em}
+ul.why li+li{margin-top:6px}
+.term{background:var(--money-soft);border-radius:12px;padding:14px 16px}
+.term b{font-size:1.05rem}
+.term p{margin:4px 0 0}
+ol.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.news li{padding:14px 16px;border-top:1px solid var(--line)}
+ol.news li:first-child{border-top:0}
+ol.news h3{margin:0;font-size:1rem;line-height:1.45;text-wrap:balance}
+ol.news h3 a{color:var(--ink);text-decoration:none}
+ol.news h3 a::after{content:" ↗";color:var(--muted);font-weight:400}
+ol.news p{margin:4px 0 0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+ol.news .so{color:var(--ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.88rem}
+summary{cursor:pointer;font-weight:500}
+details ul{margin:8px 0 0;padding-left:1.1em}
+details a{color:var(--it);overflow-wrap:anywhere}
+.arch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.arch a{color:var(--it);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none;font-variant-numeric:tabular-nums}
+.home{color:var(--it);text-decoration:none;font-size:.9rem}
+.small{color:var(--muted);font-size:.8rem;margin:0}
+.flow{margin:10px 0 0;background:var(--surface);border-radius:10px;padding:12px 10px}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.st{flex:1 1 0;min-width:0;text-align:center}
+.st .em{font-size:1.9rem;line-height:1.2}
+.st .lb{font-size:.74rem;font-weight:500;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:.9rem;flex:none}
+.cap{margin:8px 2px 0;font-size:.86rem;color:var(--muted);text-align:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.panel{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:8px;padding:8px 8px 10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.66rem;color:var(--muted);font-weight:700}
+.panel .scene{text-align:center;font-size:1.6rem;line-height:1.3;padding-top:4px}
+.talk{display:flex;align-items:flex-start;gap:4px}
+.talk.you{flex-direction:row-reverse}
+.talk .face{font-size:1.25rem;line-height:1.2;flex:none}
+.bubble{background:var(--bg);border-radius:10px;padding:5px 8px;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.talk.you .bubble{background:var(--it-soft)}
+.term p,.basic p{margin:8px 0 0}
+@media (max-width:330px){.comic{grid-template-columns:1fr}}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--it);outline-offset:2px}
+@media (max-width:420px){.tile{padding:8px 9px}.tile .v{font-size:.92rem}}
+@media (max-width:330px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../index.html">← 오늘 브리핑</a>
+  <header>
+    <div class="date">2027년 1월 1일 (금) · 약 15분 읽기</div>
+    <h1>이란 긴장·유가 급등에 증시 약세, 비트코인만 반등</h1>
+    <p class="lede">중동 긴장으로 유가가 뛰고 고금리가 오래갈 수 있다는 걱정이 겹치면서 주식시장이 움츠러들었어요. 같은 날 비트코인은 자체 호재로 따로 움직였어요. 위험 요인이 시장마다 다르게 작용한다는 걸 보여 준 하루예요.</p>
+  </header>
+
+  <section class="m">
+    <h2>시장 한눈에 <span class="chip">주식·코인</span></h2>
+    <div class="tiles"><div class="tile"><div class="k">코스피</div><div class="v">5,177.80</div><div class="d dn">▼ 1.16%</div><div class="when">12/30 기준</div></div><div class="tile"><div class="k">나스닥</div><div class="v">24,493</div><div class="d dn">▼ 0.96%</div><div class="when">1/1 기준</div></div><div class="tile"><div class="k">비트코인</div><div class="v">$49,210</div><div class="d up">▲ 1.75%</div><div class="when">1/1 6시 (24시간)</div></div></div>
+    <ul class="why"><li><b>이란 재공습 우려:</b> 트럼프 대통령이 이란 재공습을 검토한다는 소식에 국제유가가 6% 급등했고, 뉴욕증시는 2026년 마지막 거래일까지 나흘 연속 하락했어요.</li><li><b>금리 부담:</b> 연준이 12월 회의 의사록(FOMC Minutes)을 공개했어요. 보도에서는 고금리 장기화 우려와 AI 투자 열풍의 지속 가능성에 대한 의문이 겹쳐 산타랠리 기대가 약해졌다고 분석했어요.</li><li><b>비트코인 강세:</b> 장중 5만1000달러를 넘었다가 되밀렸어요. 양자컴퓨터 위협에 대한 대응 방안이 공개되고 대규모 숏 포지션이 청산된 것이 상승을 이끌었다는 분석이 나왔어요.</li><li><b>코스피 하락:</b> 12/30 하락의 뚜렷한 이유는 아직 보도되지 않았어요. 배경으로 보면 한국은행 12월 경제심리지수(ESI)가 97.7로 전월보다 2.2p 내렸어요.</li></ul>
+  </section>
+
+  <section class="term">
+    <b>오늘의 용어 · 보호예수 (Lock-up)</b>
+    <figure class="flow"><div class="steps"><div class="st"><div class="em">🚀</div><div class="lb">상장 직후</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🔒</div><div class="lb">주식 묶임</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📅</div><div class="lb">기간 종료</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">📦</div><div class="lb">물량 풀림</div></div></div><p class="cap">새 아파트 전매 제한이 풀리면 매물이 한꺼번에 나올 수 있는 것과 비슷해요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">📰</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">앤트로픽 주가에 보호예수가 부담이래요. 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🏠</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">새 아파트 전매 제한 같은 거야. 일정 기간 못 팔게 묶지.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🔓</div><div class="talk you"><span class="face" title="선배">🦉</span><span class="bubble">기간 끝나면 팔 수 있는 물량이 늘어. 다만 다 파는 건 아냐.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 묶였던 주식이 풀리는 날을 봐야겠네요!</span></div></div></div>
+    <p>보호예수는 회사가 상장한 뒤 일정 기간 동안 기존 대주주나 투자자가 주식을 팔지 못하게 묶어 두는 제도예요. 기간이 끝나면 시장에 나올 수 있는 주식이 갑자기 늘어나서 주가에 부담이 될 수 있어요. 오늘 앤트로픽이 상장 후 37% 올랐다는 기사에서도 대규모 보호예수 물량 해제가 앞으로의 부담 요인으로 꼽혔어요.</p>
+  </section>
+
+  <section class="w">
+    <h2>넓게 보기 <span class="chip">잡지·신문</span></h2>
+    <ol class="news"><li><div class="src">The Block · 토큰화·크립토</div><h3><a href="https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979" target="_blank" rel="noopener">실물자산 토큰 시장은 커졌는데, 이더리움 몫은 확 줄었어요</a></h3><p>국채·펀드 같은 실물자산을 블록체인 위 토큰으로 만든 RWA(Real World Assets) 시장이 올해도 크게 성장했어요. 스테이블코인을 뺀 온체인 RWA 가치는 연초 약 250억 달러에서 11월 말 416억 달러로 늘었대요. 그런데 RWA 거래량에서 이더리움 비중은 80%에서 14%로 떨어졌어요. 다른 블록체인들이 그 몫을 가져간 거예요. <span class="so">토큰화 상품이나 관련 ETF를 볼 때 &#x27;어느 블록체인 위에서 돌아가는지&#x27;도 따져볼 기준이 됐다는 뜻이에요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>실물자산 토큰화(RWA, Real World Assets)</dt><dd>국채·부동산·펀드처럼 현실에 있는 자산의 소유권을 디지털 토큰으로 쪼개 블록체인에 올리는 거예요. 종이 차트를 전자차트로 옮겨 어디서나 조회·이전할 수 있게 만든 것과 비슷해요.</dd><dt>온체인(onchain)</dt><dd>거래나 기록이 블록체인 장부 위에 직접 남는다는 뜻이에요. 누구나 열람할 수 있는 공용 진료기록부에 적힌 셈이에요.</dd></dl></details></li><li><div class="src">Financial Times · AI 인프라·금융</div><h3><a href="https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1" target="_blank" rel="noopener">AI 주식 열기가 식자, 헤지펀드는 울고 공매도 세력은 웃었어요</a></h3><p>AI 관련주가 크게 흔들리면서 헤지펀드들이 2022년 기술주 폭락 이후 최악의 한 해를 보낼 처지래요. 반대로 특정 기업의 약점을 공개하고 주가 하락에 베팅하는 행동주의 공매도 세력은 다시 살아났어요. 이들이 겨냥한 기업 주가는 2022년 이후 가장 크게 떨어졌대요. <span class="so">AI 테마에 돈이 몰렸다가 빠질 때 누가 이익을 보고 누가 손해를 보는지 보여 줘서, 유행 따라 투자하는 위험을 체감하게 해 줘요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>공매도(short selling)</dt><dd>주식을 빌려서 먼저 팔고, 나중에 값이 내리면 싸게 사서 갚아 차익을 얻는 방법이에요. 가격이 떨어져야 돈을 벌어요.</dd><dt>행동주의 공매도 세력(activist short sellers)</dt><dd>회계 문제나 과장된 실적 같은 약점을 보고서로 공개하면서 그 회사 주식을 공매도하는 투자자예요. 일종의 &#x27;공개 오진 지적&#x27;으로 돈을 버는 셈이에요.</dd><dt>헤지펀드(hedge fund)</dt><dd>주로 부유층·기관 돈을 모아 공매도, 레버리지 등 다양한 전략으로 수익을 노리는 사모 투자 펀드예요.</dd></dl></details></li><li><div class="src">TIME · 연금·제도</div><h3><a href="https://time.com/article/2026/12/31/medicaid-work-requirements-big-beautiful-bill/" target="_blank" rel="noopener">미국 저소득층 의료보험, 1월 1일부터 &#x27;일해야 유지&#x27;</a></h3><p>미국의 저소득층 공공의료보험인 메디케이드(Medicaid)에 근로 요건이 1월 1일부터 적용돼요. 메디케이드에 기대는 6,500만 명이 넘는 미국인 중 상당수가 영향을 받을 거래요. 보험 자격을 유지하려면 일정한 근로·활동 조건을 채워야 하는 구조로 바뀌는 거예요. <span class="so">공공의료 재정을 줄이려는 제도 변화가 환자 접근성에 어떤 영향을 주는지, 건강보험 정책을 볼 때 참고할 만한 사례예요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>메디케이드(Medicaid)</dt><dd>미국 연방정부와 주정부가 함께 운영하는 저소득층용 공공의료보험이에요. 우리나라 의료급여와 비슷한 역할이에요.</dd><dt>근로 요건(work requirements)</dt><dd>복지 혜택을 받으려면 일정 시간 일하거나 직업훈련·봉사 같은 활동을 해야 한다는 조건이에요.</dd></dl></details></li><li><div class="src">Bloomberg · 세계 경제</div><h3><a href="https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak" target="_blank" rel="noopener">구리 관세·유가·금리가 한꺼번에 뛰며 끝난 2026년</a></h3><p>미국이 1월 1일부터 정제 구리 수입에 15% 관세를 매기기로 하면서 구리값이 치솟았어요. 이란 추가 공습 보도로 유가도 올랐죠. 물가 걱정에 미국 10년물 국채 금리는 1999년 이후 최고로 한 해를 마쳤고, 미국 증시는 1996년 이후 가장 나쁜 마지막 거래일을 보냈어요. 연준(Fed)의 금리 인상 기대가 커지면서 달러도 2025년 3월 이후 최고로 올랐대요. <span class="so">금리가 오르면 대출 이자·병원 운영자금 부담이 커지고, 주식·코인 같은 위험자산에도 부담이 될 수 있어요.</span></p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>국채 수익률(Treasury yield)</dt><dd>정부에 돈을 빌려줄 때 받는 이자율이에요. 10년물 금리는 주택담보대출 등 여러 금리의 기준이 돼서 &#x27;돈의 체온계&#x27;처럼 쓰여요.</dd><dt>관세(tariff)</dt><dd>수입품에 매기는 세금이에요. 수입 원자재값이 오르면 그걸 쓰는 제품 가격도 올라 물가를 자극할 수 있어요.</dd></dl></details></li></ol>
+  </section>
+
+  <section class="a">
+    <h2>AI · IT 소식 <span class="chip">IT</span></h2>
+    <ol class="news"><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=219052" target="_blank" rel="noopener">미국 빅테크 5곳, 2027년 투자액 1600조원 전망</a></h3><p>아마존·구글·MS·메타·오라클의 2027년 자본 지출이 1조2000억달러(약 1600조원)에 이를 거라는 전망이 나왔어요. 나머지 S&amp;P500 기업의 투자액을 모두 합친 것보다 많은 규모예요. <span class="so">AI 인프라 경쟁이 반도체·전력·구리 같은 다른 산업의 수요까지 좌우한다는 뜻이에요.</span></p></li><li><div class="src">AI타임스</div><h3><a href="https://www.aitimes.com/news/articleView.html?idxno=219062" target="_blank" rel="noopener">오라클, 오픈AI 자체 칩 사려고 브로드컴에서 21조원 빌린다</a></h3><p>오라클이 오픈AI의 자체 AI 반도체 &#x27;할라페뇨&#x27;를 구매하려고 브로드컴으로부터 최대 157억달러(약 21조원)를 빌리기로 했다고 보도됐어요. 브로드컴은 칩 공급에 이어 자금 지원까지 맡게 돼요. <span class="so">엔비디아 중심이던 AI 칩 시장에서 맞춤형 칩 진영이 돈까지 빌려주며 경쟁에 나섰다는 신호예요.</span></p></li><li><div class="src">긱뉴스 · 모음 사이트</div><h3><a href="https://news.hada.io/topic?id=40087" target="_blank" rel="noopener">캘리포니아, 숨은 워터마크 없는 생성 AI는 무료라도 배포 금지</a></h3><p>2027년 1월 1일부터 캘리포니아에서는 이미지·영상·오디오 생성 AI가 결과물에 숨은 워터마크를 넣지 않는다는 걸 알면서 플랫폼이 배포할 수 없어요. GitHub·Hugging Face 같은 곳이 대상이고 무료·오픈소스 모델도 포함돼요. <span class="so">딥페이크를 막기 위한 규제가 오픈소스 AI 생태계까지 넓어졌다는 점에서 의미가 커요.</span></p></li></ol>
+  </section>
+
+  <section class="w">
+    <h2>깊이 읽기 <span class="chip">해설·에세이</span></h2>
+    <ol class="news deep"><li><div class="src">The Economist</div><h3><a href="https://www.economist.com/finance-and-economics/2026/12/30/ai-doesnt-seem-to-have-lifted-productivity" target="_blank" rel="noopener">AI는 왜 아직 생산성을 끌어올리지 못했을까</a></h3><p class="so">AI 투자 열기가 흔들리는 지금, &#x27;그래서 실제로 일이 더 효율적이 됐나&#x27;를 따져보는 글이라 시의적절해요.</p><p><b>무슨 글:</b> 이코노미스트가 AI가 생산성을 높였다는 증거를 샅샅이 찾아봤지만, 가장 유망한 분야에서조차 효과가 제한적으로 보인다는 내용을 다룬 글이에요.</p><p><b>배경:</b> 생산성은 보통 일한 시간당 만들어 낸 산출량으로 측정해요. 1980년대 경제학자 로버트 솔로는 &#x27;컴퓨터는 어디에나 있는데 생산성 통계에서만 안 보인다&#x27;고 꼬집었고, 이를 솔로의 역설이라고 불러요. 전기나 컴퓨터 같은 범용기술은 공장 배치·업무 방식·교육이 함께 바뀌어야 효과가 나타나서, 성과가 통계에 잡히기까지 오랜 시간이 걸린 경우가 많았어요. 그래서 새 기술의 효과를 언제, 어떻게 측정하느냐가 늘 논쟁거리예요.</p><p class="easy">쉽게 말하면, 병원에 최신 전자차트를 들여도 진료 동선과 직원 업무가 그대로면 환자를 더 많이 보진 못하는 것과 같아요. 기술 자체보다 그 기술에 맞게 일하는 방식을 바꾸는 데 시간이 걸려요. 그래서 큰 기술 투자와 실제 생산성 사이엔 시차가 생기곤 해요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>생산성(productivity)</dt><dd>같은 시간·노력으로 얼마나 많이 만들어 내는지를 뜻해요. 같은 진료 시간에 더 많은 환자를 질 저하 없이 본다면 생산성이 오른 거예요.</dd><dt>솔로의 역설(Solow paradox)</dt><dd>컴퓨터가 널리 퍼졌는데도 생산성 통계는 별로 오르지 않던 현상을 가리키는 말이에요.</dd><dt>범용기술(general-purpose technology)</dt><dd>전기·인터넷처럼 특정 산업이 아니라 경제 전반에 쓰이는 기술이에요. 효과가 크지만 퍼지고 자리 잡는 데 오래 걸려요.</dd></dl></details><p><b>생각해 볼 점:</b> 내 진료실에서 AI 도구를 쓴다면, 시간을 진짜 아끼는지 아니면 확인 작업이 늘어 오히려 바빠지는지 어떻게 측정할 수 있을까요?</p></li><li><div class="src">Science</div><h3><a href="https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions" target="_blank" rel="noopener">AI가 논문 오류를 찾아낸다면, 실수와 조작은 누가 가려낼까</a></h3><p class="so">근거 중심 진료를 하는 의사에게, 내가 믿는 논문을 AI가 대량으로 검증하기 시작했다는 건 직접 와닿는 변화예요.</p><p><b>무슨 글:</b> AI로 과학 논문을 검사하자 애매한 오류가 쏟아져 나오는데, 이것이 정직한 실수인지 부정행위인지, 그리고 사람이 이를 다 확인할 수 있는지에 대한 질문을 다룬 글이에요.</p><p><b>배경:</b> 과학 논문은 출판 전 같은 분야 전문가가 검토하는 동료 심사를 거치지만, 오류를 모두 걸러내지는 못해요. 연구 부정은 보통 데이터 조작·변조·표절로 나뉘고, 단순 실수와는 구분돼요. 심각한 문제가 확인되면 학술지가 논문을 철회하는데, 조사에는 많은 시간과 인력이 들어요. 최근 몇 년간 다른 연구자가 같은 결과를 재현하지 못하는 재현성 위기도 꾸준히 문제로 지적돼 왔어요.</p><p class="easy">쉽게 말하면, AI가 건강검진처럼 모든 논문을 훑어 &#x27;이상 소견&#x27;을 잔뜩 찾아내는 상황이에요. 그런데 이상 소견이 곧 질병은 아니듯, 오류 표시가 곧 조작은 아니에요. 정밀검사를 할 사람과 시간이 부족하면 오히려 혼란만 커질 수 있다는 게 핵심 고민이에요.</p><details class="gl"><summary>어려운 말 풀이</summary><dl><dt>동료 심사(peer review)</dt><dd>논문이 학술지에 실리기 전 같은 분야 전문가가 내용을 검토하는 절차예요. 다른 과 선생님께 협진 소견을 받는 것과 비슷해요.</dd><dt>연구 부정(research misconduct)</dt><dd>데이터를 지어내거나(조작), 바꾸거나(변조), 남의 것을 베끼는(표절) 행위를 말해요. 실수와 달리 의도가 있는 게 핵심이에요.</dd><dt>논문 철회(retraction)</dt><dd>심각한 오류나 부정이 확인된 논문을 학술지가 공식적으로 취소하는 거예요.</dd><dt>재현성(reproducibility)</dt><dd>다른 연구자가 같은 방법으로 실험했을 때 같은 결과가 나오는지를 뜻해요. 재현이 안 되면 그 결과를 믿기 어려워요.</dd></dl></details><p><b>생각해 볼 점:</b> AI 검사가 위양성(false positive)을 많이 낸다면, 연구자의 평판과 과학의 신뢰 사이에서 어디에 선을 그어야 할까요?</p></li></ol><p class="small">원문은 유료 구독 기사일 수 있어요. 여기 요약은 공개된 제목·요약을 바탕으로 했어요.</p>
+  </section>
+
+  <section class="s">
+    <h2>피부미용의료 <span class="chip">기술·논문</span></h2>
+    <h4>새 기술 · 기기 소식</h4>
+    <ol class="news"><li><div class="src">청년의사 · 규제기관 발표</div><h3><a href="https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045977" target="_blank" rel="noopener">관세청, 위조 &#x27;울쎄라&#x27; 장비·카트리지 1,615점 적발</a></h3><p>관세청에 따르면 초음파 리프팅 기기 울쎄라의 본체와 카트리지 등 총 1,615점, 23억원 상당의 위조 장비가 적발됐어요. 기사는 장비뿐 아니라 소모품의 정품 여부도 미리 확인해야 한다고 강조했어요. <span class="so">장비와 카트리지의 구매·수급 경로를 점검하는 것이 환자 안전과 직결된다는 점을 다시 보여 줘요.</span></p></li><li><div class="src">Healio · 임상 연구 보도</div><h3><a href="https://www.healio.com/news/dermatology/20261229/spironolactone-as-effective-as-antibiotic-acne-treatment-without-microbiome-risks" target="_blank" rel="noopener">여성 여드름, 스피로노락톤이 독시사이클린만큼 효과적</a></h3><p>작은 규모의 연구에서 여성 여드름에 스피로노락톤(spironolactone)이 광범위 항생제 독시사이클린과 비슷한 효과를 보였다고 보도됐어요. 항생제 내성이나 마이크로바이옴(피부·장 미생물 생태계) 교란 위험이 없다는 점이 장점으로 언급됐어요. 기사 요약에는 대상 수가 없어요. <span class="so">성인 여성 여드름에서 항생제 사용을 줄이는 선택지에 대한 근거가 쌓이고 있다는 뜻이에요.</span></p></li></ol>
+    <h4>최근 논문</h4>
+    <ol class="news papers"><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.71052" target="_blank" rel="noopener">DOI</a> <span class="lv lv1">근거 중간</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047078/" target="_blank" rel="noopener">윗얼굴 미용 보툴리눔 톡신 시술에서 바늘·주사기 선택: 무작위 대조 단일눈가림 연구</a></h3><p class="ds">무작위 대조 단일눈가림 반쪽 얼굴 비교 · 42명</p><p>한쪽 얼굴은 34게이지 바늘+저사강 주사기(LDSI, Low Dead Space Injector), 반대쪽은 30게이지 바늘 일체형 인슐린 주사기로 시술했어요. 통증 점수는 세 부위 모두 연구 쪽이 낮았고, 멍은 눈가와 이마에서 연구 쪽이 낮았어요. 약물 낭비는 대조 쪽이 약 2.8배 많았어요.</p><p class="so">주사 도구를 바꾸는 것만으로 환자 편안함과 고가 약물의 손실을 함께 줄일 가능성이 있어요.</p><p class="lim">한계: 저자들도 바늘 굵기만이 아니라 주사 시스템 전체의 효과로 해석해야 한다고 밝혔어요. 초록에 p값이 없고, 이해관계 항목은 &#x27;conflicts of interest&#x27;로만 표기돼 구체 내용을 확인하기 어려워요.</p></li><li><div class="jr">J Cosmet Dermatol 2026 · <a href="https://doi.org/10.1111/jocd.70827" target="_blank" rel="noopener">DOI</a> <span class="lv lv0">근거 낮음</span></div><h3><a href="https://pubmed.ncbi.nlm.nih.gov/43047179/" target="_blank" rel="noopener">프랙셔널 레이저 치료를 받은 위축성 흉터 환자의 나쁜 예후 위험인자와 노모그램 모델: 후향 코호트 연구</a></h3><p class="ds">후향 코호트 · 180명(훈련 125명, 검증 55명) · 2020~2024년</p><p>프랙셔널 CO2 레이저 뒤 나쁜 예후의 독립 예측인자 7개를 찾았어요. 나이(1년당 OR 1.23, 95% CI 1.11~1.38), 복합성 피부(OR 12.46), 동반 피부질환(OR 3.92), 중증 ECCA 등급(OR 12.72), 레이저 에너지(높은 에너지 대비 OR 5.01), 부정적 감정(OR 10.98) 등이 포함됐어요. 모델의 판별력은 훈련 AUC 0.96, 검증 AUC 0.93이었어요.</p><p class="so">흉터 레이저 결과에 피부 상태뿐 아니라 심리 상태와 정서적 돌봄도 관련될 수 있다는 점을 상담에 참고할 만해요.</p><p class="lim">한계: 후향 연구이고 같은 자료를 나눠 검증해서 외부 검증이 없어요. 일부 OR이 매우 커서 추정이 불안정할 수 있고, 이해관계는 &#x27;conflicts of interest&#x27;로만 표기돼 있어요.</p></li></ol>
+    <h4>기초 지식</h4>
+    <div class="basic"><b>프랙셔널 광열분해 (Fractional Photothermolysis): 피부에 &#x27;미세 기둥&#x27;만 내기</b><figure class="flow"><div class="steps"><div class="st"><div class="em">🔦</div><div class="lb">미세 빔 조사</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🕳️</div><div class="lb">미세 기둥</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">🩹</div><div class="lb">주변이 메움</div></div><span class="ar" aria-hidden="true">→</span><div class="st"><div class="em">✨</div><div class="lb">콜라겐 재생</div></div></div><p class="cap">잔디밭 전체를 갈아엎지 않고 작은 구멍만 송송 뚫어 새싹이 빨리 차오르게 하는 것과 같아요.</p></figure><div class="comic" role="group" aria-label="4컷 만화"><div class="panel"><span class="no">1</span><div class="scene">🔬</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">흉터 레이저 예후 논문 봤어요. 프랙셔널이 뭐예요?</span></div></div><div class="panel"><span class="no">2</span><div class="scene">🌱</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">잔디밭에 구멍만 송송 뚫는 거야. 다 갈아엎지 않지.</span></div></div><div class="panel"><span class="no">3</span><div class="scene">🩹</div><div class="talk you"><span class="face" title="선생님">🧑‍⚕️</span><span class="bubble">미세 기둥만 손상하고, 사이 정상 피부가 빨리 메워 줘.</span></div></div><div class="panel"><span class="no">4</span><div class="scene">💡</div><div class="talk me"><span class="face" title="초보">🐣</span><span class="bubble">아하, 일부만 다쳐서 회복은 빠르고 재생은 되는 거군요!</span></div></div></div><p>프랙셔널 레이저는 피부 전체를 한꺼번에 태우지 않고, 아주 가는 빔으로 미세치료구역(MTZ, Microscopic Treatment Zone)이라는 기둥 모양 손상을 촘촘히 만들어요. 기둥 사이에 남은 정상 피부가 세포를 공급해서 회복이 빠르고, 손상 부위에서는 콜라겐이 새로 만들어져요. CO2·Er:YAG 같은 박피성(ablative)은 조직을 증발시켜 효과가 크지만 회복 기간이 길고, 비박피성(non-ablative)은 표피를 살려 회복이 빨라요. 에너지와 밀도를 높일수록 효과와 함께 염증후 색소침착 같은 부작용 위험도 커져서, 오늘 흉터 예후 논문처럼 환자 요인을 함께 따지는 게 중요해요.</p><p class="small">더 읽을 종설(자동 검색): <a href="https://pubmed.ncbi.nlm.nih.gov/36781686/" target="_blank" rel="noopener">Review of Laser Treatments for Post-Inflammatory Hyperpigmentation in Skin of Color.</a> Am J Clin Dermatol 2023</p></div>
+  </section>
+
+  <details>
+    <summary>출처 보기</summary>
+    <ul><li><a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11068254&amp;menuNo=201264" target="_blank" rel="noopener">한국은행 · 2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)</a></li><li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm" target="_blank" rel="noopener">미국 연준(Fed) · Minutes of the Federal Open Market Commi</a></li><li><a href="https://www.hankyung.com/article/202701014463i" target="_blank" rel="noopener">한국경제 증권 · 트럼프, 이란 재공습 검토에 유가 6% 급등…뉴욕증시 하락세 [월가 업&amp;</a></li><li><a href="https://www.blockmedia.co.kr/archives/1185845" target="_blank" rel="noopener">블록미디어 · [뉴욕증시 마감] 이란 공습 우려에 나흘째 하락…S&amp;P500 연간 6% </a></li><li><a href="https://www.blockmedia.co.kr/archives/1185842" target="_blank" rel="noopener">블록미디어 · [뉴욕 코인시황/마감] 비트코인 5만달러 돌파 후 반락…양자 대책에 숏스</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=219052" target="_blank" rel="noopener">AI타임스 · 미 빅테크 5개사, 2027년 투자 1600조원 전망...나머지 S&amp;P5</a></li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=219062" target="_blank" rel="noopener">AI타임스 · 오라클, 오픈AI 자체 칩 구매에 21조원 대출 확보...브로드컴, 엔비</a></li><li><a href="https://news.hada.io/topic?id=40087" target="_blank" rel="noopener">긱뉴스 · 캘리포니아, 숨은 워터마크를 넣지 않는 무료 AI 도구도 배포 금지</a></li><li><a href="https://www.economist.com/finance-and-economics/2026/12/30/ai-doesnt-seem-to-have-lifted-productivity" target="_blank" rel="noopener">The Economist · AI doesn’t seem to have lifted productiv</a></li><li><a href="https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1" target="_blank" rel="noopener">Financial Times · Activist short sellers enjoy revival as </a></li><li><a href="https://time.com/article/2026/12/31/medicaid-work-requirements-big-beautiful-bill/" target="_blank" rel="noopener">TIME · What to Know About the New Medicaid Work</a></li><li><a href="https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions" target="_blank" rel="noopener">Science · Honest errors or fraud? AI audits of sci</a></li><li><a href="https://www.theblock.co/newsletters/tokenization-briefing/2026-12-31-ethereum-fell-from-80-of-rwa-volume-to-14-457979" target="_blank" rel="noopener">The Block · Ethereum Fell From 80% of RWA Volume to </a></li><li><a href="https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak" target="_blank" rel="noopener">Bloomberg · US Treasury Benchmark Ends the Year at H</a></li><li><a href="https://www.healio.com/news/dermatology/20261229/spironolactone-as-effective-as-antibiotic-acne-treatment-without-microbiome-risks" target="_blank" rel="noopener">Healio · Spironolactone as effective as doxycycli</a></li><li><a href="https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045977" target="_blank" rel="noopener">청년의사 · [보이는 기사] &#x27;가짜 울쎄라&#x27; 1615점 적발…시술 전 정품 확인법</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047078/" target="_blank" rel="noopener">J Cosmet Dermatol · Needle and Syringe Preference in Cosmeti</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/43047179/" target="_blank" rel="noopener">J Cosmet Dermatol · Risk Factors and Nomogram Model for Poor</a></li></ul>
+  </details>
+
+  <details>
+    <summary>지난 브리핑</summary>
+    <div class="arch"><a href="2027-01-01.html">01/01</a><a href="2026-12-31.html">12/31</a><a href="2026-12-30.html">12/30</a><a href="2026-12-29.html">12/29</a><a href="2026-12-28.html">12/28</a><a href="2026-12-27.html">12/27</a><a href="2026-12-26.html">12/26</a><a href="2026-12-25.html">12/25</a><a href="2026-12-24.html">12/24</a><a href="2026-12-23.html">12/23</a><a href="2026-12-22.html">12/22</a><a href="2026-12-21.html">12/21</a><a href="2026-12-20.html">12/20</a><a href="2026-12-19.html">12/19</a></div>
+  </details>
+
+  <p class="small">피부미용 소식은 규제기관·학회와 의학 전문지만, 논문은 저널과 연구 설계를 보고 골라요. ‘근거’ 표시는 초록만 보고 AI가 어림한 것이에요.</p>
+  <p class="small">공부용 요약이에요. 특정 종목·코인 매매나 특정 시술·제품을 권하는 내용이 아니에요. 숫자는 표시된 시점 기준이에요.</p>
+  <p class="small">2027-01-01 06:18 업데이트 · Claude 요약</p>
+</div>
+</body>
+</html>
