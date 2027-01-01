@@ -1,6 +1,5 @@
 {
   "recent_terms": [
-    "총예치액 (TVL, Total Value Locked)",
     "풋옵션 (Put Option)",
     "AI 에이전트 (AI Agent)",
     "근원 생산자물가지수 (Core PPI, Core Producer Price Index)",
@@ -19,11 +18,11 @@
     "지정학적 리스크 (Geopolitical Risk)",
     "국채금리 (Treasury Yield)",
     "매파 vs 비둘기파 (Hawkish vs Dovish)",
-    "보호예수 (Lock-up)"
+    "보호예수 (Lock-up)",
+    "MVRV 비율 (Market Value to Realized Value)"
   ],
-  "last_run": "2027-01-01T06:18:58.697130+09:00",
+  "last_run": "2027-01-02T06:18:55.515766+09:00",
   "recent_skin": [
-    "위축성 여드름 흉터의 분류: 아이스픽·박스카·롤링",
     "기미 (Melasma): 레이저로 '지워도' 다시 올라오는 이유",
     "진피 내 보툴리눔 톡신 (Intradermal Botulinum Toxin)의 원리: 피지·땀 '신호' 줄이기",
     "레이저 보조 약물 전달 (LADD, Laser-Assisted Drug Delivery): 미세 통로로 흡수 높이기",
@@ -42,13 +41,10 @@
     "즉각 백화 반응 (Immediate Whitening): 색소 레이저의 '종료점'",
     "영구 합성 필러 (Permanent Synthetic Filler)의 장기 합병증: '녹일 수 없는' 필러",
     "저출력 레이저 토닝 (Low-fluence Laser Toning)의 원리: 멜라닌만 '살살' 깨기",
-    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부에 '미세 기둥'만 내기"
+    "프랙셔널 광열분해 (Fractional Photothermolysis): 피부에 '미세 기둥'만 내기",
+    "가교 HA vs 비가교 HA (Crosslinked vs Non-crosslinked Hyaluronic Acid): 왜 스킨부스터는 여러 번 맞을까"
   ],
   "seen_skin": [
-    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MQUx2dTF2UDFtTUt5VWVpa21JdXgwSF9qUGhKNVF4TjVIX2RiQk0yN2dlMWdOeDBhbjJIamRtTDA3YnhuQXhlZ05hMkxWOGtIOHZZNXY3d3p2eGdPNDdvT3p5SF9jSC1TSHNseUdxOHdpYVBH?oc=5",
-    "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSnh4R25fTEY4VmNESEd2a3B1aWI0dlJhcWY4c3B4clJwYi1Dd3FBRWhKblJGekpxbVlnSUVXRjBKZmFxOEctQlZycUZKTGdEc2hqaVVkd1Y5NXN6RGlNLW9vNGVXYlpUSDR3cDFuZmJXOEREMzV5S09aQU5QdUFjUHllMWtFX3Y1SW9Ka1dnQTBTRGhheDFn?oc=5",
-    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPRW1ocVFUUDdHZXlvNFhnYUhfb3FzcVFjQjNmNVFvdlFyR0s3bGhTVlZxaGp4N2JhWlVKQmVPU0xuUE81U290WDUydnQwZDZOV21UT1ZybmcyTkZrTEpZQ3kyQjJfbm1sSXV0Zzk1MW1sbUF1akxLNGFxMlk3Z0x4YS1LZUtWUGp3S0d2OFdFWThaTWozbm5BTVRPSTJqUkdlX0lQSjV4QzFmb3JkSmUzeDhqRExWeHU0Z1E2VGpDM1k?oc=5",
-    "https://pubmed.ncbi.nlm.nih.gov/43066956/",
     "https://pubmed.ncbi.nlm.nih.gov/43075466/",
     "https://www.healio.com/news/dermatology/20261116/unauthorized-marketing-most-common-cause-for-aesthetic-energybased-device-recalls",
     "https://www.healio.com/news/dermatology/20261120/unapproved-injectable-exosomes-pose-difficulttotreat-risks",
@@ -194,13 +190,13 @@
     "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045977",
     "https://www.healio.com/news/dermatology/20261229/spironolactone-as-effective-as-antibiotic-acne-treatment-without-microbiome-risks",
     "https://pubmed.ncbi.nlm.nih.gov/43047078/",
-    "https://pubmed.ncbi.nlm.nih.gov/43047179/"
+    "https://pubmed.ncbi.nlm.nih.gov/43047179/",
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xaXJGZU1iQ0VvUGFraTMzVkxVdTA2R3pTd2paQ1A0YWE2eENiejVrbzlxd0tEUjdWSGYtV28tTkVDY0RXdHNiWWJ4M0NUNVBvTFY0X0htNmpjRzFkTWlrbHFjbTEtdEwzSGloZEZ6OV_SAXRBVV95cUxOcE52cnU5REdTQWhQMXFELXNtUFpZVVcwaEluSFhKRTBrdl9UaFJuMXR3T1ZlSlBtRWo2TmN0TzB2bG1WVUI3akt0QWIwOUczM2VFZnQ5SVFCY1ppLVl5X3pxZDF4VkhOTlBWZjA2ZUFQNjFHZg?oc=5",
+    "https://news.google.com/rss/articles/CBMickFVX3lxTE83VWN6U2lERV9UTUFwLUJKbGlWazlxQVYycGJSMmI1SWF4ZXdiTmdZRUFNc0pqYlYza21sYmtpc25HaEQ4ZV9PNHhPdmhCUDhieGZHb2NqaXN1c3ZZLXRCQXVMWlFJVlpJRE9jZUZfbTBhZw?oc=5",
+    "https://pubmed.ncbi.nlm.nih.gov/43047077/",
+    "https://pubmed.ncbi.nlm.nih.gov/43116936/"
   ],
   "recent_skin_titles": [
-    "눈가 주름에서 합의 권장 용량의 오나보툴리눔톡신A vs 아보보툴리눔톡신A: 탐색적 2차 비교",
-    "폴리디옥시리보뉴클레오티드(PDRN)와 피부 광노화: 기전, 임상 근거, 치료적 활용",
-    "시지메드텍, 무세포동종진피(hADM) 기반 주입형 의료기기 내년 임상 추진",
-    "진피 내 마이크로톡신에서만 나타나는 면역 상호작용: 미용·치료·백신 연구에서 얻은 통찰",
     "IPL, 하이브리드 1470/2940nm 프랙셔널 레이저, 1927nm 프랙셔널 레이저 병용으로 광범위 색소·광노화 변화 치료: 예비 연구",
     "HA 필러로 인한 얼굴 혈관 폐색 후, 인도시아닌 그린 혈관조영술(ICGA)로 혈류를 객관적으로 모니터링하기",
     "얼굴 노화 징후와 피부 처짐에 대한 단극성(UniPolar) 고주파 치료",
@@ -220,6 +216,10 @@
     "관세청, 위조 '울쎄라' 장비·카트리지 1,615점 적발",
     "여성 여드름, 스피로노락톤이 독시사이클린만큼 효과적",
     "윗얼굴 미용 보툴리눔 톡신 시술에서 바늘·주사기 선택: 무작위 대조 단일눈가림 연구",
-    "프랙셔널 레이저 치료를 받은 위축성 흉터 환자의 나쁜 예후 위험인자와 노모그램 모델: 후향 코호트 연구"
+    "프랙셔널 레이저 치료를 받은 위축성 흉터 환자의 나쁜 예후 위험인자와 노모그램 모델: 후향 코호트 연구",
+    "'나보타', 태국 임상에서 얼굴 리프팅·피부 질 개선 가능성 확인",
+    "콜라겐 자극제 '쥬베룩', 중국 허가 획득",
+    "L-카르노신 함유 히알루론산 주사의 얼굴 피부 보습·광채 개선 효과와 안전성: 무작위 대조 평가자 눈가림 시험",
+    "CO2 레이저 박피가 세포 노화(senescence)를 단일세포 수준에서 재편한다: 예비 연구"
   ]
 }
